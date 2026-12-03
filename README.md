@@ -25,7 +25,7 @@ Opening `index.html` straight from disk will not work: the pages load JSON with 
 
 ## Test
 ```bash
-pip install -r tests/requirements.txt && python3 -m playwright install chromium   # once
+pip install -r tests/requirements.txt && python3 -m playwright install chromium   # once; needs Python 3.10+
 python3 tools/validate.py     # schema and integrity of every question bank
 python3 -m pytest             # end-to-end tests (login, subject list, every question set, history, phone width)
 ```

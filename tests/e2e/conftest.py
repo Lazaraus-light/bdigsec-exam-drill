@@ -16,7 +16,7 @@ class _Quiet(http.server.SimpleHTTPRequestHandler):
 
 @pytest.fixture(scope="session")
 def base_url():
-    """Overrides pytest-base-url: serve the repo root like GitHub Pages does."""
+    """Serve the repo root like GitHub Pages does (tests own base_url; pytest-base-url is not used)."""
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Quiet, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{srv.server_port}/"

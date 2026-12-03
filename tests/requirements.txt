@@ -1,4 +1,4 @@
-# Test tooling only — the site itself has no dependencies.
-pytest==8.4.2
-pytest-playwright==0.7.1
-playwright==1.60.0
+# Test tooling only — the site itself has no dependencies. Dependabot keeps these current.
+pytest==9.2.0
+pytest-playwright==0.10.0
+playwright==1.65.3

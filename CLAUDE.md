@@ -43,7 +43,8 @@ tools/reference/iikg3020/  original IIKG3020 build scripts and page (reference o
 tests/e2e/                 pytest + Playwright end-to-end suite (required in CI)
 .claude/skills/exam-drill-builder/  how to build a new subject's question bank
 .github/workflows/pages.yml  validate + e2e on every PR; deploy to Pages after merge to main
-.github/workflows/pr-rules.yml  linked-issue: every PR must close an issue
+.github/workflows/pr-rules.yml  linked-issue: every PR must close an issue (Dependabot exempt)
+.github/dependabot.yml     weekly grouped updates for tests/requirements.txt and the Actions
 .github/ISSUE_TEMPLATE/    issue forms (content, subject, bug, feature, chore)
 ```
 
@@ -52,7 +53,7 @@ tests/e2e/                 pytest + Playwright end-to-end suite (required in CI)
 python3 -m http.server 8000            # then open http://localhost:8000 (fetch() needs a server)
 python3 tools/validate.py              # must pass before every commit
 python3 tools/validate.py --write-counts   # after adding/removing questions
-pip install -r tests/requirements.txt && python3 -m playwright install chromium   # once
+pip install -r tests/requirements.txt && python3 -m playwright install chromium   # once; Python ≥3.10
 python3 -m pytest                      # e2e suite; -m "not slow" skips the full-set rounds
 python3 tools/test_site.py --shots /tmp/shots   # screenshots for the visual check
 ```
@@ -70,6 +71,8 @@ issue → branch → pull request → squash merge:
 3. **Pull request:** the template starts with `Closes #<n>`. Required checks: `validate`, `e2e`,
    `linked-issue`; the branch must be up to date with `main`.
 4. **Merge:** squash merge only; the branch is deleted and the issue closes. The merge deploys.
+Exception: Dependabot's grouped dependency PRs need no issue (`linked-issue` passes them), but
+`validate` and `e2e` still apply. Keep versions pinned exactly in `tests/requirements.txt`.
 Claude: never push to `main`, never merge a pull request, and never bypass or edit the ruleset
 unless the owner asks in this session.
 
