@@ -32,6 +32,6 @@
     { "slug": "infrastruktur-som-kode", "name": "Infrastruktur som kode", "code": "DCST3005", "semester": 5, "file": null, "questions": 0, "nameVerified": true },
     { "slug": "etisk-hacking", "name": "Etisk hacking og penetrasjonstesting", "code": "IIK3100", "semester": 5, "file": null, "questions": 0, "nameVerified": true },
     { "slug": "hendelseshandtering", "name": "Hendelseshåndtering", "code": "IIKG3020", "semester": 5, "file": "data/subjects/hendelseshandtering.json", "questions": 153, "nameVerified": false },
-    { "slug": "skytjenester", "name": "Skytjenester", "code": "INFT2504", "semester": 5, "file": null, "questions": 0, "nameVerified": false }
+    { "slug": "skytjenester", "name": "Skytjenester", "code": "INFT2504", "semester": 5, "file": "data/subjects/skytjenester.json", "questions": 50, "nameVerified": true }
   ]
 }
