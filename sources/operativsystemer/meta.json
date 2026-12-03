@@ -1,0 +1,80 @@
+{
+  "subject": {
+    "slug": "operativsystemer",
+    "name": "Operativsystemer",
+    "code": "IDATT2202",
+    "intro": "{count} questions on the topics of the 2022, 2023 and 2024 exams. The course material only has the exam's topic tags and short notes, not the original multiple-choice options, so Claude wrote one question per tag (two for the bigger ones) and explains every answer. Use the year chips to drill one exam's topics.",
+    "examSize": 25,
+    "mapTitle": "Kernel, threads, synchronization and virtual memory come back every year",
+    "mapNote": "Very likely means the topic was examined in all three years (2022–2024); likely means two of them. Topics come from the question tags in the exam sets (for example kernel.upcall, virtmem.tlb). The questions themselves are written by Claude, not copied from the exams.",
+    "kindLabels": {
+      "practice": "Exam topic, question by Claude"
+    },
+    "updated": "2026-12-03"
+  },
+  "sets": [
+    {
+      "key": "bank",
+      "label": "Exam topics 2022–24",
+      "kind": "practice",
+      "answerLabel": "The answer",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "Y22",
+          "label": "2022",
+          "year": 2022
+        },
+        {
+          "key": "Y23",
+          "label": "2023",
+          "year": 2023
+        },
+        {
+          "key": "Y24",
+          "label": "2024",
+          "year": 2024
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "key": "intro",
+      "label": "OS goals: isolation, reliability, availability"
+    },
+    {
+      "key": "kernel",
+      "label": "Kernel, modes, interrupts and system calls"
+    },
+    {
+      "key": "process",
+      "label": "Processes, fork/exec, stack and heap"
+    },
+    {
+      "key": "threads",
+      "label": "Threads and pthreads"
+    },
+    {
+      "key": "sync",
+      "label": "Synchronization, locks and caches"
+    },
+    {
+      "key": "vm",
+      "label": "Virtual memory, paging and TLB"
+    },
+    {
+      "key": "sched",
+      "label": "Scheduling"
+    },
+    {
+      "key": "fs",
+      "label": "File systems"
+    },
+    {
+      "key": "security",
+      "label": "OS security"
+    }
+  ]
+}

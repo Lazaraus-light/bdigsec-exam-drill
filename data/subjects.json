@@ -21,7 +21,7 @@
 
     { "slug": "sammenkoblede-nettverk", "name": "Sammenkoblede nettverk og nettverkssikkerhet", "code": "DCST2001", "semester": 3, "file": "data/subjects/sammenkoblede-nettverk.json", "questions": 66, "nameVerified": true },
     { "slug": "examen-philosophicum", "name": "Examen philosophicum", "code": "EXPH0300", "semester": 3, "file": null, "questions": 0, "nameVerified": false },
-    { "slug": "operativsystemer", "name": "Operativsystemer", "code": "IDATT2202", "semester": 3, "file": null, "questions": 0, "nameVerified": false },
+    { "slug": "operativsystemer", "name": "Operativsystemer", "code": "IDATT2202", "semester": 3, "file": "data/subjects/operativsystemer.json", "questions": 60, "nameVerified": true },
     { "slug": "webutvikling", "name": "Webutvikling", "code": "IT2810", "semester": 3, "file": null, "questions": 0, "nameVerified": true },
 
     { "slug": "risikostyring", "name": "Risikostyring", "code": "DCST2005", "semester": 4, "file": "data/subjects/risikostyring.json", "questions": 391, "nameVerified": true },
