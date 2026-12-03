@@ -15,7 +15,7 @@
     { "slug": "informasjonsteknologi-grunnkurs", "name": "Informasjonsteknologi, grunnkurs (Python)", "code": "TDT4109", "semester": 1, "file": null, "questions": 0, "nameVerified": false },
 
     { "slug": "infrastruktur-sikre-grunntjenester", "name": "Infrastruktur: sikre grunntjenester", "code": "DCST1005", "semester": 2, "file": null, "questions": 0, "nameVerified": true },
-    { "slug": "datakommunikasjon-og-nettverk", "name": "Datakommunikasjon og nettverk", "code": "DCST1006", "semester": 2, "file": null, "questions": 0, "nameVerified": true },
+    { "slug": "datakommunikasjon-og-nettverk", "name": "Datakommunikasjon og nettverk", "code": "DCST1006", "semester": 2, "file": "data/subjects/datakommunikasjon-og-nettverk.json", "questions": 118, "nameVerified": true },
     { "slug": "databaser", "name": "Databaser", "code": "IDATT2002", "semester": 2, "file": null, "questions": 0, "nameVerified": true },
     { "slug": "objektorientert-programmering", "name": "Objektorientert programmering (Java)", "code": "TDT4100", "semester": 2, "file": null, "questions": 0, "nameVerified": true },
 
