@@ -25,10 +25,22 @@ def base_url():
 
 @pytest.fixture(autouse=True)
 def _hermetic(page, base_url):
-    """Block every request that leaves the local server (Google Fonts) and collect JS errors.
+    """Fail the test on any request that leaves the local server (the site calls no outside
+    services), on any missing local file, and on any JavaScript error.
     Each test gets a fresh browser context, so localStorage starts empty."""
-    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base_url) else r.abort())
     errors = []
+
+    def route(r):
+        if r.request.url.startswith(base_url):
+            r.continue_()
+        else:
+            errors.append(f"outside request: {r.request.url}")
+            r.abort()
+
+    page.route("**/*", route)
+    page.on("response", lambda resp: resp.status >= 400 and resp.url.startswith(base_url)
+            and not resp.url.endswith("/favicon.ico")
+            and errors.append(f"HTTP {resp.status}: {resp.url}"))
     page.on("pageerror", lambda e: errors.append(f"page error: {e}"))
     page.on("console", lambda m: m.type == "error"
             and (m.location or {}).get("url", "").startswith(base_url)
