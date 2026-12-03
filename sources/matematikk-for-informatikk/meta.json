@@ -1,0 +1,96 @@
+{
+  "subject": {
+    "slug": "matematikk-for-informatikk",
+    "name": "Matematikk for informatikk",
+    "code": "DCST1004",
+    "intro": "{count} spørsmål fra sju eksamener (2020–2024) med retteveiledning: logikk, mengder, funksjoner, kombinatorikk, tallteori, RSA og Diffie–Hellman, grafer og induksjon. Eksamen er skriftlig regning, så oppgavene er gjort om til flervalg der svaret er det samme som i retteveiledningen, og alle tall er regnet ut på nytt. Regn selv før du velger.",
+    "examSize": 20,
+    "mapTitle": "Tallteori, kryptografi, logikk og grafer kommer hvert år",
+    "mapNote": "Very likely betyr at temaet var med på alle de tre siste eksamensårene (2022, 2023 og 2024-kontinuasjonen), eller på minst fem eksamener med to av de siste. Bare oppgaver som lar seg gjøre om til flervalg uten figur er med; Prim- og Dijkstra-oppgavene med tegnede grafer og matriseoppgavene er utelatt.",
+    "kindLabels": {
+      "official": "Eksamensoppgave som flervalg"
+    },
+    "updated": "2026-12-03"
+  },
+  "sets": [
+    {
+      "key": "bank",
+      "label": "Eksamener 2020–24",
+      "kind": "official",
+      "answerLabel": "Svaret (fra retteveiledningen)",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "H20",
+          "label": "Høst 2020",
+          "year": 2020
+        },
+        {
+          "key": "V21",
+          "label": "Vår 2021",
+          "year": 2021
+        },
+        {
+          "key": "V22",
+          "label": "Vår 2022",
+          "year": 2022
+        },
+        {
+          "key": "H22",
+          "label": "Høst 2022",
+          "year": 2022
+        },
+        {
+          "key": "V23",
+          "label": "Vår 2023",
+          "year": 2023
+        },
+        {
+          "key": "H23",
+          "label": "Høst 2023",
+          "year": 2023
+        },
+        {
+          "key": "K23",
+          "label": "Høst 2023 konte (aug. 2024)",
+          "year": 2024
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "key": "logikk",
+      "label": "Logikk og logiske kretser"
+    },
+    {
+      "key": "mengder",
+      "label": "Mengder"
+    },
+    {
+      "key": "funksjoner",
+      "label": "Funksjoner og relasjoner"
+    },
+    {
+      "key": "komb",
+      "label": "Kombinatorikk"
+    },
+    {
+      "key": "tallteori",
+      "label": "Tallteori og kongruenser"
+    },
+    {
+      "key": "krypto",
+      "label": "RSA og Diffie–Hellman"
+    },
+    {
+      "key": "grafer",
+      "label": "Grafteori"
+    },
+    {
+      "key": "induksjon",
+      "label": "Induksjon"
+    }
+  ]
+}
