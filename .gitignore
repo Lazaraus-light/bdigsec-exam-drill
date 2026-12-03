@@ -1,0 +1,22 @@
+# Course files never go in the repo — only extracted JSON in sources/<slug>/
+*.pdf
+*.pptx
+*.ppt
+*.docx
+*.doc
+*.zip
+*.key
+sources/*/raw/
+
+# Build / tooling leftovers
+_site/
+__pycache__/
+*.pyc
+.venv/
+shots/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+.claude

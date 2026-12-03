@@ -1,0 +1,50 @@
+name: Validate and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate question banks
+        run: python3 tools/validate.py
+      - name: Refuse committed course files
+        run: |
+          bad=$(git ls-files | grep -Ei '\.(pdf|pptx?|docx?|zip|key)$|^sources/[^/]+/raw/' || true)
+          if [ -n "$bad" ]; then echo "Course files must not be committed:"; echo "$bad"; exit 1; fi
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html quiz.html assets data _site/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  deploy:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
