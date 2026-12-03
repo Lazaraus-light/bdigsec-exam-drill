@@ -10,9 +10,9 @@ Turns a course folder (past exams, answer keys, Kahoot/quiz exports, slides, boo
 constraints (no course files in git, no codes in the UI, never reuse IDs, cite sources) apply here.
 The IIKG3020 build in `tools/reference/iikg3020/` is the worked example.
 
-Course material for this programme lives **outside** the repo, by default in
-`/Users/gramzon/Documents/Bdigsec/BDIGSEC/<n>. semester/<CODE> - <name>/`. Ignore `Bord13`,
-`Gruppe NN` and other group folders.
+Course material for this programme lives **outside** the repo, usually in a course folder laid out
+as `<course root>/<n>. semester/<CODE> - <name>/`. Ask the owner where the course root is on their
+machine; never write a local path into the repo. Ignore `Bord13`, `Gruppe NN` and other group folders.
 
 ## 0. Survey and plan (before writing anything)
 1. Find the subject in `data/subjects.json` (slug, name, code, semester). If `nameVerified` is
