@@ -24,14 +24,14 @@
     { "slug": "operativsystemer", "name": "Operativsystemer", "code": "IDATT2202", "semester": 3, "file": "data/subjects/operativsystemer.json", "questions": 60, "nameVerified": true },
     { "slug": "webutvikling", "name": "Webutvikling", "code": "IT2810", "semester": 3, "file": null, "questions": 0, "nameVerified": true },
 
-    { "slug": "risikostyring", "name": "Risikostyring", "code": "DCST2005", "semester": 4, "file": null, "questions": 0, "nameVerified": false },
+    { "slug": "risikostyring", "name": "Risikostyring", "code": "DCST2005", "semester": 4, "file": "data/subjects/risikostyring.json", "questions": 391, "nameVerified": true },
     { "slug": "it-tjenesteforvaltning", "name": "IT-tjenesteforvaltning", "code": "INFT2004", "semester": 4, "file": null, "questions": 0, "nameVerified": false },
     { "slug": "programvareutvikling", "name": "Programvareutvikling", "code": "TDT4140", "semester": 4, "file": null, "questions": 0, "nameVerified": false },
-    { "slug": "programvaresikkerhet-og-personvern", "name": "Programvaresikkerhet og personvern", "code": "TDT4237", "semester": 4, "file": null, "questions": 0, "nameVerified": true },
+    { "slug": "programvaresikkerhet-og-personvern", "name": "Programvaresikkerhet og personvern", "code": "TDT4237", "semester": 4, "file": "data/subjects/programvaresikkerhet-og-personvern.json", "questions": 75, "nameVerified": true },
 
-    { "slug": "infrastruktur-som-kode", "name": "Infrastruktur som kode", "code": "DCST3005", "semester": 5, "file": null, "questions": 0, "nameVerified": true },
+    { "slug": "infrastruktur-som-kode", "name": "Infrastruktur som kode", "code": "DCST3005", "semester": 5, "file": "data/subjects/infrastruktur-som-kode.json", "questions": 36, "nameVerified": true },
     { "slug": "etisk-hacking", "name": "Etisk hacking og penetrasjonstesting", "code": "IIK3100", "semester": 5, "file": null, "questions": 0, "nameVerified": true },
     { "slug": "hendelseshandtering", "name": "Hendelseshåndtering", "code": "IIKG3020", "semester": 5, "file": "data/subjects/hendelseshandtering.json", "questions": 153, "nameVerified": false },
-    { "slug": "skytjenester", "name": "Skytjenester", "code": "INFT2504", "semester": 5, "file": null, "questions": 0, "nameVerified": false }
+    { "slug": "skytjenester", "name": "Skytjenester", "code": "INFT2504", "semester": 5, "file": "data/subjects/skytjenester.json", "questions": 50, "nameVerified": true }
   ]
 }
