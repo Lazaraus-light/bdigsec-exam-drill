@@ -11,7 +11,7 @@
   "subjects": [
     { "slug": "infrastruktur-grunnleggende", "name": "Infrastruktur: grunnleggende ferdigheter", "code": "DCST1001", "semester": 1, "file": null, "questions": 0, "nameVerified": true },
     { "slug": "cybersikkerhet-og-teamarbeid", "name": "Cybersikkerhet og teamarbeid", "code": "DCST1002", "semester": 1, "file": null, "questions": 0, "nameVerified": true },
-    { "slug": "matematikk-for-informatikk", "name": "Matematikk for informatikk", "code": "DCST1004", "semester": 1, "file": null, "questions": 0, "nameVerified": true },
+    { "slug": "matematikk-for-informatikk", "name": "Matematikk for informatikk", "code": "DCST1004", "semester": 1, "file": "data/subjects/matematikk-for-informatikk.json", "questions": 38, "nameVerified": true },
     { "slug": "informasjonsteknologi-grunnkurs", "name": "Informasjonsteknologi, grunnkurs (Python)", "code": "TDT4109", "semester": 1, "file": null, "questions": 0, "nameVerified": false },
 
     { "slug": "infrastruktur-sikre-grunntjenester", "name": "Infrastruktur: sikre grunntjenester", "code": "DCST1005", "semester": 2, "file": null, "questions": 0, "nameVerified": true },

@@ -1,0 +1,686 @@
+[
+ {
+  "id": "K23-1a",
+  "set": "bank",
+  "group": "K23",
+  "topic": "logikk",
+  "question": "Formelen F er sann nøyaktig for (p,q,r) = (S,S,S), (S,S,U) og (S,U,S), og usann ellers. Hvilket uttrykk er F på disjunktiv normalform?",
+  "options": [
+   "(p ∧ q ∧ r) ∨ (p ∧ q ∧ ¬r) ∨ (p ∧ ¬q ∧ r)",
+   "(p ∧ q) ∨ r",
+   "(¬p ∧ ¬q ∧ ¬r) ∨ (p ∧ q ∧ r)",
+   "(p ∨ q ∨ r) ∧ (p ∨ q ∨ ¬r) ∧ (p ∨ ¬q ∨ r)"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "DNF: ta med én elementærkonjunksjon for hver linje der F er sann. Det andre alternativet er på konjunktiv form.",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 1a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-1b",
+  "set": "bank",
+  "group": "K23",
+  "topic": "logikk",
+  "question": "Hva er et enklest mulig uttrykk for G = (p ∧ ¬q ∧ r) ∨ (p ∧ q ∧ r) ∨ (p ∧ ¬q ∧ ¬r)?",
+  "options": [
+   "p ∨ (r ∧ ¬q)",
+   "p ∧ (r ∨ ¬q)",
+   "p ∧ ¬q",
+   "p ∧ r"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Trekk ut p (distributivloven), bruk ¬q ∨ q = t og identitetsloven, og fordel igjen: G = p ∧ (r ∨ ¬q).",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 1b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-2d",
+  "set": "bank",
+  "group": "K23",
+  "topic": "logikk",
+  "question": "Argumentet: «Hvis det ikke regner eller det blåser, så er det godt tørkevær. Det regner. Derfor er det ikke godt tørkevær.» Med p = det regner, q = det blåser, r = godt tørkevær: er argumentet gyldig?",
+  "options": [
+   "Ja, fordi premissene aldri kan være sanne samtidig",
+   "Ja, det følger av modus ponens",
+   "Nei. Med p, q og r alle sanne er premissene (¬p ∨ q) → r og p sanne, men konklusjonen ¬r usann",
+   "Nei, fordi første premiss alltid er usant"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Et argument er gyldig bare hvis konklusjonen er sann på alle linjer der premissene er sanne. Det blåser og regner: tørkevær er mulig.",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 2c–d; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-3b",
+  "set": "bank",
+  "group": "K23",
+  "topic": "grafer",
+  "question": "Et universitet vil binde sammen 10 bygninger i ett sammenhengende nett så billig som mulig. Hva slags graf er resultatet av Prims algoritme?",
+  "options": [
+   "En Euler-krets",
+   "Et minimalt spenntre",
+   "En bipartitt graf",
+   "En komplett graf"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Prims algoritme legger til den billigste kanten som når en ny node, til alle n noder er med: n − 1 kanter, ingen sykler, minst mulig totalvekt.",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 3b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-4a",
+  "set": "bank",
+  "group": "K23",
+  "topic": "tallteori",
+  "question": "Euklids algoritme gir gcd(1001, 121). Finnes det en multiplikativ invers til 121 modulo 1001?",
+  "options": [
+   "Ja, inversen er 8",
+   "Nei, fordi 121 er et kvadrattall",
+   "Ja, fordi 1001 er et primtall",
+   "Nei, gcd(1001, 121) = 11, så 121 har ingen invers modulo 1001"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "1001 = 8·121 + 33, 121 = 3·33 + 22, 33 = 1·22 + 11, 22 = 2·11. En invers finnes bare når gcd er 1. (1001 = 7·11·13 er ikke primtall.)",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 4a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-4b",
+  "set": "bank",
+  "group": "K23",
+  "topic": "tallteori",
+  "question": "Hva er den multiplikative inversen til 144 modulo 1007?",
+  "options": [
+   "7",
+   "Den finnes ikke",
+   "143",
+   "6"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "1007 = 6·144 + 143 og 144 = 143 + 1, så gcd = 1. Baklengs: 1 = 144 − 143 = 144·7 − 1007, og 7·144 = 1008 ≡ 1 (mod 1007).",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 4b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-5a",
+  "set": "bank",
+  "group": "K23",
+  "topic": "komb",
+  "question": "En student skal velge tre av 10 fag. Hvor mange ulike kombinasjoner finnes?",
+  "options": [
+   "120",
+   "720",
+   "1000",
+   "30"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "Rekkefølgen betyr ikke noe: C(10, 3) = 120. 720 er antall ordnede utvalg (10·9·8).",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 5a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-5b",
+  "set": "bank",
+  "group": "K23",
+  "topic": "komb",
+  "question": "Blant de 10 fagene er 3 mattefag, 3 naturvitenskapsfag og 4 språkfag. Hvor mange måter kan studenten velge ett av hver type?",
+  "options": [
+   "10",
+   "36",
+   "120",
+   "24"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Multiplikasjonsprinsippet: 3 · 3 · 4 = 36.",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 5b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-5c",
+  "set": "bank",
+  "group": "K23",
+  "topic": "komb",
+  "question": "Tre deltidsstudenter tar ett av de 10 fagene hver, og flere kan ta samme fag. På hvor mange måter kan de fordele seg?",
+  "options": [
+   "720",
+   "120",
+   "1000",
+   "30"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Hver student har 10 valg: 10 · 10 · 10 = 1000.",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 5c; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "K23-6b",
+  "set": "bank",
+  "group": "K23",
+  "topic": "mengder",
+  "question": "A = {1, 4, 6, 9}, B = {1, 3, 7, 8, 9} og C = {2, 4, 5, 7, 9}. Hva er A \\ B og A ∩ C?",
+  "options": [
+   "A \\ B = {4, 6} og A ∩ C = {9}",
+   "A \\ B = {1, 9} og A ∩ C = {2, 5, 7}",
+   "A \\ B = {3, 7, 8} og A ∩ C = {4, 9}",
+   "A \\ B = {4, 6} og A ∩ C = {4, 9}"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "A \\ B er elementene i A som ikke er i B. Merk at oppgaven skrev A = {1, 4, 1, 6, 9}: gjentatte elementer telles én gang.",
+  "source": "Eksamen Høst 2023 konte (aug. 2024), oppgave 6b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H23-4",
+  "set": "bank",
+  "group": "H23",
+  "topic": "tallteori",
+  "question": "Hva er gcd(1012, 135)?",
+  "options": [
+   "1",
+   "3",
+   "5",
+   "135"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "1012 = 7·135 + 67, 135 = 2·67 + 1, 67 = 67·1 + 0. Tallene er altså innbyrdes primiske.",
+  "source": "Eksamen Høst 2023, oppgave 4; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H23-5a",
+  "set": "bank",
+  "group": "H23",
+  "topic": "krypto",
+  "question": "Diffie–Hellman med p = 97 og g = 7. Dag Olav velger det hemmelige tallet a = 13. Hvilket tall sender han til Markus?",
+  "options": [
+   "91",
+   "13",
+   "38",
+   "7"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Han sender g^a mod p = 7^13 mod 97 = 38. Regn med gjentatt kvadrering: 7² = 49, 7⁴ ≡ 73, 7⁸ ≡ 91, og 7^13 = 7⁸·7⁴·7.",
+  "source": "Eksamen Høst 2023, oppgave 5a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H23-5b",
+  "set": "bank",
+  "group": "H23",
+  "topic": "krypto",
+  "question": "Markus sender 28 = 7^b mod 97 til Dag Olav (som har a = 13). Hvilken felles nøkkel får de?",
+  "options": [
+   "28",
+   "38",
+   "42",
+   "13"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Dag Olav regner 28^a mod p = 28^13 mod 97 = 42. Markus får det samme fra 38^b, fordi begge er 7^(ab) mod 97.",
+  "source": "Eksamen Høst 2023, oppgave 5b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H23-6",
+  "set": "bank",
+  "group": "H23",
+  "topic": "grafer",
+  "question": "Hvor mange ikke-isomorfe trær finnes det med seks noder?",
+  "options": [
+   "11",
+   "36",
+   "6",
+   "5"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Oppgaven oppgir selv at det finnes 6. Til sammenligning har fem noder 3 og sju noder 11 ikke-isomorfe trær.",
+  "source": "Eksamen Høst 2023, oppgave 6; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H23-6x",
+  "set": "bank",
+  "group": "H23",
+  "topic": "grafer",
+  "question": "Hvor mange kanter har et tre med seks noder?",
+  "options": [
+   "15",
+   "Det avhenger av treet",
+   "5",
+   "6"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Et tre med n noder har alltid n − 1 kanter; ellers ville det enten vært usammenhengende eller hatt en sykel.",
+  "source": "Eksamen Høst 2023, oppgave 6; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V23-15a",
+  "set": "bank",
+  "group": "V23",
+  "topic": "krypto",
+  "question": "RSA med p = 7 og q = 43, så n = 301 og φ(n) = 252. Hvilket av tallene 3, 4, 5, 6, 7, 8 kan brukes som offentlig eksponent e?",
+  "options": [
+   "4",
+   "5",
+   "3",
+   "7"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "e må være innbyrdes primisk med φ(n) = 252 = 2²·3²·7. Av tallene er bare 5 det.",
+  "source": "Eksamen Vår 2023, oppgave 15a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V23-15b",
+  "set": "bank",
+  "group": "V23",
+  "topic": "krypto",
+  "question": "Med e = 5 og φ(n) = 252: hvilket av tallene 23, 101, 149, 155, 229, 241 er den private eksponenten d?",
+  "options": [
+   "149",
+   "101",
+   "155",
+   "23"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "d er inversen til e modulo φ(n): 5 · 101 = 505 = 2·252 + 1.",
+  "source": "Eksamen Vår 2023, oppgave 15b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V23-14a",
+  "set": "bank",
+  "group": "V23",
+  "topic": "tallteori",
+  "question": "Hvilket par (x, y) er en løsning av den diofantiske ligningen 432x + 124y = 4?",
+  "options": [
+   "x = 1, y = −3",
+   "x = 7, y = −2",
+   "x = −2, y = 7",
+   "x = 2, y = −7"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Euklid: 432 = 3·124 + 60, 124 = 2·60 + 4, 60 = 15·4, så gcd = 4. Baklengs: 4 = 124 − 2·60 = 124 − 2(432 − 3·124) = 7·124 − 2·432.",
+  "source": "Eksamen Vår 2023, oppgave 14a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V23-17a",
+  "set": "bank",
+  "group": "V23",
+  "topic": "komb",
+  "question": "Hvor mange passord med nøyaktig fire symboler kan lages av de 26 små bokstavene (gjentakelse tillatt)?",
+  "options": [
+   "358 800",
+   "14 950",
+   "104",
+   "456 976"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "Utvalg med tilbakelegging der rekkefølgen teller: 26⁴ = 456 976. 26·25·24·23 = 358 800 er uten gjentakelse.",
+  "source": "Eksamen Vår 2023, oppgave 17a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V23-5",
+  "set": "bank",
+  "group": "V23",
+  "topic": "induksjon",
+  "question": "Induksjonsbevis for at n⁵ − n er delelig med 5. Hva er nøkkelen i induksjonssteget?",
+  "options": [
+   "Det holder å sjekke n = 0, 1, 2, 3, 4",
+   "(n+1)⁵ = n⁵ + 1",
+   "(n+1)⁵ − (n+1) = (n⁵ − n) + 5(n⁴ + 2n³ + 2n² + n), og begge leddene er delelige med 5",
+   "n⁵ − n = n(n⁴ − 1), som alltid er et partall"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Binomialutvidelsen gir (n+1)⁵ = n⁵ + 5n⁴ + 10n³ + 10n² + 5n + 1. Trekk fra n + 1 og bruk induksjonshypotesen på n⁵ − n.",
+  "source": "Eksamen Vår 2023, oppgave 5; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H22-8",
+  "set": "bank",
+  "group": "H22",
+  "topic": "tallteori",
+  "question": "Regn ut (6 · (4533546 + 3535353535))¹² mod 100.",
+  "options": [
+   "86",
+   "96",
+   "36",
+   "16"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Regn mod 100 hele veien: 4533546 + 3535353535 ≡ 46 + 35 = 81, og 6·81 = 486 ≡ 86. Så 86² ≡ 96, 86⁴ ≡ 96² ≡ 16, 86⁸ ≡ 16² ≡ 56, og 86¹² = 86⁸·86⁴ ≡ 56·16 = 896 ≡ 96.",
+  "source": "Eksamen Høst 2022, oppgave 8; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H22-9a",
+  "set": "bank",
+  "group": "H22",
+  "topic": "krypto",
+  "question": "Ane har offentlig nøkkel n = 187, e = 67. Bjørn krypterer M = 35. Hva er chifferteksten?",
+  "options": [
+   "35",
+   "52",
+   "18",
+   "103"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "C = 35⁶⁷ mod 187 = 18, med gjentatt kvadrering over binærutviklingen 67 = 1000011₂. (52 og 103 er mellomresultater i utregningen.)",
+  "source": "Eksamen Høst 2022, oppgave 9a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H22-10b",
+  "set": "bank",
+  "group": "H22",
+  "topic": "krypto",
+  "question": "n = 187 = 11 · 17 og e = 67. Hva er Anes private eksponent d?",
+  "options": [
+   "160",
+   "123",
+   "67",
+   "43"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "φ(n) = 10·16 = 160. Løs 67d ≡ 1 (mod 160) med utvidet Euklid: d = 43, fordi 67·43 = 2881 = 18·160 + 1.",
+  "source": "Eksamen Høst 2022, oppgave 10b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H22-4",
+  "set": "bank",
+  "group": "H22",
+  "topic": "logikk",
+  "question": "S ≡ (p ∧ q) ∨ ¬r og T ≡ (p ∧ (q ∧ r)) ↔ ((p ∨ q) ∨ r). For hvor mange av de 8 tilordningene av p, q, r er T sann?",
+  "options": [
+   "4",
+   "2",
+   "8",
+   "5"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Venstre side er sann bare når alle er sanne; høyre side er usann bare når alle er usanne. De er like i nøyaktig to tilfeller: alle sanne og alle usanne.",
+  "source": "Eksamen Høst 2022, oppgave 4–5; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H22-4x",
+  "set": "bank",
+  "group": "H22",
+  "topic": "logikk",
+  "question": "Er S ≡ (p ∧ q) ∨ ¬r og T ≡ (p ∧ (q ∧ r)) ↔ ((p ∨ q) ∨ r) logisk ekvivalente?",
+  "options": [
+   "Ja",
+   "Ja, fordi begge er tautologier",
+   "Nei, fordi S er en kontradiksjon",
+   "Nei, S er sann i 5 av 8 linjer og T bare i 2"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "Ekvivalens krever samme sannhetsverdi på hver linje i sannhetstabellen.",
+  "source": "Eksamen Høst 2022, oppgave 4–5; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H22-3",
+  "set": "bank",
+  "group": "H22",
+  "topic": "induksjon",
+  "question": "Induksjonsbevis for at den komplette grafen Kₙ har n(n − 1)/2 kanter. Hva skjer i induksjonssteget fra Kₙ til Kₙ₊₁?",
+  "options": [
+   "Den nye noden kobles til alle de n gamle, så antall kanter blir n(n − 1)/2 + n = (n + 1)n/2",
+   "Antall kanter dobles",
+   "Den nye noden får n + 1 kanter",
+   "Det kommer én ny kant"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "Grunnsteget: K₁ har 0 = 1·0/2 kanter.",
+  "source": "Eksamen Høst 2022, oppgave 3; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V22-1",
+  "set": "bank",
+  "group": "V22",
+  "topic": "mengder",
+  "question": "U = {1, 2, …, 24}, A = tallene i U som er delelige med 4, og B = tallene som er delelige med 9. Hva er |A ∪ B|?",
+  "options": [
+   "6",
+   "9",
+   "2",
+   "8"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "A = {4, 8, 12, 16, 20, 24} og B = {9, 18}. A ∩ B = ∅ (minste felles multiplum 36 > 24), så |A ∪ B| = 6 + 2 = 8.",
+  "source": "Eksamen Vår 2022, oppgave 1; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V22-3i",
+  "set": "bank",
+  "group": "V22",
+  "topic": "funksjoner",
+  "question": "A = {0, 1, 2, 3} og B = {3, 4, 5, 6, 7, 8}. Hvor mange funksjoner f: A → B finnes?",
+  "options": [
+   "360",
+   "24",
+   "1296",
+   "4096"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Hvert av de 4 elementene i A kan sendes til 6 verdier: 6⁴ = 1296.",
+  "source": "Eksamen Vår 2022, oppgave 3i; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V22-3ii",
+  "set": "bank",
+  "group": "V22",
+  "topic": "funksjoner",
+  "question": "Med A = {0, 1, 2, 3} og B = {3, 4, 5, 6, 7, 8}: hvor mange av funksjonene f: A → B er injektive?",
+  "options": [
+   "0",
+   "1296",
+   "15",
+   "360"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "Ulike elementer må få ulike verdier: 6 · 5 · 4 · 3 = 360. Ingen er surjektive, siden |A| < |B|.",
+  "source": "Eksamen Vår 2022, oppgave 3; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V22-7a",
+  "set": "bank",
+  "group": "V22",
+  "topic": "tallteori",
+  "question": "Løs den lineære kongruensen 3x ≡ 1 (mod 40).",
+  "options": [
+   "x ≡ 13 (mod 40)",
+   "x ≡ 27 (mod 40)",
+   "Ingen løsning",
+   "x ≡ 3 (mod 40)"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "40 = 13·3 + 1, så 1 = 40 − 13·3, dvs. x ≡ −13 ≡ 27. Kontroll: 3·27 = 81 = 2·40 + 1.",
+  "source": "Eksamen Vår 2022, oppgave 7a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V21-3a",
+  "set": "bank",
+  "group": "V21",
+  "topic": "tallteori",
+  "question": "Utvidet Euklid: hvilke heltall u og v gir 11u + 480v = 1?",
+  "options": [
+   "u = 11, v = −1",
+   "u = −3, v = 131",
+   "u = 131, v = −3",
+   "u = 43, v = −1"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "480 = 43·11 + 7, 11 = 7 + 4, 7 = 4 + 3, 4 = 3 + 1. Baklengs gir 1 = 131·11 − 3·480.",
+  "source": "Eksamen Vår 2021, oppgave 3a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V21-3c",
+  "set": "bank",
+  "group": "V21",
+  "topic": "krypto",
+  "question": "Per bruker p = 17, q = 31 og e = 11 i RSA. Hva er den private nøkkelen d?",
+  "options": [
+   "131",
+   "11",
+   "480",
+   "527"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "φ(n) = 16·30 = 480, og d er inversen til 11 modulo 480, som er u fra forrige deloppgave: 131.",
+  "source": "Eksamen Vår 2021, oppgave 3c; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V21-3d",
+  "set": "bank",
+  "group": "V21",
+  "topic": "krypto",
+  "question": "Med n = 17 · 31 = 527 og e = 11: hva blir meldingen P = 4 kryptert?",
+  "options": [
+   "44",
+   "438",
+   "4",
+   "131"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "C = 4¹¹ mod 527 = 4 194 304 mod 527 = 438.",
+  "source": "Eksamen Vår 2021, oppgave 3d; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V21-5a",
+  "set": "bank",
+  "group": "V21",
+  "topic": "komb",
+  "question": "Passord på 5 tegn kan bruke A–Z, a–z og 0–9 (gjentakelse tillatt). Hvor mange passord finnes?",
+  "options": [
+   "5⁶²",
+   "62 · 61 · 60 · 59 · 58",
+   "62⁵ = 916 132 832",
+   "C(62, 5)"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "26 + 26 + 10 = 62 tegn, utvalg med tilbakelegging der rekkefølgen teller.",
+  "source": "Eksamen Vår 2021, oppgave 5a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H20-6a",
+  "set": "bank",
+  "group": "H20",
+  "topic": "krypto",
+  "question": "Hva baserer sikkerheten i RSA seg på?",
+  "options": [
+   "Det er nesten umulig å vite om et stort tall er et primtall",
+   "Det er svært vanskelig å faktorisere store tall som bare har store primtallsfaktorer",
+   "Det finnes svært få primtall",
+   "Den offentlige nøkkelen holdes hemmelig"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Primtallstesting er tvert imot raskt, noe RSA er avhengig av for å finne p og q. Kjenner man faktorene, kan man regne ut φ(n) og d.",
+  "source": "Eksamen Høst 2020, oppgave 6a; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H20-6b",
+  "set": "bank",
+  "group": "H20",
+  "topic": "krypto",
+  "question": "Alice har offentlig nøkkel n = 10403, e = 7. Bob krypterer M = 177. Hva sender han?",
+  "options": [
+   "177",
+   "1239",
+   "10403",
+   "7800"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "C = 177⁷ mod 10403 = 7800. (10403 = 101·103.)",
+  "source": "Eksamen Høst 2020, oppgave 6b; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H20-7",
+  "set": "bank",
+  "group": "H20",
+  "topic": "induksjon",
+  "question": "Induksjonsbevis for 1 + 2 + 2² + … + 2ⁿ = 2ⁿ⁺¹ − 1. Hva er induksjonssteget?",
+  "options": [
+   "Vis formelen for n = 0 og n = 1",
+   "Del summen i to like store deler",
+   "Anta formelen for n; legg til 2ⁿ⁺¹ på begge sider: 2ⁿ⁺¹ − 1 + 2ⁿ⁺¹ = 2ⁿ⁺² − 1",
+   "Multipliser begge sider med 2"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Grunnsteget er n = 0: 1 = 2¹ − 1.",
+  "source": "Eksamen Høst 2020, oppgave 7; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H20-3",
+  "set": "bank",
+  "group": "H20",
+  "topic": "funksjoner",
+  "question": "Relasjonen «a ~ b hvis a − b er delelig med 3» på heltallene. Hvilke egenskaper har den?",
+  "options": [
+   "Refleksiv, symmetrisk og transitiv, altså en ekvivalensrelasjon",
+   "Antisymmetrisk og transitiv, altså en ordning",
+   "Bare refleksiv",
+   "Symmetrisk, men ikke transitiv"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "a − a = 0; hvis 3 | a − b så 3 | b − a; og 3 | a − b og 3 | b − c gir 3 | a − c. Ekvivalensklassene er de tre restklassene mod 3. [Inference] Eksempelet er Claudes; eksamensoppgaven hadde andre relasjoner av samme type.",
+  "source": "Eksamen Høst 2020, oppgave 3; retteveiledning",
+  "badge": "Skriveoppgave som flervalg"
+ }
+]
