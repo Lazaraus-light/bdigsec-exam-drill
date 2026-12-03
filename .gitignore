@@ -19,4 +19,5 @@ shots/
 .DS_Store
 .vscode/
 .idea/
-.claude
+
+.claude/settings.local.json
