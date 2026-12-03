@@ -22,21 +22,53 @@ Contributors who have had a pull request merged are added below.
   want to look after a subject.
 - **Contributor:** anyone who opens an issue or a pull request.
 
-## How to contribute
-1. **Report a wrong answer or a typo:** open an issue with the subject, the question text (or
-   its ID, shown in the History tab), what's wrong and your source (slide, book page or answer key).
-2. **Add or extend a subject:** read [CLAUDE.md](CLAUDE.md) and the exam-drill-builder skill
-   (`.claude/skills/exam-drill-builder/SKILL.md`). Work on a branch named `add-<slug>`, one
-   subject per pull request.
-3. **Fix the site:** the site is plain HTML, CSS and JS, with no build step. Use the existing
-   colours and CSS variables in `assets/css/theme.css`.
+## Workflow
+Every change starts as an issue. Nobody, the owner included, can push straight to `main`.
+
+1. **Open an issue:** go to **Issues → New issue** and pick the form that fits. The form adds a
+   `type:` label and a `triage` label.
+
+   | Form | Label | Use it for |
+   |---|---|---|
+   | Wrong answer or typo in a question | `type: content` | A question has the wrong answer, a typo, or a bad source or explanation |
+   | Add or extend a subject | `type: subject` | A new question bank, or a new exam year for an existing one |
+   | Site bug | `type: bug` | Something on the site is broken |
+   | Feature request | `type: feature` | An idea for the site or the quiz engine |
+   | Docs, CI or tooling | `type: chore` | Documentation, workflows, tests, the validator |
+
+2. **Wait for triage:** the owner removes `triage` and assigns the issue. Check the issue is
+   assigned to you before you start, so two people don't do the same work.
+3. **Create a branch from the issue:** in the issue's sidebar, go to **Development → Create a
+   branch** and choose *Checkout locally*. You can also run `gh issue develop <number> --checkout`.
+   The branch name starts with the issue number, for example `12-add-databaser`.
+4. **Make the change:** keep it to one subject or one fix per branch. Run the checks below.
+5. **Open a pull request:** the template starts with `Closes #<number>`, so fill in the number.
+   These checks must pass before you can merge:
+   - `validate`: the question banks pass the validator, and no course files are committed.
+   - `e2e`: the end-to-end tests pass in Chromium.
+   - `linked-issue`: the pull request closes an issue.
+
+   The branch must also be up to date with `main`. Use **Update branch** if GitHub asks.
+6. **Merge:** the owner squash-merges. The branch is deleted, the issue closes, and the site
+   redeploys.
 
 Before you open a pull request:
 ```bash
-python3 tools/validate.py          # must print 0 errors
-python3 tools/test_site.py --shots /tmp/shots   # must print OK; look at the screenshots
+pip install -r tests/requirements.txt && python3 -m playwright install chromium   # once
+python3 tools/validate.py                         # must print 0 errors
+python3 -m pytest                                 # end-to-end tests, must pass
+python3 tools/test_site.py --shots /tmp/shots     # look at the screenshots, desktop and phone
 ```
-CI runs the validator on every pull request. Only the owner merges.
+
+## What to contribute
+- **Report a wrong answer or a typo:** use the content form. Include the question ID (shown in
+  the History tab's summary) and your source (slide, book page or answer key).
+- **Add or extend a subject:** read [CLAUDE.md](CLAUDE.md) and the exam-drill-builder skill
+  (`.claude/skills/exam-drill-builder/SKILL.md`). One subject per pull request. The end-to-end
+  tests pick up a new subject automatically.
+- **Fix the site:** the site is plain HTML, CSS and JS, with no build step. Use the existing
+  colours and CSS variables in `assets/css/theme.css`. If you change the quiz engine or the
+  pages, add tests in `tests/e2e/`.
 
 ## Rules every collaborator follows
 - **Never commit course files** (PDFs, slides, Canvas exports, zip files). Only commit JSON

@@ -1,0 +1,51 @@
+name: Wrong answer or typo in a question
+description: A question has the wrong answer, a typo, a bad explanation or a broken source.
+title: "[Content] "
+labels: ["type: content", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! Please include a source, because the answer keys come from course staff and we only change them with evidence.
+  - type: input
+    id: subject
+    attributes:
+      label: Subject
+      description: The subject name as shown on the site.
+      placeholder: Hendelseshåndtering
+    validations:
+      required: true
+  - type: input
+    id: question
+    attributes:
+      label: Question
+      description: The question ID (shown in the History tab's summary), or the year and number shown on the card, plus the first words of the question.
+      placeholder: "H24-3 · Which metric should be reported to management…"
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - The marked answer is wrong
+        - Typo or unclear wording
+        - The explanation (why) is wrong or missing
+        - The source is wrong or missing
+        - Duplicate question
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and the correct version
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Lecture and slide, book chapter and page, or the official answer key.
+      placeholder: "Lecture 7, slide 23"
+    validations:
+      required: true
