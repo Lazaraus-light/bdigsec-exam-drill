@@ -1,0 +1,1124 @@
+[
+ {
+  "id": "S1-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "routing",
+  "question": "What does the code O mean in a Cisco routing table?",
+  "options": [
+   "A route learned through OSPF",
+   "The router's own interface address (local)",
+   "A static route",
+   "A directly connected network"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "C = connected, L = local (the interface's own address), S = static, O = OSPF.",
+  "source": "Study sheet 1: Routing Fundamentals"
+ },
+ {
+  "id": "S1-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "routing",
+  "question": "What is a floating static route?",
+  "options": [
+   "A route learned by OSPF that is marked static",
+   "A static route that moves between interfaces",
+   "A backup static route configured with a higher administrative distance than the dynamic route, so it is only used if the dynamic route disappears",
+   "A default route with distance 0"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Give it an AD above the dynamic protocol's (e.g. above 110 for OSPF) so it only enters the table on failover.",
+  "source": "Study sheet 1: Routing Fundamentals"
+ },
+ {
+  "id": "S1-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "routing",
+  "question": "What is the difference between an IGP and an EGP?",
+  "options": [
+   "There is no difference",
+   "An IGP is for IPv6 only",
+   "An IGP is always static; an EGP is dynamic",
+   "An IGP routes within one administrative domain (e.g. OSPF); an EGP routes between domains (BGP)"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "OSPF, RIP and EIGRP are IGPs; BGP is the EGP used between autonomous systems.",
+  "source": "Study sheet 1: Routing Fundamentals"
+ },
+ {
+  "id": "S1-4",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "routing",
+  "question": "What is convergence?",
+  "options": [
+   "Combining two routes into one summary",
+   "Merging two VLANs",
+   "The point where all routers agree on the topology and have consistent routing tables",
+   "The moment a router boots"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Fast convergence means less time with black holes or loops after a change.",
+  "source": "Study sheet 1: Routing Fundamentals"
+ },
+ {
+  "id": "S1-5",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "routing",
+  "question": "What is the default administrative distance of OSPF on Cisco routers?",
+  "options": [
+   "1",
+   "90",
+   "120",
+   "110"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Connected = 0, static = 1, EIGRP = 90, OSPF = 110, RIP = 120. Lower AD is more trusted when two sources offer the same prefix.",
+  "source": "Study sheet 1: Routing Fundamentals"
+ },
+ {
+  "id": "S2-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "Which three databases (tables) does an OSPF router maintain?",
+  "options": [
+   "Only the routing table",
+   "Neighbor table, MAC table and NAT table",
+   "Neighbor table, link-state database (topology table) and routing table",
+   "ARP table, MAC table and routing table"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "The adjacency database, the LSDB that SPF runs on, and the forwarding (routing) table with the best routes.",
+  "source": "Study sheet 2: OSPF Core Fundamentals"
+ },
+ {
+  "id": "S2-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "Why does OSPF converge faster than a distance-vector protocol like RIP?",
+  "options": [
+   "OSPF never recalculates routes",
+   "Every router has the full topology and recalculates with SPF as soon as an LSA reports a change, instead of waiting for periodic updates from neighbours",
+   "OSPF uses hop count",
+   "OSPF sends its whole routing table every 30 seconds"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Link-state updates are triggered and flooded; each router computes the shortest path tree itself.",
+  "source": "Study sheet 2: OSPF Core Fundamentals"
+ },
+ {
+  "id": "S2-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "Which algorithm does OSPF use to compute best paths?",
+  "options": [
+   "Dijkstra's shortest path first (SPF)",
+   "Spanning Tree",
+   "Bellman-Ford",
+   "DUAL"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Bellman-Ford is used by distance-vector protocols like RIP; DUAL is EIGRP's algorithm.",
+  "source": "Study sheet 2: OSPF Core Fundamentals"
+ },
+ {
+  "id": "S4-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "Which OSPF packet type discovers neighbours and keeps adjacencies alive?",
+  "options": [
+   "Database Description (DBD)",
+   "Link State Request (LSR)",
+   "Hello",
+   "Link State Update (LSU)"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Hellos are sent to 224.0.0.5 and carry the parameters neighbours must agree on (area, timers, subnet, authentication).",
+  "source": "Study sheet 4: OSPF Packet Types"
+ },
+ {
+  "id": "S4-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "Which OSPF packet type carries the actual LSAs?",
+  "options": [
+   "Database Description (DBD)",
+   "Link State Acknowledgment (LSAck)",
+   "Hello",
+   "Link State Update (LSU)"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "DBD lists LSA headers, LSR asks for missing LSAs, LSU delivers them and LSAck confirms.",
+  "source": "Study sheet 4: OSPF Packet Types"
+ },
+ {
+  "id": "S4-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "During database synchronisation, a router sees from a DBD that its neighbour has an LSA it lacks. What does it send?",
+  "options": [
+   "A Link State Request (LSR)",
+   "A Hello",
+   "A new DBD with the full LSA",
+   "An LSAck"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "The neighbour answers the LSR with an LSU, which is then acknowledged with an LSAck.",
+  "source": "Study sheet 4: OSPF Packet Types"
+ },
+ {
+  "id": "S4-4",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "In what order are the five OSPF packet types typically used when two routers form an adjacency?",
+  "options": [
+   "Hello → LSU → DBD → LSAck → LSR",
+   "DBD → Hello → LSU → LSR → LSAck",
+   "Hello → DBD → LSR → LSU → LSAck",
+   "LSR → Hello → DBD → LSAck → LSU"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Discover, summarise the databases, request what is missing, send it, acknowledge it.",
+  "source": "Study sheet 4: OSPF Packet Types"
+ },
+ {
+  "id": "S3-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "adjacency",
+  "question": "What is the correct order of the OSPF neighbor states?",
+  "options": [
+   "Down → Init → 2-Way → ExStart → Exchange → Loading → Full",
+   "Down → Init → ExStart → 2-Way → Exchange → Full → Loading",
+   "Down → 2-Way → Init → Exchange → ExStart → Loading → Full",
+   "Init → Down → 2-Way → ExStart → Loading → Exchange → Full"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Init means a Hello was received; 2-Way means the router saw its own router ID in the neighbour's Hello.",
+  "source": "Study sheet 3: OSPF Neighbor States"
+ },
+ {
+  "id": "S3-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "adjacency",
+  "question": "On an Ethernet segment, two DROTHER routers stay in the 2-Way state with each other. What does that mean?",
+  "options": [
+   "The area IDs do not match",
+   "This is normal: DROTHERs only become fully adjacent with the DR and BDR",
+   "The timers do not match",
+   "One router is down"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Full adjacency between every pair would flood too much; on multiaccess networks only DR/BDR adjacencies go to Full.",
+  "source": "Study sheet 3: OSPF Neighbor States"
+ },
+ {
+  "id": "S3-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "adjacency",
+  "question": "In which state do two routers decide who is master and who is slave before exchanging DBDs?",
+  "options": [
+   "ExStart",
+   "Loading",
+   "Exchange",
+   "Init"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "The router with the higher router ID becomes master. A router stuck in ExStart/Exchange often points to an MTU mismatch.",
+  "source": "Study sheet 3: OSPF Neighbor States"
+ },
+ {
+  "id": "S3-4",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "adjacency",
+  "question": "A router is stuck in Init with a neighbour. What does that tell you?",
+  "options": [
+   "It receives the neighbour's Hellos, but the neighbour does not list this router in its Hellos (one-way communication, e.g. an ACL or filtering in one direction)",
+   "The neighbour is the DR",
+   "The routers are fully adjacent",
+   "The LSDBs are being synchronised"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "2-Way is only reached when each router sees its own RID in the other's Hello.",
+  "source": "Study sheet 3: OSPF Neighbor States"
+ },
+ {
+  "id": "S11-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "adjacency",
+  "question": "What are the default OSPF Hello and Dead intervals on a broadcast (Ethernet) network?",
+  "options": [
+   "Hello 10 s, Dead 40 s",
+   "Hello 60 s, Dead 180 s",
+   "Hello 5 s, Dead 15 s",
+   "Hello 30 s, Dead 120 s"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "The Dead interval defaults to four times the Hello interval. NBMA networks use 30 s and 120 s.",
+  "source": "Study sheet 11: OSPF Adjacency & Timers"
+ },
+ {
+  "id": "S11-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "adjacency",
+  "question": "Which mismatch prevents two OSPF routers from becoming neighbours?",
+  "options": [
+   "Different interface costs",
+   "Different Hello/Dead intervals",
+   "Different router IDs",
+   "Different OSPF process IDs"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Hello/Dead timers, area ID, subnet/mask, authentication and stub flags must match. Process IDs are local and do not have to match.",
+  "source": "Study sheet 11: OSPF Adjacency & Timers"
+ },
+ {
+  "id": "S11-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "adjacency",
+  "question": "What is the difference between an OSPF neighbour and an adjacency?",
+  "options": [
+   "Neighbours have exchanged Hellos (2-Way); an adjacency is a neighbour relationship that has gone on to synchronise the LSDB (Full)",
+   "There is no difference",
+   "Neighbours are in different areas",
+   "Adjacencies only exist on point-to-point links"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "On a LAN a router is neighbour with all others but adjacent only to the DR and BDR.",
+  "source": "Study sheet 11: OSPF Adjacency & Timers"
+ },
+ {
+  "id": "S5-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "dr",
+  "question": "Why does OSPF elect a DR and BDR on multiaccess networks such as Ethernet?",
+  "options": [
+   "To run SPF for the whole area",
+   "To pick the default gateway for hosts",
+   "To reduce the number of adjacencies and LSA flooding: routers send updates to the DR instead of to every other router",
+   "To encrypt OSPF traffic"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "With n routers, full mesh would need n(n−1)/2 adjacencies.",
+  "source": "Study sheet 5: OSPF DR/BDR"
+ },
+ {
+  "id": "S5-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "dr",
+  "question": "How is the DR elected?",
+  "options": [
+   "Lowest IP address wins",
+   "Highest OSPF interface priority wins; on a tie the highest router ID wins",
+   "The first router to boot is always the DR forever, regardless of priority",
+   "The router with the most interfaces wins"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Priority 0 means the router can never become DR/BDR. The election is not preemptive: a better router added later does not take over until the DR fails.",
+  "source": "Study sheet 5: OSPF DR/BDR"
+ },
+ {
+  "id": "S5-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "dr",
+  "question": "To which multicast address do DROTHER routers send their LSUs on a broadcast network?",
+  "options": [
+   "224.0.0.6 (AllDRouters)",
+   "224.0.0.9",
+   "224.0.0.5 (AllSPFRouters)",
+   "255.255.255.255"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "DROTHERs send to 224.0.0.6 (DR and BDR); the DR then floods to everyone on 224.0.0.5.",
+  "source": "Study sheet 5: OSPF DR/BDR"
+ },
+ {
+  "id": "S5-4",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "dr",
+  "question": "A router with a higher priority is added to a LAN that already has a DR. What happens?",
+  "options": [
+   "It immediately becomes DR",
+   "It becomes the BDR immediately and the DR is demoted",
+   "Nothing until the current DR (and then BDR) fails or OSPF is reset; the election is not preemptive",
+   "The OSPF process restarts on all routers"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Use clear ip ospf process or interface priorities planned in advance to control who is DR.",
+  "source": "Study sheet 5: OSPF DR/BDR"
+ },
+ {
+  "id": "S9-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "dr",
+  "question": "In what order does a Cisco router choose its OSPF router ID?",
+  "options": [
+   "Manually configured router-id → highest loopback IP → highest active physical interface IP",
+   "The MAC address of the first interface",
+   "Highest physical interface IP → loopback → configured router-id",
+   "Lowest IP on any interface"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Loopbacks are preferred over physical interfaces because they never go down.",
+  "source": "Study sheet 9: OSPF Router-ID"
+ },
+ {
+  "id": "S9-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "dr",
+  "question": "You change the router-id command on a running OSPF router. When does the new ID take effect?",
+  "options": [
+   "After 40 seconds",
+   "After the OSPF process is reset (clear ip ospf process) or the router reloads",
+   "Never",
+   "Immediately"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "The router ID is fixed while the process runs, because neighbours and LSAs are tied to it.",
+  "source": "Study sheet 9: OSPF Router-ID"
+ },
+ {
+  "id": "S9-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "dr",
+  "question": "OSPFv3 runs on a router with only IPv6 addresses configured. What about the router ID?",
+  "options": [
+   "OSPFv3 has no router ID",
+   "It is still a 32-bit value and must be configured manually if no IPv4 address exists",
+   "It is the IPv6 link-local address",
+   "It is the interface MAC address"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "OSPFv3 uses the same 32-bit dotted-decimal router ID format as OSPFv2.",
+  "source": "Study sheet 9: OSPF Router-ID"
+ },
+ {
+  "id": "S6-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "areas",
+  "question": "What is the key design rule in multiarea OSPF?",
+  "options": [
+   "Every area must contain a DR",
+   "Areas must be numbered consecutively",
+   "All areas must connect to the backbone area 0",
+   "Area 0 may only have one router"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Inter-area traffic always passes through area 0; a non-backbone area that is not attached needs a virtual link.",
+  "source": "Study sheet 6: Multiarea OSPF"
+ },
+ {
+  "id": "S6-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "areas",
+  "question": "What is an Area Border Router (ABR)?",
+  "options": [
+   "A router with interfaces in area 0 and at least one other area, which keeps one LSDB per area and summarises routes between them",
+   "The DR of area 0",
+   "Any router with a loopback",
+   "A router that connects OSPF to another routing protocol"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "A router that redistributes external routes into OSPF is an ASBR.",
+  "source": "Study sheet 6: Multiarea OSPF"
+ },
+ {
+  "id": "S6-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "areas",
+  "question": "Why split a large OSPF network into several areas?",
+  "options": [
+   "To avoid using router IDs",
+   "Because OSPF can only have 10 routers per network",
+   "Smaller LSDBs, fewer SPF runs and less flooding, because topology changes stay inside the area",
+   "To use RIP inside each area"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Routers outside the area only see summary (Type 3) LSAs, not the full topology.",
+  "source": "Study sheet 6: Multiarea OSPF"
+ },
+ {
+  "id": "S10-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "areas",
+  "question": "Which LSA type is generated by every router and describes its own links within the area?",
+  "options": [
+   "Type 1 (Router LSA)",
+   "Type 3 (Summary LSA)",
+   "Type 2 (Network LSA)",
+   "Type 5 (External LSA)"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Type 1 and Type 2 stay inside the area.",
+  "source": "Study sheet 10: OSPF Areas & LSA Types"
+ },
+ {
+  "id": "S10-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "areas",
+  "question": "Which router generates Type 2 (Network) LSAs?",
+  "options": [
+   "The ASBR",
+   "Every ABR",
+   "Every router on a point-to-point link",
+   "The DR on a multiaccess network"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The Type 2 LSA lists all routers attached to the multiaccess segment.",
+  "source": "Study sheet 10: OSPF Areas & LSA Types"
+ },
+ {
+  "id": "S10-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "areas",
+  "question": "What does a Type 3 LSA carry, and who creates it?",
+  "options": [
+   "External routes, created by ASBRs",
+   "The router's own links, created by every router",
+   "Inter-area summary routes, created by ABRs",
+   "NSSA externals, created inside an NSSA"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Type 4 advertises the ASBR's location; Type 5 carries the external routes themselves.",
+  "source": "Study sheet 10: OSPF Areas & LSA Types"
+ },
+ {
+  "id": "S10-4",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "areas",
+  "question": "Where are Type 7 LSAs used?",
+  "options": [
+   "Between BGP peers",
+   "Inside an NSSA, to carry external routes until an ABR translates them into Type 5",
+   "On point-to-point links only",
+   "In area 0 only"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "A stub area blocks Type 5 LSAs entirely; an NSSA allows a local ASBR by using Type 7 instead.",
+  "source": "Study sheet 10: OSPF Areas & LSA Types"
+ },
+ {
+  "id": "S10-5",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "areas",
+  "question": "Which LSAs are blocked from entering a standard stub area?",
+  "options": [
+   "All LSAs",
+   "Type 1 LSAs",
+   "Type 5 (external) LSAs; the ABR injects a default route instead",
+   "Type 2 LSAs"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "A totally stubby area also blocks Type 3 summaries, leaving just a default route.",
+  "source": "Study sheet 10: OSPF Areas & LSA Types"
+ },
+ {
+  "id": "S7-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "Which address do OSPFv3 routers use as the next hop and source for their packets?",
+  "options": [
+   "The global unicast address",
+   "The loopback address",
+   "The IPv4 address",
+   "The IPv6 link-local address"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "OSPFv3 messages are sourced from link-local addresses and sent to FF02::5 / FF02::6.",
+  "source": "Study sheet 7: OSPFv2 vs OSPFv3"
+ },
+ {
+  "id": "S7-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "ospf",
+  "question": "What is a key difference between OSPFv2 and OSPFv3?",
+  "options": [
+   "OSPFv3 does not use SPF",
+   "OSPFv2 has no areas",
+   "OSPFv2 routes IPv4; OSPFv3 was built for IPv6 (and can carry IPv4 with address families), runs per link and uses IPv6 for transport",
+   "OSPFv3 uses hop count"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Concepts like areas, LSAs, DR/BDR and SPF are the same; the packet format and transport differ.",
+  "source": "Study sheet 7: OSPFv2 vs OSPFv3"
+ },
+ {
+  "id": "S8-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "cost",
+  "question": "With the default reference bandwidth of 100 Mbps, what is the OSPF cost of a 10 Mbps interface?",
+  "options": [
+   "1",
+   "10",
+   "100",
+   "0.1"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Cost = reference bandwidth / interface bandwidth = 100 / 10 = 10.",
+  "source": "Study sheet 8: OSPF Cost & SPF"
+ },
+ {
+  "id": "S8-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "cost",
+  "question": "Why should the reference bandwidth be raised in a network with 1 and 10 Gbps links?",
+  "options": [
+   "To make SPF run less often",
+   "Because with 100 Mbps every link of 100 Mbps or faster gets cost 1, so OSPF cannot tell them apart",
+   "Because faster links get a higher cost",
+   "Because OSPF ignores links faster than 100 Mbps"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Set auto-cost reference-bandwidth to the same value on every router, or path choices become inconsistent.",
+  "source": "Study sheet 8: OSPF Cost & SPF"
+ },
+ {
+  "id": "S8-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "cost",
+  "question": "Path A has interface costs 1 + 10 + 1. Path B has costs 10 + 1. Which path does OSPF choose?",
+  "options": [
+   "Path A, because the first link is cheapest",
+   "Path A, because it has more hops",
+   "Both are equal and load-balanced",
+   "Path B, total cost 11 versus 12"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "OSPF adds the outgoing interface costs along the path and picks the lowest sum.",
+  "source": "Study sheet 8: OSPF Cost & SPF"
+ },
+ {
+  "id": "S8-4",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "cost",
+  "question": "When does OSPF run the SPF calculation?",
+  "options": [
+   "Every 30 seconds whether or not anything changed",
+   "Every time a packet is forwarded",
+   "Only when the router reboots",
+   "When the LSDB changes, for example after a new or changed LSA"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "SPF runs on topology changes, with throttling timers to avoid running it constantly during flaps.",
+  "source": "Study sheet 8: OSPF Cost & SPF"
+ },
+ {
+  "id": "S12-1",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "nettypes",
+  "question": "On which OSPF network type is no DR/BDR elected?",
+  "options": [
+   "All of them elect a DR",
+   "NBMA",
+   "Broadcast (Ethernet)",
+   "Point-to-point"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "A point-to-point link only has two routers, so they simply become fully adjacent.",
+  "source": "Study sheet 12: OSPF Network Types"
+ },
+ {
+  "id": "S12-2",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "nettypes",
+  "question": "What is special about OSPF on an NBMA network such as Frame Relay?",
+  "options": [
+   "It uses RIP instead",
+   "It behaves exactly like Ethernet",
+   "It never forms adjacencies",
+   "There is no broadcast/multicast, so neighbours often have to be configured manually, and the default timers are 30 s Hello / 120 s Dead"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "DR placement also matters, since the DR must reach all routers directly.",
+  "source": "Study sheet 12: OSPF Network Types"
+ },
+ {
+  "id": "S12-3",
+  "set": "bank",
+  "group": "OSPF",
+  "topic": "nettypes",
+  "question": "What are the default Hello/Dead timers on a point-to-point link?",
+  "options": [
+   "1 s / 4 s",
+   "10 s / 40 s",
+   "5 s / 20 s",
+   "30 s / 120 s"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Broadcast and point-to-point use 10/40; NBMA uses 30/120.",
+  "source": "Study sheet 12: OSPF Network Types"
+ },
+ {
+  "id": "S13-1",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "acl",
+  "question": "In what order does a router evaluate the entries of an ACL?",
+  "options": [
+   "From bottom to top",
+   "Random order",
+   "From top to bottom, stopping at the first match",
+   "All entries, then the most specific wins"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Put specific entries before general ones; anything after a matching entry is never reached.",
+  "source": "Study sheet 13: Access Control Lists"
+ },
+ {
+  "id": "S13-2",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "acl",
+  "question": "A packet matches no entry in an ACL applied to an interface. What happens?",
+  "options": [
+   "It is dropped by the implicit deny any at the end",
+   "It is permitted",
+   "It is sent to the CPU",
+   "It is logged and forwarded"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Every ACL ends with an invisible deny; an ACL with only deny entries blocks everything.",
+  "source": "Study sheet 13: Access Control Lists"
+ },
+ {
+  "id": "S13-3",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "acl",
+  "question": "Where should a standard ACL usually be placed, and where an extended ACL?",
+  "options": [
+   "Standard as close to the destination as possible; extended as close to the source as possible",
+   "Placement does not matter",
+   "Both as close to the source as possible",
+   "Standard near the source; extended near the destination"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Standard ACLs only match the source address, so placing them near the source would block that host from everything.",
+  "source": "Study sheet 13: Access Control Lists"
+ },
+ {
+  "id": "S13-4",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "acl",
+  "question": "Which wildcard mask matches every host in 192.168.10.0/24?",
+  "options": [
+   "0.0.0.255",
+   "255.255.255.0",
+   "0.0.0.0",
+   "255.255.255.255"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "In a wildcard mask, 0 bits must match and 1 bits are ignored; it is the inverse of the subnet mask.",
+  "source": "Study sheet 13: Access Control Lists"
+ },
+ {
+  "id": "S13-5",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "acl",
+  "question": "How many ACLs can be applied to one interface?",
+  "options": [
+   "Two per direction",
+   "Exactly one in total",
+   "One per protocol per direction (e.g. one IPv4 ACL inbound and one outbound)",
+   "Unlimited"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Applying a second IPv4 ACL in the same direction replaces the first.",
+  "source": "Study sheet 13: Access Control Lists"
+ },
+ {
+  "id": "S13-6",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "acl",
+  "question": "Does an outbound ACL on a router filter traffic generated by the router itself (e.g. its own pings)?",
+  "options": [
+   "Yes, all traffic",
+   "No, outbound ACLs do not filter traffic the router generates",
+   "Only if the ACL is extended",
+   "Only OSPF traffic"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "This is one of the ACL rules on the study sheet; use other mechanisms (e.g. control-plane policing) for router-originated traffic.",
+  "source": "Study sheet 13: Access Control Lists"
+ },
+ {
+  "id": "S13-7",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "acl",
+  "question": "Which line correctly permits web traffic from 10.0.0.0/24 to the server 10.1.1.10 in an extended ACL?",
+  "options": [
+   "permit ip host 10.1.1.10 10.0.0.0 0.0.0.255 eq 80",
+   "permit udp any any eq www",
+   "permit tcp 10.0.0.0 0.0.0.255 host 10.1.1.10 eq 80",
+   "permit tcp 10.0.0.0 255.255.255.0 10.1.1.10 eq 80"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Order is protocol, source + wildcard, destination + wildcard (or host), then the port.",
+  "source": "Study sheet 13: Access Control Lists"
+ },
+ {
+  "id": "S14-1",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "netsec",
+  "question": "How does Dynamic ARP Inspection (DAI) stop ARP spoofing?",
+  "options": [
+   "It checks ARP packets on untrusted ports against the DHCP snooping binding table and drops replies whose IP–MAC pair does not match",
+   "It blocks all broadcast traffic",
+   "It encrypts ARP traffic",
+   "It disables ARP on the switch"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "DAI therefore requires DHCP snooping (or static bindings) to be enabled.",
+  "source": "Study sheet 14: Network Security"
+ },
+ {
+  "id": "S14-2",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "netsec",
+  "question": "What does DHCP snooping prevent?",
+  "options": [
+   "Routing loops",
+   "ARP requests",
+   "DNS tunneling",
+   "Rogue DHCP servers handing out false gateways and DNS servers, and DHCP starvation"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Only ports marked trusted (towards the real DHCP server) may send DHCP offers; the binding table it builds feeds DAI and IP Source Guard.",
+  "source": "Study sheet 14: Network Security"
+ },
+ {
+  "id": "S14-3",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "netsec",
+  "question": "What is DNS tunneling?",
+  "options": [
+   "Caching DNS answers on a switch",
+   "Routing DNS over a VPN",
+   "Encrypting DNS with TLS",
+   "Hiding other data (e.g. exfiltration or command and control) inside DNS queries and responses, because DNS is usually allowed out"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Signs include long, random-looking subdomains and unusual query volumes or record types (e.g. TXT).",
+  "source": "Study sheet 14: Network Security"
+ },
+ {
+  "id": "S14-4",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "netsec",
+  "question": "In an ICMP reflection (smurf-style) DDoS attack, what does the attacker do?",
+  "options": [
+   "Guesses the OSPF password",
+   "Sends ICMP requests with the victim's spoofed source address so many hosts reply to the victim",
+   "Floods the switch's MAC table",
+   "Sends one very large ping to the router"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Defences include blocking directed broadcasts, rate-limiting ICMP and anti-spoofing filters (uRPF/ingress filtering).",
+  "source": "Study sheet 14: Network Security"
+ },
+ {
+  "id": "S14-5",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "netsec",
+  "question": "What does an application (proxy) gateway do that a packet-filtering ACL does not?",
+  "options": [
+   "It routes OSPF",
+   "It inspects traffic at the application layer, e.g. HTTP content and commands, and can enforce rules on that",
+   "It only checks source IP",
+   "It assigns IP addresses"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "ACLs see layers 3–4 (addresses, protocol, ports); a proxy understands the application protocol.",
+  "source": "Study sheet 14: Network Security"
+ },
+ {
+  "id": "S15-1",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "crypto",
+  "question": "Why is AES rather than RSA used to encrypt bulk data?",
+  "options": [
+   "AES needs no key",
+   "RSA cannot encrypt at all",
+   "Symmetric AES is much faster; RSA is slow and is used for key exchange and signatures",
+   "AES is asymmetric"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Protocols like TLS use asymmetric crypto to agree on or protect a symmetric session key, then AES for the data.",
+  "source": "Study sheet 15: Cryptography"
+ },
+ {
+  "id": "S15-2",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "crypto",
+  "question": "What does Diffie–Hellman provide?",
+  "options": [
+   "Two parties agree on a shared secret key over an insecure channel; DH itself does not encrypt anything",
+   "A digital signature",
+   "Encryption of the data",
+   "A certificate for the server"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Unauthenticated DH is open to man-in-the-middle; certificates or signatures authenticate the exchange.",
+  "source": "Study sheet 15: Cryptography"
+ },
+ {
+  "id": "S15-3",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "crypto",
+  "question": "How does a client verify a server's certificate?",
+  "options": [
+   "It asks the server if the certificate is valid",
+   "It compares the certificate to the server's IP address only",
+   "It checks the CA's signature using a trusted CA's public key, plus the name, validity period and revocation status",
+   "It decrypts the certificate with its own private key"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "This is what stops a man-in-the-middle from presenting their own public key.",
+  "source": "Study sheet 15: Cryptography"
+ },
+ {
+  "id": "S15-4",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "crypto",
+  "question": "Which property must a cryptographic hash function have?",
+  "options": [
+   "It can be reversed with the key",
+   "It encrypts data",
+   "Its output length grows with the input",
+   "It is one-way and collision-resistant, and a small input change gives a completely different output"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Hashes give integrity; combined with a key (HMAC) they also authenticate the sender.",
+  "source": "Study sheet 15: Cryptography"
+ },
+ {
+  "id": "S15-5",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "crypto",
+  "question": "What is RSA's security based on?",
+  "options": [
+   "The discrete logarithm on elliptic curves",
+   "The secrecy of the algorithm",
+   "The difficulty of factoring the product of two large primes",
+   "The length of the password"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Diffie–Hellman relies on the discrete logarithm problem; ECC on its elliptic-curve version.",
+  "source": "Study sheet 15: Cryptography"
+ },
+ {
+  "id": "S16-1",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "vpn",
+  "question": "What is the difference between IPsec tunnel mode and transport mode?",
+  "options": [
+   "Tunnel mode is only for IPv6",
+   "Transport mode encrypts more than tunnel mode",
+   "Tunnel mode protects the whole original IP packet and adds a new IP header (site-to-site); transport mode protects only the payload and keeps the original header (host-to-host)",
+   "They are identical"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Site-to-site VPN gateways use tunnel mode so internal addresses are hidden.",
+  "source": "Study sheet 16: VPNs & IPsec"
+ },
+ {
+  "id": "S16-2",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "vpn",
+  "question": "What is the difference between ESP and AH?",
+  "options": [
+   "ESP provides confidentiality (encryption) plus integrity and authentication; AH provides integrity and authentication only, without encryption",
+   "AH works through NAT, ESP does not",
+   "AH encrypts and ESP does not",
+   "ESP is only for remote access"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "AH also covers parts of the outer IP header, which is why it breaks with NAT.",
+  "source": "Study sheet 16: VPNs & IPsec"
+ },
+ {
+  "id": "S16-3",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "vpn",
+  "question": "What happens in IKE Phase 1 and Phase 2?",
+  "options": [
+   "Phase 1 authenticates the peers and builds a secure channel (IKE SA); Phase 2 uses it to negotiate the IPsec SAs that protect the traffic",
+   "Phase 1 encrypts user data; Phase 2 authenticates",
+   "Phase 2 happens before Phase 1",
+   "Phase 1 is only for IPv6"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Phase 1 failures point to mismatched authentication (pre-shared key/certificates) or proposals; Phase 2 failures to mismatched transform sets or interesting-traffic ACLs.",
+  "source": "Study sheet 16: VPNs & IPsec"
+ },
+ {
+  "id": "S16-4",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "vpn",
+  "question": "A site-to-site tunnel shows as up, but no traffic passes. What is a likely cause?",
+  "options": [
+   "OSPF is not running",
+   "The IKE Phase 1 pre-shared key is wrong",
+   "The interesting-traffic ACLs or routes do not match the traffic, or NAT translates it before it reaches the crypto map",
+   "The peers are in different time zones"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "A wrong pre-shared key would stop Phase 1 and the tunnel would not come up at all.",
+  "source": "Study sheet 16: VPNs & IPsec"
+ },
+ {
+  "id": "S16-5",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "vpn",
+  "question": "What is a Security Association (SA) in IPsec?",
+  "options": [
+   "A firewall zone",
+   "A routing protocol neighbour",
+   "A certificate authority",
+   "A one-way agreement between two peers on the protocols, algorithms and keys used to protect traffic"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "SAs are unidirectional, so a working tunnel needs at least one in each direction.",
+  "source": "Study sheet 16: VPNs & IPsec"
+ },
+ {
+  "id": "S16-6",
+  "set": "bank",
+  "group": "SEC",
+  "topic": "vpn",
+  "question": "What is the difference between a remote-access VPN and a site-to-site VPN?",
+  "options": [
+   "There is no difference",
+   "Site-to-site needs client software on every PC",
+   "Remote access connects individual users' devices to a network; site-to-site connects whole networks through gateways, invisibly to the hosts",
+   "Remote access never encrypts"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Remote access typically uses a client (or TLS/SSL VPN); site-to-site usually IPsec between routers or firewalls.",
+  "source": "Study sheet 16: VPNs & IPsec"
+ }
+]

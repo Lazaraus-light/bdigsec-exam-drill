@@ -1,0 +1,1173 @@
+{
+ "schema": 1,
+ "subject": {
+  "slug": "operativsystemer",
+  "name": "Operativsystemer",
+  "code": "IDATT2202",
+  "intro": "60 questions on the topics of the 2022, 2023 and 2024 exams. The course material only has the exam's topic tags and short notes, not the original multiple-choice options, so Claude wrote one question per tag (two for the bigger ones) and explains every answer. Use the year chips to drill one exam's topics.",
+  "examSize": 25,
+  "mapTitle": "Kernel, threads, synchronization and virtual memory come back every year",
+  "mapNote": "Very likely means the topic was examined in all three years (2022–2024); likely means two of them. Topics come from the question tags in the exam sets (for example kernel.upcall, virtmem.tlb). The questions themselves are written by Claude, not copied from the exams.",
+  "kindLabels": {
+   "practice": "Exam topic, question by Claude"
+  },
+  "updated": "2026-12-03",
+  "years": [
+   2022,
+   2023,
+   2024
+  ],
+  "recentYears": [
+   2022,
+   2023,
+   2024
+  ]
+ },
+ "sets": [
+  {
+   "key": "bank",
+   "label": "Exam topics 2022–24",
+   "kind": "practice",
+   "answerLabel": "The answer",
+   "filters": true,
+   "defaultMode": "practice",
+   "groups": [
+    {
+     "key": "Y22",
+     "label": "2022",
+     "year": 2022
+    },
+    {
+     "key": "Y23",
+     "label": "2023",
+     "year": 2023
+    },
+    {
+     "key": "Y24",
+     "label": "2024",
+     "year": 2024
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "key": "intro",
+   "label": "OS goals: isolation, reliability, availability",
+   "years": [
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "flag": false
+  },
+  {
+   "key": "kernel",
+   "label": "Kernel, modes, interrupts and system calls",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "process",
+   "label": "Processes, fork/exec, stack and heap",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "threads",
+   "label": "Threads and pthreads",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "sync",
+   "label": "Synchronization, locks and caches",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "vm",
+   "label": "Virtual memory, paging and TLB",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "sched",
+   "label": "Scheduling",
+   "years": [
+    2022
+   ],
+   "tier": "",
+   "flag": false
+  },
+  {
+   "key": "fs",
+   "label": "File systems",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "security",
+   "label": "OS security",
+   "years": [
+    2022,
+    2024
+   ],
+   "tier": "likely",
+   "flag": false
+  }
+ ],
+ "questions": [
+  {
+   "id": "Y22-1",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "kernel",
+   "question": "Why does the kernel stub copy system call arguments from user memory into kernel memory before using them?",
+   "options": [
+    "Another thread in the process could change the arguments after the kernel has checked them, so the kernel validates and uses its own private copy",
+    "User memory is always swapped out during a system call",
+    "The kernel is not allowed to read user memory at all",
+    "Copying makes the system call faster"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "This prevents time-of-check-to-time-of-use attacks and lets the kernel check that pointers are valid and inside the caller's address space before relying on them.",
+   "source": "Exam 2022, question tag kernel.memsyscall; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-2",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "process",
+   "question": "What is the main difference between Windows' CreateProcess() and UNIX's execve()?",
+   "options": [
+    "CreateProcess creates a new process and loads the program in one call; execve replaces the program in the calling process, so UNIX uses fork() first to get a new process",
+    "execve creates a new process; CreateProcess only loads a library",
+    "They are identical apart from the name",
+    "CreateProcess can only start programs written in C"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "UNIX splits creation (fork) from loading (exec), which lets the child adjust its environment (file descriptors, etc.) in between.",
+   "source": "Exam 2022, question tag kernel.process; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-3",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "kernel",
+   "question": "Which statement about a UNIX signal handler is correct?",
+   "options": [
+    "It can only handle SIGKILL",
+    "It runs asynchronously when the kernel delivers the signal, so it should do very little (e.g. set a flag) and only call async-signal-safe functions",
+    "It runs in kernel mode",
+    "It is called by the process itself at a fixed point in the program"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Signals are the UNIX form of an upcall. Because the handler can interrupt the program anywhere, calling non-reentrant functions like printf or malloc in it is unsafe.",
+   "source": "Exam 2022, question tag syscalls.signals; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-4",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "kernel",
+   "question": "A program appends lines to a log with fopen(..., \"a\") and fprintf, but crashes before fclose. Why might the last lines be missing?",
+   "options": [
+    "stdio buffers output in user space; data is only handed to the kernel with write() when the buffer is flushed or the file is closed",
+    "The kernel deletes files of crashed processes",
+    "fprintf only writes the first line",
+    "Append mode overwrites the file on crash"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Call fflush or fclose (and check return values) so buffered data actually reaches the kernel.",
+   "source": "Exam 2022, question tag syscalls.logfile; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-5",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "threads",
+   "question": "What is a main benefit of using threads for concurrency instead of processes?",
+   "options": [
+    "Threads always run on separate CPUs",
+    "Threads are isolated from each other's bugs",
+    "Threads cannot have race conditions",
+    "Threads share an address space, so they are cheaper to create and switch between and can communicate through shared memory"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "The flip side of sharing is that threads need synchronization and a bug in one thread can corrupt the whole process.",
+   "source": "Exam 2022, question tag threads.vsproc; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-6",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "threads",
+   "question": "What is the pthreads equivalent of the wait() system call?",
+   "options": [
+    "pthread_exit()",
+    "pthread_create()",
+    "pthread_join()",
+    "pthread_yield()"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "pthread_join waits for a specific thread to finish and collects its return value, as wait does for a child process.",
+   "source": "Exam 2022, question tag threads.pthreads; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-7a",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "sync",
+   "question": "When is an MCS spinlock the right choice?",
+   "options": [
+    "When the lock is almost never contended",
+    "On a multiprocessor with many threads contending for the same lock, because each waiter spins on its own flag instead of hammering one shared cache line",
+    "On a uniprocessor",
+    "When the critical section sleeps on I/O"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "MCS builds a queue of waiters; each spins locally and the holder hands over directly, which keeps cache-coherence traffic low and gives FIFO fairness.",
+   "source": "Exam 2022, question tag synch.mcs; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-7b",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "sync",
+   "question": "When is RCU (read-copy-update) appropriate?",
+   "options": [
+    "Only on single-core systems",
+    "For protecting a single counter that every thread increments",
+    "For read-mostly shared data with many readers and rare updates, because readers run without taking a lock",
+    "For data that is written far more often than it is read"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Writers publish a new version and wait for a grace period before freeing the old one; readers never block. Also asked in 2024 (sync.rcu).",
+   "source": "Exam 2022, question tag synch.mcs; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-8",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "vm",
+   "question": "A 32-bit virtual address is split into a 6-bit segment number, a 14-bit page number and a 12-bit offset. How many entries does the segment table have, and what is the page size?",
+   "options": [
+    "64 entries; 4 KiB pages",
+    "16,384 entries; 4 KiB pages",
+    "64 entries; 16 KiB pages",
+    "6 entries; 12 KiB pages"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "2^6 = 64 segments, and a 12-bit offset gives 2^12 = 4096-byte pages. Each segment can then have up to 2^14 pages.",
+   "source": "Exam 2022, question tag virtmem.size; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-9",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "vm",
+   "question": "What is the trade-off when choosing a larger page size?",
+   "options": [
+    "No effect on the TLB",
+    "Larger pages always waste less memory",
+    "More TLB misses but less fragmentation",
+    "Smaller page tables and fewer TLB misses, but more internal fragmentation (wasted space in partly used pages)"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Small pages fit memory use more precisely but need more page-table entries and TLB reach.",
+   "source": "Exam 2022, question tag virtmem.pagesize; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-10",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "vm",
+   "question": "When is memory-mapped file I/O (mmap) typically more efficient than read()/write() system calls?",
+   "options": [
+    "When the file is on a network share that does not support paging",
+    "When a program accesses a file many times or at random small offsets, because pages are accessed directly without a system call and copy for every access",
+    "When the file is read once from start to end into a separate buffer",
+    "Never; mmap is always slower"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "With mmap the page cache is mapped into the address space; faults bring in pages on demand and later accesses are plain memory reads.",
+   "source": "Exam 2022, question tag virtmem.mmap; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-11",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "vm",
+   "question": "What problem does page colouring solve?",
+   "options": [
+    "TLB shootdowns on multicore",
+    "Conflict misses in a physically indexed cache, by choosing physical frames so that consecutive virtual pages map to different cache sets",
+    "External fragmentation of the heap",
+    "Priority inversion in the scheduler"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Without it, unlucky frame choices can make several hot pages compete for the same cache sets even though the cache is not full.",
+   "source": "Exam 2022, question tag virtmem.pagecolouring; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-12",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "sched",
+   "question": "In a multi-level feedback queue (MLFQ) scheduler, what happens to a thread that keeps using its entire time slice?",
+   "options": [
+    "Nothing; MLFQ ignores time-slice use",
+    "It is moved down to a lower-priority queue with a longer time slice",
+    "It is moved up to the highest priority",
+    "It is killed"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "MLFQ approximates shortest-job-first: CPU-bound work sinks, while interactive (I/O-bound) threads that give up the CPU early stay at high priority.",
+   "source": "Exam 2022, question tag scheduling.mlfq; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-13",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "sched",
+   "question": "What happens with round-robin scheduling if the time quantum is made very large?",
+   "options": [
+    "It behaves like shortest job first",
+    "Every job finishes at the same time",
+    "Context-switch overhead dominates",
+    "It behaves like FIFO (first come, first served)"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "A very small quantum has the opposite problem: switching overhead eats the CPU time.",
+   "source": "Exam 2022, question tag scheduling.rr; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-14",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "fs",
+   "question": "How does the Berkeley Fast File System (FFS) improve locality?",
+   "options": [
+    "It journals every write",
+    "It keeps a linked list of blocks in a table at the start of the disk",
+    "It divides the disk into block (cylinder) groups and places a file's inode and data blocks, and files in the same directory, in the same group",
+    "It stores all files contiguously like a tape"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Keeping related data close reduces seek time; FFS also reserves some free space so allocation can stay local.",
+   "source": "Exam 2022, question tag fs.ffs; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-15",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "fs",
+   "question": "How does the FAT file system find the blocks of a file?",
+   "options": [
+    "Files are stored as B-trees of extents",
+    "The directory entry lists every block number",
+    "The file allocation table holds a linked list: each entry points to the next cluster of the file",
+    "Each file has an inode with direct and indirect pointers"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Following the chain makes random access slow, and FAT has no journaling or access control lists.",
+   "source": "Exam 2022, question tag fs.fat; question and answer written by Claude"
+  },
+  {
+   "id": "Y22-16",
+   "set": "bank",
+   "group": "Y22",
+   "topic": "security",
+   "question": "Why are setuid programs a security risk?",
+   "options": [
+    "They cannot be updated",
+    "They disable the file system cache",
+    "They run without any privileges",
+    "They run with the privileges of the file's owner (often root), so a bug in input handling can let an ordinary user escalate privileges"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Setuid binaries must treat all input, environment variables and file paths as hostile.",
+   "source": "Exam 2022, question tag security.setuid; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-1",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "intro",
+   "question": "Why is isolation between applications a core OS goal?",
+   "options": [
+    "It lets applications share memory freely",
+    "It makes applications run faster",
+    "It removes the need for a scheduler",
+    "A bug or attack in one application must not be able to corrupt other applications or the kernel"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Isolation (protection) is the basis for reliability and security: faults are contained to the process that caused them.",
+   "source": "Exam 2023, question tag os.isolation; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-2",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "intro",
+   "question": "Availability can be written as MTTF / (MTTF + MTTR). Which change improves availability?",
+   "options": [
+    "Reducing the mean time to repair, e.g. faster reboot or failover",
+    "Increasing the mean time to repair",
+    "Adding more features to the kernel",
+    "Reducing the mean time to failure"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Availability improves by failing less often (higher MTTF) or recovering faster (lower MTTR).",
+   "source": "Exam 2023, question tag os.availability; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-3",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "kernel",
+   "question": "What is an upcall analogous to?",
+   "options": [
+    "A function call inside the kernel",
+    "A page fault",
+    "A hardware interrupt, but delivered by the kernel to a user-level process (e.g. a UNIX signal)",
+    "A system call from user to kernel"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Upcalls let the kernel notify a process asynchronously, just as interrupts notify the kernel. Also asked in 2024 (kern.upcall).",
+   "source": "Exam 2023, question tag kernel.upcall; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-4",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "kernel",
+   "question": "Which of these does NOT happen when the kernel returns from an interrupt to a user process?",
+   "options": [
+    "The processor mode is set back to user mode",
+    "The saved program counter is restored",
+    "The CPU switches from user mode to kernel mode",
+    "The saved registers and stack pointer are restored"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "The switch into kernel mode happens on interrupt entry; the return (e.g. iret) restores the saved state and drops back to user mode.",
+   "source": "Exam 2023, question tag kernel.interrupthandler; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-5",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "kernel",
+   "question": "Which statement about interrupt bottom halves is NOT true?",
+   "options": [
+    "Splitting handlers keeps the time with interrupts disabled short",
+    "The top half does the minimum work and defers the rest to the bottom half",
+    "The bottom half runs with interrupts disabled",
+    "The bottom half can be scheduled like a kernel thread"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "The top half runs with interrupts masked; the bottom half runs later with interrupts enabled so other interrupts are not delayed.",
+   "source": "Exam 2023, question tag kernel.interruptbottom; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-6",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "kernel",
+   "question": "What is a trap?",
+   "options": [
+    "A signal sent between two processes",
+    "A synchronous transfer from user to kernel caused by an instruction the program executes, such as a system call instruction",
+    "A return from kernel to user mode",
+    "An interrupt from a disk controller"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Traps (system calls) and exceptions are synchronous; interrupts are asynchronous.",
+   "source": "Exam 2023, question tag kernel.trap; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-7",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "kernel",
+   "question": "Which of these is NOT an exception?",
+   "options": [
+    "Executing an illegal instruction",
+    "A timer interrupt",
+    "Division by zero",
+    "A page fault"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Exceptions are caused by the instruction being executed. A timer interrupt comes from a device, independent of the current instruction.",
+   "source": "Exam 2023, question tag kernel.exception; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-8",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "kernel",
+   "question": "Which of these C statements will cause a switch from user mode to kernel mode?",
+   "options": [
+    "len = strlen(s);",
+    "int x = a + b;",
+    "arr[3] = 7;",
+    "printf(\"hello\\n\"); (it ends in a write system call)"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Arithmetic, string functions and array access run entirely in user mode; output to a terminal needs the kernel.",
+   "source": "Exam 2023, question tag introproc.mode; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-9",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "process",
+   "question": "How can an OS protect itself against a fork bomb (while(1) fork();)?",
+   "options": [
+    "Limit the number of processes per user (e.g. RLIMIT_NPROC / ulimit -u or cgroup pids limits)",
+    "Increase the time quantum",
+    "Disable virtual memory",
+    "Make fork() run faster"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Without a limit the process table and memory fill up and the system becomes unusable.",
+   "source": "Exam 2023, question tag syscalls.forkbomb; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-10",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "process",
+   "question": "Where does a C program get memory from when it calls malloc()?",
+   "options": [
+    "The stack",
+    "The code (text) segment",
+    "The heap",
+    "The kernel's page tables"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "The stack holds local variables, return addresses and saved registers for each call; heap memory lives until it is freed.",
+   "source": "Exam 2023, question tag process.stack-heap; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-11",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "threads",
+   "question": "A main thread starts one worker thread to compute the sum 1..1000. How does the main thread get the result safely?",
+   "options": [
+    "Call pthread_join() on the worker and read the value it returned (or wrote before exiting)",
+    "Call fork()",
+    "Read the global variable immediately after pthread_create()",
+    "Call sleep(1) and hope the worker is done"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "pthread_join both waits for completion and makes the worker's writes visible to the main thread. (1 + … + 1000 = 500500.)",
+   "source": "Exam 2023, question tag threading.sum; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-12",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "sync",
+   "question": "Ten threads each run sum += i in a loop on a shared global variable without a lock. What can go wrong?",
+   "options": [
+    "Nothing; += is always atomic in C",
+    "Lost updates: += is read-modify-write, so two threads can read the same old value and one increment disappears",
+    "The program deadlocks",
+    "The compiler refuses to compile it"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Protect the update with a mutex (or use an atomic add), keeping the critical section as small as possible.",
+   "source": "Exam 2023, question tag synchro.sum; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-13",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "threads",
+   "question": "What does the thread abstraction consist of?",
+   "options": [
+    "A file descriptor table",
+    "A scheduler queue",
+    "A single sequential execution stream with its own program counter, registers and stack, sharing the process's address space",
+    "A separate address space with its own page table"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Each thread has its own execution state; code, heap and globals are shared.",
+   "source": "Exam 2023, question tag threads.abstraction; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-14",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "threads",
+   "question": "Which argument to pthread_create() tells the new thread what code to run?",
+   "options": [
+    "A file name to execute",
+    "The process ID of the parent",
+    "A pointer to the start routine, a function of type void *(*)(void *)",
+    "The thread's stack size only"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "pthread_create(&tid, attr, start_routine, arg): the start routine receives arg and its return value is collected by pthread_join.",
+   "source": "Exam 2023, question tag thread.create; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-15",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "sync",
+   "question": "What is false sharing?",
+   "options": [
+    "A process sharing memory with a child after fork",
+    "Two threads sharing a lock they do not need",
+    "Sharing a file opened read-only",
+    "Independent variables used by different cores lie in the same cache line, so writes cause needless cache-coherence traffic"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Fix it by padding or aligning per-thread data to separate cache lines. Asked again in 2024 (cache.false).",
+   "source": "Exam 2023, question tag synchro.false; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-16a",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "vm",
+   "question": "What happens on a TLB miss in a system with a hardware-walked page table?",
+   "options": [
+    "The process is killed",
+    "The CPU switches to a different process",
+    "The page is always read from disk",
+    "The hardware walks the page table to find the translation and stores it in the TLB"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "A TLB miss is not a page fault; it only becomes one if the page table says the page is not present.",
+   "source": "Exam 2023, question tag virtmem.tlb; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-16b",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "vm",
+   "question": "A process touches a page that has been swapped out. What does the OS do?",
+   "options": [
+    "Handles the page fault: finds a free frame (evicting one if needed), reads the page from swap, updates the page table and restarts the instruction",
+    "Returns an error to the program",
+    "Copies the whole process back into memory",
+    "Ignores the access"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "This is a major fault; the disk read is what makes swapping slow.",
+   "source": "Exam 2023, question tag virtmem.swap; question and answer written by Claude"
+  },
+  {
+   "id": "Y23-17",
+   "set": "bank",
+   "group": "Y23",
+   "topic": "fs",
+   "question": "Which feature does NTFS have that FAT lacks?",
+   "options": [
+    "A linked list of clusters in a table",
+    "Journaling of metadata, access control lists and extent-based allocation via the Master File Table",
+    "8.3 file names only",
+    "No directories"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Journaling lets NTFS recover metadata consistency after a crash without a full scan.",
+   "source": "Exam 2023, question tag fs.ntfs; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-1",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "intro",
+   "question": "Which is a sign of poor OS reliability?",
+   "options": [
+    "A file is large",
+    "An application uses a lot of CPU",
+    "A user forgets their password",
+    "A bug in one application crashes or hangs the whole system"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Reliability means the system does what it is designed to do; fault containment is a large part of that.",
+   "source": "Exam 2024, question tag intro.reliability; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-2",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "intro",
+   "question": "What does the OS achieve by virtualising the CPU and memory?",
+   "options": [
+    "All processes share one address space",
+    "The hardware becomes faster",
+    "Each process gets the illusion of its own machine (own CPU and address space), independent of the physical resources",
+    "Programs run directly on the hardware without an OS"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Virtualisation gives isolation and lets the OS share and multiplex the physical resources safely.",
+   "source": "Exam 2024, question tag intro.virt; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-3",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "process",
+   "question": "When should data be allocated on the heap rather than on the stack?",
+   "options": [
+    "When its size is only known at run time or it must outlive the function that created it",
+    "When it is a small local loop counter",
+    "Never; the heap is only for the kernel",
+    "When it is a function's return address"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Stack memory disappears when the function returns; heap memory lives until free().",
+   "source": "Exam 2024, question tag mem.heap; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-4",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "process",
+   "question": "What is stored on a thread's stack?",
+   "options": [
+    "All dynamically allocated objects",
+    "Activation records: local variables, return addresses and saved registers",
+    "The program's machine code",
+    "The page table"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "The stack grows and shrinks with function calls (LIFO).",
+   "source": "Exam 2024, question tag mem.stack; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-5",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "process",
+   "question": "The same program is started twice. What do the two processes share?",
+   "options": [
+    "Nothing at all, not even code",
+    "Everything, including the stack",
+    "Only the stack",
+    "The read-only program code can be shared; each process has its own data, heap, stack and registers"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Sharing the text segment saves memory while each process keeps its own private state.",
+   "source": "Exam 2024, question tag proc.mult; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-6",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "vm",
+   "question": "Which of these is NOT a limitation of base-and-bound memory protection?",
+   "options": [
+    "It cannot isolate processes from each other",
+    "It is hard to grow the heap and stack independently",
+    "It makes sharing code between processes hard",
+    "It needs contiguous physical memory, causing external fragmentation"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Base and bound does isolate processes: every address is checked against the bound and relocated by the base. Its weaknesses are sharing, fragmentation and growth.",
+   "source": "Exam 2024, question tag mem.base; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-7",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "security",
+   "question": "What does address space layout randomization (ASLR) make harder?",
+   "options": [
+    "Deadlocks",
+    "Running programs as root",
+    "Reading files",
+    "Exploits that need to know where code or data is in memory, such as return-oriented programming"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Randomising the stack, heap and library base addresses makes jump targets unpredictable.",
+   "source": "Exam 2024, question tag mem.aslr; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-8",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "kernel",
+   "question": "Which is an example of an upcall in UNIX?",
+   "options": [
+    "A signal handler being invoked",
+    "The read() system call",
+    "A function call from main() to printf()",
+    "A context switch inside the kernel"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Upcalls go from kernel to user; system calls go from user to kernel.",
+   "source": "Exam 2024, question tag kern.upcall; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-9",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "kernel",
+   "question": "What is the main advantage of interrupts over polling for device I/O?",
+   "options": [
+    "Polling cannot read data",
+    "Interrupts never have any overhead",
+    "Interrupts make devices faster",
+    "The CPU does other work instead of busy-waiting until the device is ready"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "For very fast devices or very high event rates, polling can still win because each interrupt has a fixed cost.",
+   "source": "Exam 2024, question tag kern.interrupts; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-10",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "kernel",
+   "question": "What is the main idea of a microkernel design?",
+   "options": [
+    "Keep only the minimum in the kernel (address spaces, threads, IPC) and run services like file systems and drivers as user-level processes",
+    "Use no kernel at all",
+    "Run applications in kernel mode",
+    "Put every service in one large kernel for speed"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Benefits: fault isolation and smaller trusted code. Cost: more IPC and context switches than a monolithic kernel.",
+   "source": "Exam 2024, question tag kern.phil; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-11",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "threads",
+   "question": "Why is switching between two threads of the same process usually cheaper than switching between two processes?",
+   "options": [
+    "The address space stays the same, so there is no page-table switch or TLB flush",
+    "Threads run in kernel mode",
+    "Threads have no registers to save",
+    "Threads do not need a scheduler"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Only the thread's registers and stack pointer change.",
+   "source": "Exam 2024, question tag threads; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-12",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "threads",
+   "question": "What does thread_yield() do?",
+   "options": [
+    "The running thread voluntarily gives up the CPU and goes back to the ready list so another thread can run",
+    "It blocks the thread until I/O completes",
+    "It terminates the thread",
+    "It raises the thread's priority"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "The thread stays runnable and may be picked again right away if nothing else is ready.",
+   "source": "Exam 2024, question tag threads.yield; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-13",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "sync",
+   "question": "What is the purpose of a memory barrier (fence)?",
+   "options": [
+    "To flush the disk cache",
+    "To block threads until all reach the same point",
+    "To prevent page faults",
+    "To stop the compiler and CPU from reordering memory operations across it, so other cores see writes in the intended order"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Lock implementations use barriers so writes inside the critical section are visible before the lock is released.",
+   "source": "Exam 2024, question tag sync.barrier; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-14",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "sync",
+   "question": "What is a synchronization cost that appears on multicore machines but not on a single core?",
+   "options": [
+    "Cache-coherence traffic: a contended lock's cache line bounces between cores",
+    "Page faults",
+    "System calls",
+    "Context switches"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "This is why MCS locks, per-core data and RCU matter on multiprocessors.",
+   "source": "Exam 2024, question tag sync.multicore; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-15",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "sync",
+   "question": "Two threads on different cores update counters a and b that sit next to each other in memory. Performance is poor. What is the usual fix?",
+   "options": [
+    "Put both counters under one lock",
+    "Pad or align the counters so each sits in its own cache line",
+    "Run both threads on the same core",
+    "Make the counters volatile"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "This is false sharing (also asked in 2023): the variables are independent, but sharing a cache line makes the cores invalidate each other.",
+   "source": "Exam 2024, question tag cache.false; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-16",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "sync",
+   "question": "In RCU, how many writers can update the protected data at the same time?",
+   "options": [
+    "One; writers are serialised (e.g. with a lock) while readers run without blocking",
+    "None; RCU data is read-only forever",
+    "Exactly as many as there are readers",
+    "Any number, without coordination"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "The writer copies, updates and publishes the new version, then waits for a grace period before freeing the old one.",
+   "source": "Exam 2024, question tag sync.rcu; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-17",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "sync",
+   "question": "Which of these is NOT one of the necessary conditions for deadlock?",
+   "options": [
+    "Resources can be preempted (taken away) from the threads holding them",
+    "Hold and wait",
+    "Circular wait",
+    "Mutual exclusion"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "The four conditions are mutual exclusion, hold and wait, no preemption and circular wait. If resources can be preempted, deadlock can be broken.",
+   "source": "Exam 2024, question tag sync.deadlock; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-18",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "vm",
+   "question": "What is the basic idea of segmentation?",
+   "options": [
+    "Memory is split into fixed 4 KiB pages",
+    "Every process gets the whole physical memory",
+    "The address space is split into variable-sized segments (code, data, stack), each with its own base, bound and permissions",
+    "Files are split into blocks"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Segments match the program's logical parts; the downside is external fragmentation.",
+   "source": "Exam 2024, question tag virtmem.segmentation; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-19",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "security",
+   "question": "Which segment should be executable but not writable?",
+   "options": [
+    "The stack",
+    "The code (text) segment",
+    "The data segment",
+    "The heap"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "W^X: memory should be writable or executable, never both, so injected data cannot be run as code.",
+   "source": "Exam 2024, question tag virtmem.rwx; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-20",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "security",
+   "question": "What does salting stored password hashes protect against?",
+   "options": [
+    "Weak passwords being guessed online",
+    "Precomputed (rainbow table) attacks and spotting users with the same password",
+    "Phishing",
+    "Keyloggers"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "A random per-user salt means each hash must be attacked separately; it does not make a weak password strong.",
+   "source": "Exam 2024, question tag sec.salt; question and answer written by Claude"
+  },
+  {
+   "id": "Y24-21",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "process",
+   "question": "for (i = 0; i < 5; i++) { f = fork(); if (f == 0) { printf(\"Process %d checking in\\n\", i); exit(i); } } wait(NULL); — How many \"checking in\" lines are printed?",
+   "options": [
+    "32",
+    "1",
+    "10",
+    "5"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Each child prints and exits at once, so only the original parent keeps looping: 5 forks, 5 lines, in any order. This is the corrected version of exam question 21. Without exit(i) in the child, the children would fork too and the count would explode.",
+   "source": "Exam 2024, question tag fork() behaviour (Q21); question and answer written by Claude"
+  },
+  {
+   "id": "Y24-22",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "kernel",
+   "question": "A program must create numbers.txt (replacing any old file) and write 1–30 to it. Which fopen mode fits?",
+   "options": [
+    "\"a\"",
+    "\"r+\"",
+    "\"r\"",
+    "\"w\""
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "\"w\" creates or truncates; \"a\" would append to an existing file; \"r\" and \"r+\" require the file to exist.",
+   "source": "Exam 2024, question tag C file I/O (Q22); question and answer written by Claude"
+  },
+  {
+   "id": "Y24-23",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "threads",
+   "question": "What is the correct signature for a pthread start routine?",
+   "options": [
+    "void *worker(void *arg)",
+    "int worker(void)",
+    "pthread_t worker(void *arg)",
+    "void worker(int argc, char **argv)"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "The start routine takes and returns a void pointer, so any data can be passed in and out.",
+   "source": "Exam 2024, question tag pthreads (Q23); question and answer written by Claude"
+  },
+  {
+   "id": "Y24-24",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "vm",
+   "question": "A 32-bit virtual address uses a two-level page table with a 10-bit top-level index, 10-bit second-level index and 12-bit offset. How many entries does each table have, and what is the page size?",
+   "options": [
+    "512 entries; 8 KiB pages",
+    "1024 entries; 1 MiB pages",
+    "4096 entries; 1 KiB pages",
+    "1024 entries per table; 4 KiB pages"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "2^10 = 1024 entries per level and 2^12 = 4096-byte pages, as on classic 32-bit x86.",
+   "source": "Exam 2024, question tag address translation (Q24); question and answer written by Claude"
+  },
+  {
+   "id": "Y24-25",
+   "set": "bank",
+   "group": "Y24",
+   "topic": "fs",
+   "question": "In FFS, a large file is deleted. What happens to its data blocks?",
+   "options": [
+    "They are moved to the end of the disk",
+    "They are marked free in the block group's free-space bitmap and the inode is freed; the data is not erased",
+    "Nothing until the disk is defragmented",
+    "They are overwritten with zeros immediately"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "FFS tracks free blocks with bitmaps per block group, which is also what lets it find nearby free blocks for new files.",
+   "source": "Exam 2024, question tag fs.ffs (Q25); question and answer written by Claude"
+  }
+ ],
+ "retired": []
+}

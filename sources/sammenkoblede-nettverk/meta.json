@@ -1,0 +1,81 @@
+{
+  "subject": {
+    "slug": "sammenkoblede-nettverk",
+    "name": "Sammenkoblede nettverk og nettverkssikkerhet",
+    "code": "DCST2001",
+    "intro": "{count} practice questions written from the course's 16 study sheets: routing, OSPF (states, packets, DR/BDR, areas and LSAs, cost, timers, network types), ACLs, layer 2 and network attacks, cryptography and IPsec VPNs. There were no past exams in the material, so every question is Claude's and cites the study sheet it comes from.",
+    "examSize": 25,
+    "years": [],
+    "kindLabels": {
+      "practice": "Practice question from the study sheets"
+    },
+    "updated": "2026-12-03"
+  },
+  "sets": [
+    {
+      "key": "bank",
+      "label": "Study sheet questions",
+      "kind": "practice",
+      "answerLabel": "The answer",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "OSPF",
+          "label": "Routing and OSPF"
+        },
+        {
+          "key": "SEC",
+          "label": "ACLs, security, crypto and VPN"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "key": "routing",
+      "label": "Routing fundamentals"
+    },
+    {
+      "key": "ospf",
+      "label": "OSPF basics and packets"
+    },
+    {
+      "key": "adjacency",
+      "label": "Neighbor states, adjacency and timers"
+    },
+    {
+      "key": "dr",
+      "label": "DR/BDR and router ID"
+    },
+    {
+      "key": "areas",
+      "label": "Multiarea OSPF and LSA types"
+    },
+    {
+      "key": "cost",
+      "label": "OSPF cost and SPF"
+    },
+    {
+      "key": "nettypes",
+      "label": "OSPF network types"
+    },
+    {
+      "key": "acl",
+      "label": "Access control lists"
+    },
+    {
+      "key": "netsec",
+      "label": "Network attacks and defences"
+    },
+    {
+      "key": "crypto",
+      "label": "Cryptography"
+    },
+    {
+      "key": "vpn",
+      "label": "VPNs and IPsec"
+    }
+  ],
+  "tierRule": "none"
+}

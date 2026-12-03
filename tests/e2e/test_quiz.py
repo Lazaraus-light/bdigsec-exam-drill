@@ -48,7 +48,8 @@ def test_every_set_scores_100_percent_with_the_answer_key(user, base_url, slug, 
     open_quiz(user, base_url, slug)
     choose(user, set_key, "practice")
     if next(s for s in data["sets"] if s["key"] == set_key).get("filters"):
-        user.click('[data-focus="all"]')               # focus chips are disabled outside the main bank
+        if user.locator('[data-focus="all"]').is_visible():  # hidden when the subject has no topic tiers
+            user.click('[data-focus="all"]')           # focus chips are disabled outside the main bank
     n = start_round(user)
     expected = sum(1 for q in data["questions"] if q["set"] == set_key)
     assert n == expected, f"round has {n} questions, set {set_key!r} has {expected}"
@@ -65,7 +66,8 @@ def test_every_set_completes_in_exam_mode(user, base_url, slug, set_key):
     open_quiz(user, base_url, slug)
     choose(user, set_key, "exam")
     if next(s for s in data["sets"] if s["key"] == set_key).get("filters"):
-        user.click('[data-focus="all"]')               # focus chips are disabled outside the main bank
+        if user.locator('[data-focus="all"]').is_visible():  # hidden when the subject has no topic tiers
+            user.click('[data-focus="all"]')           # focus chips are disabled outside the main bank
     n = start_round(user)
     size = sum(1 for q in data["questions"] if q["set"] == set_key)
     assert n == min(data["subject"].get("examSize", 25), size)
@@ -152,7 +154,8 @@ def test_year_chips_filter_the_main_bank(user, base_url, slug):
         pytest.skip("subject has no exam-year chips")
     open_quiz(user, base_url, slug)
     choose(user, st["key"], "practice")
-    user.click('[data-focus="all"]')
+    if user.locator('[data-focus="all"]').is_visible():  # hidden when the subject has no topic tiers
+        user.click('[data-focus="all"]')
     g = groups[0]["key"]
     for other in groups[1:]:
         user.click(f'[data-src="{other["key"]}"]')     # leave only the first year on

@@ -1,0 +1,892 @@
+[
+ {
+  "id": "H25-1",
+  "set": "bank",
+  "group": "H25",
+  "topic": "entra",
+  "question": "Hva er hovedfunksjonen til Microsoft Entra ID?",
+  "options": [
+   "Å tilby lokal filsynkronisering mellom datamaskiner",
+   "Å administrere fysiske enheter og maskinvare",
+   "Å fungere som et skybasert identitets- og tilgangsstyringssystem",
+   "Å overvåke nettverkstrafikk og brannmurregler"
+  ],
+  "answer": 2,
+  "why": "Entra ID er identitetsplattformen i Microsoft 365: autentisering, autorisasjon og forvaltning av brukere, grupper og roller.",
+  "source": "Eksamen høst 2025, oppgave 1.1; fasit i Sensorveiledning høst 2025",
+  "num": 1
+ },
+ {
+  "id": "H25-2",
+  "set": "bank",
+  "group": "H25",
+  "topic": "privilege",
+  "question": "Hva er hovedhensikten med Privileged Identity Management (PIM) i Microsoft Entra ID?",
+  "options": [
+   "Å gi alle brukere permanent administrativ tilgang",
+   "Å administrere brukerlisenser i Microsoft 365",
+   "Å synkronisere lokale brukerkontoer med skyen",
+   "Å kontrollere og overvåke midlertidig bruk av privilegerte roller"
+  ],
+  "answer": 3,
+  "why": "PIM gjør privilegerte roller tidsbegrensede og sporbare: rollen aktiveres ved behov, ofte med MFA, begrunnelse eller godkjenning.",
+  "source": "Eksamen høst 2025, oppgave 1.2; fasit i Sensorveiledning høst 2025",
+  "num": 2
+ },
+ {
+  "id": "H25-3",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Hva er formålet med betinget tilgang (Conditional Access) i Entra ID?",
+  "options": [
+   "Kun brukt mot en konto opprettet for automatiserte prosesser og systemintegrasjoner",
+   "Å gi brukere enkel tilgang uten autentisering",
+   "Å evaluere kontekstuelle signaler for å avgjøre tilgang i sanntid",
+   "Å erstatte multifaktorautentisering med enkel pålogging"
+  ],
+  "answer": 2,
+  "why": "Conditional Access vurderer signaler som bruker, lokasjon, enhet, app og risiko ved hver pålogging og bestemmer om tilgang gis, kreves mer av eller blokkeres.",
+  "source": "Eksamen høst 2025, oppgave 1.3; fasit i Sensorveiledning høst 2025",
+  "num": 3
+ },
+ {
+  "id": "H25-4",
+  "set": "bank",
+  "group": "H25",
+  "topic": "labels",
+  "question": "Hva brukes sensitivitetsmerker (sensitivity labels) til i Microsoft 365?",
+  "options": [
+   "Å overvåke brukeraktivitet i sanntid",
+   "Å identifisere, klassifisere og beskytte informasjon etter sensitivitet",
+   "Å lagre sikkerhetslogger fra SharePoint og Teams",
+   "Å merke applikasjoner etter lisensnivå"
+  ],
+  "answer": 1,
+  "why": "Et sensitivitetsmerke klassifiserer et dokument eller en e-post og kan utløse beskyttelse som kryptering, merking og delingsbegrensning.",
+  "source": "Eksamen høst 2025, oppgave 1.4; fasit i Sensorveiledning høst 2025",
+  "num": 4
+ },
+ {
+  "id": "H25-5",
+  "set": "bank",
+  "group": "H25",
+  "topic": "privilege",
+  "question": "Hva er prinsippet om «minste privilegium» i tilgangskontroll?",
+  "options": [
+   "At brukere kun får de nødvendige rettighetene for sine oppgaver",
+   "At alle brukere skal ha samme tilgangsnivå",
+   "At brukere kun skal ha tilgang til filer de eier",
+   "At brukere får de rettighetene de selv ønsker"
+  ],
+  "answer": 0,
+  "why": "Minste privilegium betyr å gi akkurat de rettighetene oppgaven krever, verken mer eller lenger enn nødvendig.",
+  "source": "Eksamen høst 2025, oppgave 1.5; fasit i Sensorveiledning høst 2025",
+  "num": 5
+ },
+ {
+  "id": "H25-6",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Hva er et vanlig eksempel på en innvilgelseskontroll i Conditional Access?",
+  "options": [
+   "Begrenset nettverkstilgang",
+   "Krav om ukentlig passordbytte",
+   "Automatisk kontooppdatering",
+   "Krav om multifaktorautentisering (MFA)"
+  ],
+  "answer": 3,
+  "why": "Innvilgelseskontroller (grant controls) er krav som må oppfylles for å få tilgang, for eksempel MFA eller kompatibel enhet.",
+  "source": "Eksamen høst 2025, oppgave 1.6; fasit i Sensorveiledning høst 2025",
+  "num": 6
+ },
+ {
+  "id": "H25-7",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Hva er hensikten med en break-glass-konto?",
+  "options": [
+   "Å teste policyer i report-only modus",
+   "Konto som brukes til å teste systemet mot sikkerhetshull",
+   "Å angi hvilke krav som må oppfylles før tilgang gis",
+   "Å gi nødadministrativ tilgang ved feil i sikkerhetssystemet"
+  ],
+  "answer": 3,
+  "why": "En break-glass-konto er en nødkonto som holdes utenfor Conditional Access, slik at man kommer inn igjen hvis en feil policy låser ute alle administratorer.",
+  "source": "Eksamen høst 2025, oppgave 1.7; fasit i Sensorveiledning høst 2025",
+  "num": 7
+ },
+ {
+  "id": "H25-8",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Hvorfor anbefales det å starte utrulling av Conditional Access-policyer gradvis?",
+  "options": [
+   "For å kunne implementere flere policyer samtidig",
+   "For å spare antallet oppslag og henvendelser mot EntraID",
+   "For å forstå effekten og unngå at brukere mister tilgang uventet",
+   "For å redusere antall policyer som krever MFA"
+  ],
+  "answer": 2,
+  "why": "Gradvis utrulling, gjerne i report-only først og så for en liten pilotgruppe, viser effekten før policyen kan låse ute brukere.",
+  "source": "Eksamen høst 2025, oppgave 1.8; fasit i Sensorveiledning høst 2025",
+  "num": 8
+ },
+ {
+  "id": "H25-9",
+  "set": "bank",
+  "group": "H25",
+  "topic": "signin",
+  "question": "Hva er en vanlig årsak til at legitime brukere blir blokkert i Conditional Access?",
+  "options": [
+   "Brukeren forsøker å logge inn fra en ny enhet uten registrert MDM-tilkobling",
+   "Brukeren logger på via VPN som endrer IP-adresse og lokasjon",
+   "Policyen krever en nyere versjon av MFA-app enn det brukeren har installert",
+   "Uventede policy-overlapp og feilkonfigurasjoner"
+  ],
+  "answer": 3,
+  "why": "Flere policyer gjelder samtidig og alle må være oppfylt. Overlapp og feilkonfigurasjon er derfor den vanligste årsaken til at riktige brukere blokkeres.",
+  "source": "Eksamen høst 2025, oppgave 1.9; fasit i Sensorveiledning høst 2025",
+  "num": 9
+ },
+ {
+  "id": "H25-10",
+  "set": "bank",
+  "group": "H25",
+  "topic": "governance",
+  "question": "Hva beskriver begrepet Shadow IT i en organisasjon?",
+  "options": [
+   "Systemer som er under utvikling, men ikke satt i produksjon",
+   "Automatiserte prosesser som kjøres på nattestid",
+   "IT-løsninger og tjenester som brukes uten IT-avdelingens godkjenning",
+   "Utdatert programvare som ikke lenger brukes"
+  ],
+  "answer": 2,
+  "why": "Skygge-IT er tjenester og apper ansatte tar i bruk uten at IT har godkjent eller har oversikt over dem.",
+  "source": "Eksamen høst 2025, oppgave 1.10; fasit i Sensorveiledning høst 2025",
+  "num": 10
+ },
+ {
+  "id": "H25-W1",
+  "set": "bank",
+  "group": "H25",
+  "topic": "entra",
+  "question": "Hva er den viktigste forskjellen mellom en sikkerhetsgruppe og en Microsoft 365-gruppe i Entra ID?",
+  "options": [
+   "Det er ingen praktisk forskjell; navnet avhenger av hvor gruppen ble opprettet",
+   "Microsoft 365-grupper kan ikke brukes i Conditional Access, mens sikkerhetsgrupper bare kan brukes der",
+   "Sikkerhetsgrupper kan bare inneholde administratorer, mens Microsoft 365-grupper inneholder vanlige brukere",
+   "Sikkerhetsgrupper styrer tilgang til apper, ressurser og policyer, mens Microsoft 365-grupper er laget for samarbeid og oppretter delt postboks, SharePoint-område og Teams-flate"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Sensorveiledningen ber kandidaten skille dem: sikkerhetsgrupper er et teknisk virkemiddel for tilgangsstyring, Microsoft 365-grupper kombinerer identitet og tilgang med samarbeidsressurser.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.1 (brukerkontoer, grupper, roller, dynamiske grupper)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W2",
+  "set": "bank",
+  "group": "H25",
+  "topic": "entra",
+  "question": "Alle i utviklingsavdelingen skal få tilgang til et sett utviklerverktøy, og tilgangen skal forsvinne når noen bytter avdeling. Hva løser dette med minst manuelt arbeid?",
+  "options": [
+   "En dynamisk gruppe med regel på attributtet department, som gis tilgang til verktøyene",
+   "Å gi hver utvikler rollen Global administrator",
+   "En statisk sikkerhetsgruppe som IT oppdaterer hver måned",
+   "Å dele verktøyene med «Alle i organisasjonen»"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Dynamiske grupper legger til og fjerner medlemmer automatisk ut fra brukerattributter, så tilgang følger rollen uten manuelt arbeid. Sensorveiledningen fremhever nettopp dette styringsgrepet.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W3",
+  "set": "bank",
+  "group": "H25",
+  "topic": "entra",
+  "question": "Hvilket utsagn beskriver administrative roller i Entra ID best?",
+  "options": [
+   "Roller er det samme som lisenser og avgjør hvilke Microsoft 365-apper en bruker får",
+   "Alle brukere har en administrativ rolle, men den er skjult til den aktiveres",
+   "Roller brukes bare for gjestebrukere fra andre organisasjoner",
+   "Roller er forhåndsdefinerte sett med rettigheter som bør tildeles etter minste privilegium, for eksempel Brukeradministrator i stedet for Global administrator"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Sensorveiledningen forventer rollebasert tilgangsstyring: skille vanlig brukertilgang fra administrative roller, og velge den smaleste rollen som dekker oppgaven.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W4",
+  "set": "bank",
+  "group": "H25",
+  "topic": "entra",
+  "question": "Hva representerer en brukerkonto i Entra ID, slik sensorveiledningen beskriver den?",
+  "options": [
+   "En gruppe med én person i",
+   "Bare et brukernavn og et passord for e-post",
+   "En lokal konto på brukerens PC som synkroniseres ved behov",
+   "En digital identitet med attributter, autentiseringsmetoder, lisenser, tilganger og en livssyklus"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Veiledningen sier at kontoen ikke skal reduseres til «en konto for en ansatt», men forstås som en digital identitet med attributter, sikkerhetsinnstillinger og livssyklus.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W5",
+  "set": "bank",
+  "group": "H25",
+  "topic": "privilege",
+  "question": "Hvorfor reduserer Just-in-Time-tilgang risikoen ved en kompromittert administratorkonto?",
+  "options": [
+   "Fordi administratorrettighetene bare er aktive i et kort tidsrom når de trengs, så vinduet for misbruk blir lite",
+   "Fordi kontoen får et lengre passord",
+   "Fordi kontoen ikke kan logge inn utenfor arbeidstid",
+   "Fordi alle handlinger rulles tilbake automatisk etter én time"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "JIT fjerner stående privilegier. Blir kontoen kompromittert mens rollen ikke er aktivert, har angriperen ikke administratorrettigheter.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W6",
+  "set": "bank",
+  "group": "H25",
+  "topic": "privilege",
+  "question": "I PIM har en bruker en kvalifisert (eligible) tildeling til rollen Exchange-administrator. Hva betyr det?",
+  "options": [
+   "Brukeren må aktivere rollen ved behov for en begrenset periode, eventuelt med MFA, begrunnelse eller godkjenning",
+   "Brukeren har rollen permanent",
+   "Brukeren får rollen automatisk hver gang hen logger inn",
+   "Brukeren kan aldri få rollen"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Kvalifisert betyr at brukeren kan aktivere rollen selv innenfor reglene i PIM, i motsetning til en aktiv (stående) tildeling.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.2; Microsoft Learn: Privileged Identity Management",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W7",
+  "set": "bank",
+  "group": "H25",
+  "topic": "privilege",
+  "question": "Sensorveiledningen ber om drøfting, ikke bare definisjoner. Hvilken avveining hører med når minste privilegium og JIT innføres?",
+  "options": [
+   "Det gjør MFA overflødig",
+   "Det betyr at bare IT-avdelingen kan bruke Microsoft 365",
+   "Det finnes ingen ulemper; prinsippene er alltid gratis å innføre",
+   "Det krever strukturert rolle- og gruppedesign, rutiner, logging og overvåking, og kan gi litt friksjon i daglig drift"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "En god besvarelse veier sikkerhetsgevinsten mot økt administrasjon og behov for gode rutiner. En ensidig positiv fremstilling vurderes som svakere.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W8",
+  "set": "bank",
+  "group": "H25",
+  "topic": "privilege",
+  "question": "Hvem gjelder prinsippet om minste privilegium for?",
+  "options": [
+   "Bare eksterne gjester",
+   "Administratorer, vanlige brukere, applikasjoner og tjenestekontoer",
+   "Bare globale administratorer",
+   "Bare brukere uten MFA"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Veiledningen understreker at prinsippet også gjelder vanlige brukere, applikasjoner og tjenestekontoer, ikke bare administratorer.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W9",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Hvilken policy balanserer sikkerhet og brukervennlighet best for pålogging utenfor kontoret?",
+  "options": [
+   "Slå av MFA for alle som har vært ansatt i over ett år",
+   "Blokker all pålogging som ikke kommer fra kontornettet",
+   "Tillat alt, men send en e-post til IT ved hver pålogging",
+   "Krev MFA ved pålogging fra lokasjoner utenfor de navngitte, betrodde lokasjonene"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Lokasjon brukes til å tilpasse kravene: færre krav fra kjente lokasjoner, strengere (MFA eller blokkering) fra ukjente eller høyrisiko-lokasjoner.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.3",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W10",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Ansatte skal kunne lese e-post fra private PC-er, men ikke laste ned vedlegg til dem. Hvordan løses det med Conditional Access?",
+  "options": [
+   "Gi private enheter samme tilgang som administrerte enheter",
+   "Tillat bare nettleserbasert tilgang med øktkontroller som hindrer nedlasting på enheter som ikke er administrert",
+   "Blokker alle private enheter helt",
+   "Krev ukentlig passordbytte"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Veiledningen nevner nettopp at private eller ukjente enheter kan få begrensninger som nettleserbasert tilgang eller blokkert nedlasting, mens administrerte enheter får enklere tilgang.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.3",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W11",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Hvilken tjeneste bør typisk ha de strengeste betingelsene i Conditional Access?",
+  "options": [
+   "Kantinemenyen på intranettet",
+   "Økonomisystemet og administrasjonsportalene",
+   "Teams-kanalen for sosiale aktiviteter",
+   "Den offentlige nettsiden"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Applikasjon er et eget signal fordi sensitiviteten varierer: mindre sensitive tjenester kan ha lavere terskel, økonomi og administrasjon strengere krav.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.3",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W12",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Hva er hensikten med report-only-modus for en Conditional Access-policy?",
+  "options": [
+   "Policyen evalueres og logges uten å håndheves, så du ser hvem den ville rammet før den slås på",
+   "Policyen slås av etter 30 dager",
+   "Policyen sender en rapport til brukeren i stedet for å kreve MFA",
+   "Policyen håndheves bare for administratorer"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Veiledningen forventer at innsikt fra report-only brukes til å justere betingelser og unntak før policyen settes i håndhevende modus.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.3",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W13",
+  "set": "bank",
+  "group": "H25",
+  "topic": "ca",
+  "question": "Hvilket verktøy lar deg simulere hvilke Conditional Access-policyer som vil gjelde for en bestemt bruker, app, lokasjon og enhet?",
+  "options": [
+   "Message trace i Exchange",
+   "What If-verktøyet i Conditional Access",
+   "Configuration Analyzer i Defender",
+   "Content Explorer i Purview"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "What If evaluerer en tenkt pålogging mot policyene og viser hvilke som ville gjelde og hvorfor.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.3; Microsoft Learn: Conditional Access What If",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W14",
+  "set": "bank",
+  "group": "H25",
+  "topic": "labels",
+  "question": "Et dokument har et sensitivitetsmerke med kryptering. Det lastes ned og sendes som vedlegg til en privat adresse. Hva skjer med beskyttelsen?",
+  "options": [
+   "Merket og krypteringen følger filen, så bare autoriserte brukere kan åpne den",
+   "Filen slettes automatisk",
+   "Beskyttelsen forsvinner når filen forlater SharePoint",
+   "Merket blir liggende igjen i SharePoint som en kopi"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Veiledningen beskriver merker som metadata som følger dokumentet gjennom hele livssyklusen, uavhengig av hvor det lagres eller deles.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.4",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W15",
+  "set": "bank",
+  "group": "H25",
+  "topic": "labels",
+  "question": "Hvilken av disse er IKKE noe et sensitivitetsmerke kan håndheve?",
+  "options": [
+   "Topptekst, bunntekst eller vannmerke",
+   "Kryptering og tilgangsbegrensning",
+   "Sletting av dokumentet etter en fast oppbevaringstid",
+   "Begrensning av deling"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Kryptering, synlig merking og delingskontroll er beskyttelser fra sensitivitetsmerker. Oppbevaring og sletting styres av oppbevaringsmerker (retention labels), som er noe annet.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.4; Microsoft Learn: sensitivity labels vs. retention labels",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W16",
+  "set": "bank",
+  "group": "H25",
+  "topic": "labels",
+  "question": "Hvorfor bør organisasjonen bruke automatisk merking basert på innhold?",
+  "options": [
+   "Det er den eneste måten å opprette merker på",
+   "Det reduserer menneskelige feil: dokumenter med for eksempel personnummer blir klassifisert selv om brukeren glemmer det",
+   "Det gjør MFA unødvendig",
+   "Det gjør at filer lagres raskere"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Veiledningen nevner auto-merking som et grep som reduserer menneskelige feil og styrker etterlevelse, for eksempel av GDPR.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.4",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W17",
+  "set": "bank",
+  "group": "H25",
+  "topic": "labels",
+  "question": "Hvordan blir et nytt sensitivitetsmerke tilgjengelig for brukerne?",
+  "options": [
+   "Hver bruker oppretter sine egne merker i Word",
+   "Det opprettes i Teams-adminsenteret og vises automatisk for alle",
+   "Det krever en ny Conditional Access-policy",
+   "Det opprettes i Microsoft Purview-portalen og publiseres til brukere eller grupper med en merkepolicy"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Purview brukes til å opprette, administrere og publisere merker; merkepolicyen avgjør hvem som får dem og om merking er påkrevd eller har et standardmerke.",
+  "source": "Sensorveiledning høst 2025, oppgave 2.4",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W18",
+  "set": "bank",
+  "group": "H25",
+  "topic": "phishing",
+  "question": "Hva er forskjellen mellom preset security policies Standard og Strict i Defender for Office 365?",
+  "options": [
+   "Strict slår av Safe Links for å spare ytelse",
+   "Standard gjelder e-post, Strict gjelder Teams",
+   "Begge er Microsofts anbefalte innstillinger; Strict er strengere og passer for spesielt utsatte brukere som ledere",
+   "Standard krever en tilleggslisens, Strict er gratis"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Veiledningen forventer at kandidaten vet når man starter med Standard, går mot Strict, eller bruker Strict for høyrisikogrupper.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W19",
+  "set": "bank",
+  "group": "H25",
+  "topic": "phishing",
+  "question": "Hvorfor er preset security policies et godt utgangspunkt når phishing slipper gjennom?",
+  "options": [
+   "De krever at alle e-poster signeres med brukerens sertifikat",
+   "De aktiverer anti-spam, anti-malware, anti-phishing, Safe Links og Safe Attachments samlet etter beste praksis, i stedet for fragmentert manuell konfigurasjon",
+   "De blokkerer all e-post fra eksterne avsendere",
+   "De erstatter behovet for opplæring av brukerne"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Styrken er et helhetlig forsvar mot ulike angrepsvektorer, aktivert på én gang.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W20",
+  "set": "bank",
+  "group": "H25",
+  "topic": "phishing",
+  "question": "Hva brukes Configuration Analyzer til i Defender for Office 365?",
+  "options": [
+   "Å spore hvor en e-post ble levert",
+   "Å simulere phishing-kampanjer mot ansatte",
+   "Å opprette sensitivitetsmerker",
+   "Å sammenligne dagens policyer med Standard- og Strict-anbefalingene og vise avvik"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Veiledningen nevner Configuration Analyzer som verktøyet for å finne ut hvorfor dagens tiltak ikke er tilstrekkelige.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W21",
+  "set": "bank",
+  "group": "H25",
+  "topic": "phishing",
+  "question": "Angripere sender e-post som utgir seg for å være daglig leder, fra et domene som ligner selskapets. Hvilken funksjon er rettet mot dette?",
+  "options": [
+   "Impersonation protection i anti-phishing-policyen, for beskyttede brukere og domener",
+   "Tenant Allow List",
+   "Safe Attachments",
+   "Dynamiske grupper"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Veiledningen trekker frem impersonation protection mot etterligning av ledere, økonomifunksjoner og kjente samarbeidspartnere.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W22",
+  "set": "bank",
+  "group": "H25",
+  "topic": "mailflow",
+  "question": "En leverandør melder at e-postene deres blokkeres. Hva bør du gjøre først?",
+  "options": [
+   "Legge hele leverandørens domene i Tenant Allow List med en gang",
+   "Finne årsaken: se på message trace, karantene og autentiseringsresultatene (SPF, DKIM, DMARC) for meldingene",
+   "Be leverandøren sende fra Gmail i stedet",
+   "Slå av anti-spam for hele organisasjonen"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Veiledningen krever en strukturert feilsøking før noe tillates. Årsaken kan ligge i flere lag, og ofte i feil e-postautentisering.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W23",
+  "set": "bank",
+  "group": "H25",
+  "topic": "mailflow",
+  "question": "Feilsøkingen viser at leverandørens e-post feiler DKIM. Hvilken løsning er mest sikkerhetsbevisst?",
+  "options": [
+   "Be leverandøren rette DKIM/SPF/DMARC, og bruk eventuelt en presis, tidsbegrenset tillatelse for den ene avsenderen i mellomtiden",
+   "Tillat leverandørens domene permanent i Tenant Allow List",
+   "Flytt leverandøren til en egen postboks uten filtrering",
+   "Slå av DKIM-sjekk for alle innkommende meldinger"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Tiltak skal være så presise som mulig. Å tillate hele domener ukritisk åpner for misbruk, for eksempel forfalskede avsendere.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W24",
+  "set": "bank",
+  "group": "H25",
+  "topic": "mailflow",
+  "question": "Hva er Tenant Allow/Block Lists i Exchange Online?",
+  "options": [
+   "En liste over brukere som har lov til å sende e-post",
+   "Et register over DLP-hendelser",
+   "En administratorstyrt liste som overstyrer filtreringen for bestemte domener og adresser, URL-er, filer og forfalskede avsendere",
+   "En liste over lisenser i organisasjonen"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Listen er et overstyrende lag i e-postbeskyttelsen og skal brukes målrettet, ikke som erstatning for grunnleggende mekanismer.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W25",
+  "set": "bank",
+  "group": "H25",
+  "topic": "mailflow",
+  "question": "Hva kontrollerer DMARC?",
+  "options": [
+   "At mottakeren har en gyldig lisens",
+   "At vedlegg er fri for skadevare",
+   "At domenet i From-adressen samsvarer med et domene som har bestått SPF eller DKIM, og hva mottaker skal gjøre hvis ikke",
+   "At e-posten er kryptert med TLS 1.3"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "SPF og DKIM verifiserer avsenderinfrastruktur og signatur; DMARC binder dem til From-domenet og angir policy (none, quarantine, reject).",
+  "source": "Sensorveiledning høst 2025, oppgave 3.2; RFC 7489 (DMARC)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W26",
+  "set": "bank",
+  "group": "H25",
+  "topic": "signin",
+  "question": "En leder får ikke logget inn på Teams fra hotellnettet. Hvor ser du først etter årsaken?",
+  "options": [
+   "I lisensoversikten i Microsoft 365-adminsenteret",
+   "I Entra ID sign-in logs, der påloggingen viser om den ble blokkert og hvilken Conditional Access-policy som slo til",
+   "I SharePoint-områdets versjonshistorikk",
+   "I Teams-klientens cache på lederens PC"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Veiledningen starter feilsøkingen med pålogginslogger: de viser om forsøket når Entra ID, om det blokkeres og hvilken betingelse som ikke er oppfylt.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.3",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W27",
+  "set": "bank",
+  "group": "H25",
+  "topic": "signin",
+  "question": "Loggen viser at en policy blokkerer pålogging fra ukjente lokasjoner. Hvilken justering er best?",
+  "options": [
+   "Slå av Conditional Access til lederen er hjemme igjen",
+   "Legg hotellets IP-adresse permanent i de betrodde lokasjonene",
+   "Endre policyen til å kreve MFA (og eventuelt kompatibel enhet) fra ukjente lokasjoner i stedet for å blokkere",
+   "Gi lederen rollen Global administrator"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Veiledningen anbefaler balanserte, kontrollerte justeringer som MFA i stedet for full blokkering, og advarer mot å slå av CA eller gjøre permanente endringer ut fra én hendelse.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.3",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W28",
+  "set": "bank",
+  "group": "H25",
+  "topic": "safe",
+  "question": "Hvorfor kan Safe Links stoppe et angrep selv etter at e-posten er levert?",
+  "options": [
+   "Fordi lenker bare kan åpnes fra administrerte enheter",
+   "Fordi e-poster med lenker holdes tilbake i 24 timer",
+   "Fordi alle lenker fjernes fra e-posten",
+   "Fordi lenkene kontrolleres på nytt i sanntid når brukeren klikker"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Lenker skrives om og sjekkes ved klikk, så en side som blir skadelig etter levering blir likevel stoppet.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.4",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W29",
+  "set": "bank",
+  "group": "H25",
+  "topic": "safe",
+  "question": "Hvordan avdekker Safe Attachments skadevare som signaturbasert antivirus ikke kjenner?",
+  "options": [
+   "Ved å konvertere alle vedlegg til PDF",
+   "Ved å åpne vedlegget i en isolert sandkasse og se hva det faktisk gjør",
+   "Ved å slette alle vedlegg større enn 10 MB",
+   "Ved å spørre avsenderen om vedlegget er trygt"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Sandkasseanalyse (detonering) avslører oppførsel, ikke bare kjente signaturer.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.4",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W30",
+  "set": "bank",
+  "group": "H25",
+  "topic": "safe",
+  "question": "Hvilken avveining må organisasjonen akseptere når Safe Attachments slås på?",
+  "options": [
+   "E-post med vedlegg kan bli levert litt senere fordi vedlegget analyseres først",
+   "Brukerne kan ikke lenger sende vedlegg",
+   "Alle vedlegg blir synlige for IT-avdelingen",
+   "Safe Links slutter å virke"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Veiledningen vurderer det positivt at kandidaten ser forsinket levering som en bevisst avveining mellom sikkerhet og tilgjengelighet.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.4",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W31",
+  "set": "bank",
+  "group": "H25",
+  "topic": "dlp",
+  "question": "En ansatt får en feilmelding når hen sender et dokument med sensitive kundeopplysninger til en ekstern adresse. Hva er mest sannsynlig årsaken?",
+  "options": [
+   "Mottakerens postboks er full",
+   "En feil i Outlook-klienten",
+   "Brukeren mangler lisens for e-post",
+   "En DLP-policy har gjenkjent sensitivt innhold (eller et sensitivitetsmerke) og blokkert ekstern deling"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Veiledningen forventer at kandidaten ser hendelsen som et bevisst sikkerhetstiltak utløst av innhold eller merking, ikke en teknisk feil.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.5",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W32",
+  "set": "bank",
+  "group": "H25",
+  "topic": "dlp",
+  "question": "Hvordan virker DLP og sensitivitetsmerker sammen?",
+  "options": [
+   "Merket gir klassifisering og kontekst, mens DLP-policyer håndhever regler basert på både innhold og merke",
+   "De er to navn på samme funksjon",
+   "DLP brukes bare for Teams, merker bare for e-post",
+   "Merker erstatter DLP når de er slått på"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Et dokument merket som sensitivt kan automatisk få restriksjoner mot ekstern deling, uavhengig av hvor det ligger.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.5",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-W33",
+  "set": "bank",
+  "group": "H25",
+  "topic": "dlp",
+  "question": "Hva er nytten av et policytips (policy tip) i en DLP-policy?",
+  "options": [
+   "Det sender dokumentet kryptert likevel",
+   "Det skjuler sensitive data for IT-avdelingen",
+   "Det forklarer brukeren hvorfor delingen stoppes eller advares mot, og kan tillate overstyring med begrunnelse",
+   "Det sletter dokumentet"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Veiledningen ser slike mekanismer også som pedagogiske virkemidler: tydelige meldinger gir bedre etterlevelse og mindre frustrasjon.",
+  "source": "Sensorveiledning høst 2025, oppgave 3.5",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V26-W1",
+  "set": "bank",
+  "group": "V26",
+  "topic": "privilege",
+  "question": "I caset får nye ansatte samme tilganger som eksisterende brukere, og utvidede rettigheter blir aldri fjernet. Hvilket tiltak treffer begge problemene best?",
+  "options": [
+   "Gi alle nye ansatte rollen Global administrator i en prøveperiode",
+   "Tildel tilgang via grupper ut fra rolle, bruk PIM for privilegerte roller og jevnlige tilgangsgjennomganger (access reviews)",
+   "Kopier tilgangene fra den mest erfarne ansatte",
+   "Krev passordbytte hver uke"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Rollebaserte grupper gir riktig tilgang fra start, PIM gjør utvidede rettigheter tidsbegrensede, og tilgangsgjennomganger fanger opp rettigheter som har blitt liggende. [Inference] Utsatt eksamen har ingen sensorveiledning; svaret bygger på veiledningen fra høsten 2025.",
+  "source": "Utsatt eksamen vår 2026, oppgave 1 (case); Sensorveiledning høst 2025, oppgave 2.1–2.2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V26-W2",
+  "set": "bank",
+  "group": "V26",
+  "topic": "governance",
+  "question": "Caset beskriver mange grupper og samarbeidsområder uten navnekonvensjon og uten tydelige eiere. Hva er et godt styringsgrep?",
+  "options": [
+   "La hver avdeling fortsette som før",
+   "Innføre navnekonvensjon, krav om eiere og en utløpspolicy for grupper, og rydde i de foreldede områdene",
+   "Slette alle grupper og starte på nytt",
+   "Gjøre alle områder offentlige så alle finner dem"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Struktur, eierskap og livssyklus gir oversikt over hvem som har ansvar og tilgang. [Inference] Ingen sensorveiledning for 2026; svaret bygger på pensumets gruppeforvaltning.",
+  "source": "Utsatt eksamen vår 2026, oppgave 1 (case)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V26-W3",
+  "set": "bank",
+  "group": "V26",
+  "topic": "ca",
+  "question": "Ansatte får tilgang i noen situasjoner, men ikke i andre, uten at årsaken er tydelig. Hva er riktig første tiltak?",
+  "options": [
+   "Be brukerne alltid bruke VPN",
+   "Gå gjennom pålogginsloggene og bruk What If for å se hvilke policyer som slår til, og dokumenter og forenkle overlappende policyer",
+   "Slå av alle Conditional Access-policyer",
+   "Gi alle brukere samme enhet"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Uforklarlig variasjon peker på Conditional Access-policyer med ulike betingelser (enhet, nettverk, app). Logger og What If viser årsaken; overlapp er en kjent felle (se flervalg 2025, spørsmål 9). [Inference]",
+  "source": "Utsatt eksamen vår 2026, oppgave 1 (case); Eksamen høst 2025, oppgave 1.9",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V26-W4",
+  "set": "bank",
+  "group": "V26",
+  "topic": "dlp",
+  "question": "Dokumenter med sensitivt innhold er delt utenfor virksomheten uten at det var meningen. Hvilken kombinasjon passer best?",
+  "options": [
+   "Safe Links",
+   "Sensitivitetsmerker for klassifisering, DLP-policyer som hindrer eller advarer mot ekstern deling, og brukeropplæring",
+   "Slå av all ekstern deling for alle tjenester permanent",
+   "Bare en e-post til alle ansatte om å være forsiktige"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Merking gir kontekst, DLP håndhever reglene og policytips lærer brukerne hvorfor. Å stenge all deling ville ødelegge fleksibiliteten ledelsen vil beholde. [Inference]",
+  "source": "Utsatt eksamen vår 2026, oppgave 1 (case); Sensorveiledning høst 2025, oppgave 3.5",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V26-W5",
+  "set": "bank",
+  "group": "V26",
+  "topic": "phishing",
+  "question": "Ansatte er usikre på om de kan stole på lenker og vedlegg i e-post. Hvilke tiltak nevner oppgaveteksten selv som eksempel, og hva hører naturlig sammen med dem?",
+  "options": [
+   "Tenant Block List for alle eksterne domener",
+   "Anti-phishing policy og preset security policies, sammen med Safe Links og Safe Attachments",
+   "Dynamiske grupper og PIM",
+   "Sensitivitetsmerker og DLP"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Oppgaveteksten gir anti-phishing-policy og preset security policies som eksempel; preset-policyene inkluderer Safe Links og Safe Attachments.",
+  "source": "Utsatt eksamen vår 2026, oppgave 1 (eksempelet i oppgaveteksten)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V26-W6",
+  "set": "bank",
+  "group": "V26",
+  "topic": "governance",
+  "question": "IT-avdelingen mangler oversikt over hva som faktisk skjer med tilgang, deling og bruk av data. Hva gir den oversikten?",
+  "options": [
+   "Konfigurasjonen av Safe Attachments",
+   "Lisensoversikten i adminsenteret",
+   "Brukernes egne notater",
+   "Pålogginslogger i Entra ID, revisjonsloggen (audit) i Purview og rapporter fra DLP og Defender"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Logger og rapporter viser hvem som logger inn hvor, hvem som deler hva og hvilke policyer som slår til. [Inference] Ingen sensorveiledning for 2026.",
+  "source": "Utsatt eksamen vår 2026, oppgave 1 (case)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V26-W7",
+  "set": "bank",
+  "group": "V26",
+  "topic": "signin",
+  "question": "En ansatt får ikke logget inn fra et hotell i utlandet, men alt fungerer fra kontoret. Hva er den mest sannsynlige årsaken?",
+  "options": [
+   "SharePoint er nede i utlandet",
+   "Brukerens lisens har gått ut",
+   "En Conditional Access-policy med lokasjons- eller enhetsbetingelse som ikke er oppfylt utenfor kontoret",
+   "Brukeren har for mange e-poster"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "At det virker fra kontoret men ikke utenfor, peker på en betingelse knyttet til lokasjon (navngitte lokasjoner, land) eller enhet. Sjekk pålogginsloggen før du endrer noe.",
+  "source": "Utsatt eksamen vår 2026, oppgave 2; Sensorveiledning høst 2025, oppgave 3.3",
+  "badge": "Skriveoppgave som flervalg"
+ }
+]

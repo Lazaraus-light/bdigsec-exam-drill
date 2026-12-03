@@ -1,0 +1,123 @@
+{
+  "subject": {
+    "slug": "programvaresikkerhet-og-personvern",
+    "name": "Programvaresikkerhet og personvern",
+    "code": "TDT4237",
+    "intro": "{count} questions: the multiple-choice parts of the 2022–2025 exams (2025 with the official key; earlier years have no key, so Claude worked out and explained each answer), and the written tasks from the 2024 and 2025 sensor guides rewritten as multiple choice. Questions that come back year after year are linked to each other.",
+    "examSize": 20,
+    "mapTitle": "The multiple-choice part reuses the same handful of topics",
+    "mapNote": "Very likely means the topic appeared in the 2023, 2024 and 2025 exams, or in at least 3 of the 4 years with 2 recent. The years count both the multiple-choice part and the written tasks rewritten from the sensor guides (2024 and 2025 only). Only the 2025 multiple-choice part has an official key; for 2022–2024 the answer is Claude's, marked “No official key”, unless the same question was keyed in 2025. Code-reading questions (which lines are vulnerable) are left out because they need the full code listing.",
+    "kindLabels": {
+      "official": "Exam 2025, official key",
+      "older": "Exam 2022–24, no key",
+      "practice": "Written task as multiple choice"
+    },
+    "updated": "2026-12-03"
+  },
+  "sets": [
+    {
+      "key": "bank",
+      "label": "Exams 2022–25",
+      "kind": "official",
+      "answerLabel": "The answer",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "Y22",
+          "label": "2022",
+          "year": 2022
+        },
+        {
+          "key": "Y23",
+          "label": "2023",
+          "year": 2023
+        },
+        {
+          "key": "Y24",
+          "label": "2024",
+          "year": 2024
+        },
+        {
+          "key": "Y25",
+          "label": "2025",
+          "year": 2025
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "key": "crypto",
+      "label": "Cryptography and keys"
+    },
+    {
+      "key": "vuln",
+      "label": "CVE, CVSS and zero-days"
+    },
+    {
+      "key": "injection",
+      "label": "Injection attacks"
+    },
+    {
+      "key": "session",
+      "label": "Sessions, cookies and XSS"
+    },
+    {
+      "key": "memory",
+      "label": "Buffer overflow"
+    },
+    {
+      "key": "requirements",
+      "label": "Security requirements"
+    },
+    {
+      "key": "risk",
+      "label": "Risk management and threat agents"
+    },
+    {
+      "key": "threatmodel",
+      "label": "Threat modelling and STRIDE"
+    },
+    {
+      "key": "privacy",
+      "label": "Privacy and GDPR"
+    },
+    {
+      "key": "ai",
+      "label": "AI and ML security"
+    },
+    {
+      "key": "supply",
+      "label": "Software supply chain"
+    },
+    {
+      "key": "micro",
+      "label": "Microservice security"
+    },
+    {
+      "key": "social",
+      "label": "Social engineering and phishing"
+    },
+    {
+      "key": "malware",
+      "label": "Backdoors and logic bombs"
+    },
+    {
+      "key": "testing",
+      "label": "Static analysis, scanners and pen testing"
+    },
+    {
+      "key": "basics",
+      "label": "CIA, authentication and authorization"
+    },
+    {
+      "key": "logging",
+      "label": "Security logging and monitoring"
+    },
+    {
+      "key": "sdl",
+      "label": "Secure development practices"
+    }
+  ]
+}
