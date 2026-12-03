@@ -61,15 +61,22 @@ def round_size(page):
     return page.locator("#nav button").count()
 
 
-def current_question(page, data):
-    """Identify the question on the card by its text and option set (stems repeat across years)."""
+def matching_questions(page, data):
+    """Every bank question with the card's text and option set. Twins (the same question in several
+    exam years) all match; they must share the answer, but their id and source differ."""
     text = page.locator("#card .qtext").text_content()
     shown = page.locator("#card .opt span:nth-child(2)").all_text_contents()
     hits = [q for q in data["questions"] if q["question"] == text and sorted(q["options"]) == sorted(shown)]
     assert hits, f"question on screen not found in the bank: {text[:80]!r}"
     keys = {frozenset(correct_texts(q)) for q in hits}
     assert len(keys) == 1, f"ambiguous question on screen (same text and options, different answers): {text[:80]!r}"
-    return hits[0]
+    return hits
+
+
+def current_question(page, data):
+    """Identify the question on the card by its text and option set (stems repeat across years).
+    For twins this is one of them; use matching_questions() when id or source matters."""
+    return matching_questions(page, data)[0]
 
 
 def correct_texts(q):
