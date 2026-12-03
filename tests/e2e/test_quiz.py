@@ -5,7 +5,7 @@ import re
 import pytest
 
 from helpers import (BANKS, PLACEHOLDERS, answer_current, bank, choose, correct_texts, current_question,
-                     finish_round, open_quiz, round_size, rounds_logged, start_round)
+                     finish_round, matching_questions, open_quiz, round_size, rounds_logged, start_round)
 
 SLUGS = [s["slug"] for s in BANKS]
 SET_CASES = [(s["slug"], st["key"]) for s in BANKS for st in bank(s["slug"])["sets"]]
@@ -88,8 +88,9 @@ def test_practice_gives_instant_feedback(user, base_url, slug):
     right = user.locator("#card .opt.right span:nth-child(2)").all_text_contents()
     assert set(right) == correct_texts(q)
     assert user.locator("#card .opt:not([disabled])").count() == 0, "options must lock after answering"
-    if q.get("source"):
-        assert q["source"] in fb.inner_text()
+    sources = [m["source"] for m in matching_questions(user, data) if m.get("source")]
+    if sources:   # twins share text and answer but cite different exams: any of theirs is right
+        assert any(s in fb.inner_text() for s in sources), f"none of {sources} in the feedback"
 
     user.click("#next")
     answer_current(user, data, correct=True)
