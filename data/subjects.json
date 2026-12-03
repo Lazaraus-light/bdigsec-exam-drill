@@ -27,7 +27,7 @@
     { "slug": "risikostyring", "name": "Risikostyring", "code": "DCST2005", "semester": 4, "file": null, "questions": 0, "nameVerified": false },
     { "slug": "it-tjenesteforvaltning", "name": "IT-tjenesteforvaltning", "code": "INFT2004", "semester": 4, "file": null, "questions": 0, "nameVerified": false },
     { "slug": "programvareutvikling", "name": "Programvareutvikling", "code": "TDT4140", "semester": 4, "file": null, "questions": 0, "nameVerified": false },
-    { "slug": "programvaresikkerhet-og-personvern", "name": "Programvaresikkerhet og personvern", "code": "TDT4237", "semester": 4, "file": null, "questions": 0, "nameVerified": true },
+    { "slug": "programvaresikkerhet-og-personvern", "name": "Programvaresikkerhet og personvern", "code": "TDT4237", "semester": 4, "file": "data/subjects/programvaresikkerhet-og-personvern.json", "questions": 75, "nameVerified": true },
 
     { "slug": "infrastruktur-som-kode", "name": "Infrastruktur som kode", "code": "DCST3005", "semester": 5, "file": null, "questions": 0, "nameVerified": true },
     { "slug": "etisk-hacking", "name": "Etisk hacking og penetrasjonstesting", "code": "IIK3100", "semester": 5, "file": null, "questions": 0, "nameVerified": true },
