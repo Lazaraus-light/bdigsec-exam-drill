@@ -9,8 +9,10 @@
 
 Multiple-choice exam practice for the BDIGSEC bachelor at NTNU Trondheim. Students log in with a
 name and PIN, pick a subject, and drill past exam questions in practice mode (instant feedback) or
-exam mode (graded at the end). Every answer is logged in the browser so the History tab can show
-weak topics, and a "Copy summary for Claude" button turns that into a study plan.
+exam mode (graded at the end). Every answer is logged in the browser. The Progress tab shows accuracy per round, right and wrong
+per topic, how many questions you have mastered, and a box of suggestions for what to practise and
+read next. **My progress** brings every subject together and lets you download all of it as JSON,
+to upload on another device or to hand to an AI assistant for a study plan.
 
 **Subjects with questions:** Hendelseshåndtering (153 questions). The other 19 subjects in the
 programme are listed as "Coming soon" until a question bank is added.

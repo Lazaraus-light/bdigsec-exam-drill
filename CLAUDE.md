@@ -26,10 +26,13 @@ multiple-choice exam questions. The look and the quiz behaviour come from the II
 ```
 index.html                 login card + subject selector (grouped by semester)
 quiz.html                  quiz shell; loads ?s=<slug>
+progress.html              My progress: every subject's progress, suggestions, JSON download/upload
 assets/css/theme.css       shared theme
 assets/js/auth.js          window.Auth — login adapter (local profiles)
 assets/js/common.js        window.Common — esc, per-user storage, fetch, shuffle, top bar
-assets/js/quiz.js          generic quiz engine (Quiz / Repeat map / History tabs)
+assets/js/quiz.js          generic quiz engine (Quiz / Repeat map / Progress tabs; tab id stays #history)
+assets/js/analytics.js     window.Analytics — progress report, suggestions, chart, JSON export/import
+assets/js/progress.js      progress.html page logic
 data/subjects.json         registry: every subject, its semester, its data file (or null)
 data/subjects/<slug>.json  one question bank per subject
 sources/<slug>/            meta.json + extracted source JSON used to build the bank
@@ -112,6 +115,24 @@ Tiers: `hot` (very likely) = topic in all recent exams, or in ≥5 exams with �
 `likely` = in ≥3 exams, or in 2 of the recent ones. A subject with no exam history can use one
 `practice` set, `years: []` and empty tiers — the engine hides what it has no data for.
 
+## Progress analytics and export
+`Analytics.report(bank, rounds)` is the single source for everything shown about a student's
+progress: totals, per-topic right/wrong and mastery (a question is *mastered* when its latest answer
+was right; predicted `repeat` questions count as the question they `ref`), accuracy per round, the
+questions missed, and up to 6 **suggestions**. Suggestion rules, highest priority first, with a cap
+per type: questions missed ≥2× and still wrong → weak topics (≥3 answers, <70%, weighted by tier) →
+slipping topics (last 5 answers ≥25 points below the topic average) → hot/likely topics not
+practised yet → low coverage (<50% seen) → exam mode. "Read" lists the `source` fields of that
+topic's questions (missed ones first), so better `source` fields give better reading advice.
+
+The JSON export (`format: "bdigsec-exam-drill/analytics"`, `version: 1`) is for re-upload *and*
+for an AI assistant: `howToUse` explains the fields; each subject has `summary`, `topics`,
+`suggestions`, `wrongAnswers` (question, options, picked, correct, source, why), `recentRounds`
+and the raw `rounds` used for import. It never contains the PIN hash or salt. Upload merges rounds
+by id into the logged-in profile (newer `updatedAt` wins, 300 rounds per subject at most) and
+sanitises every field. If you change the round or export shape, bump `version`, keep importing
+older versions, and update `tests/e2e/test_progress.py`.
+
 ## Adding a subject
 Use the project skill: `.claude/skills/exam-drill-builder/SKILL.md`. Short version:
 1. Put the course export somewhere **outside** the repo (or in `sources/<slug>/raw/`, git-ignored).
@@ -136,7 +157,7 @@ Never ask students for their NTNU password.
    and fix the name/slug (changing a slug orphans local histories — only do it before launch).
 2. Enable Pages: repo Settings → Pages → Source: GitHub Actions. Push to `main` deploys.
 3. Add question banks, one subject at a time (skill above). Ask the owner for course exports.
-4. History export/import as JSON (students switch devices; everything is localStorage today).
+4. ~~History export/import as JSON~~ — done: My progress page (`progress.html`).
 5. Optional: Norwegian UI strings (`lang` toggle; keep question text as written).
 6. Optional: real auth adapter (see Login).
 

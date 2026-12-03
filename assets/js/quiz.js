@@ -254,7 +254,7 @@ function next() {
 
 /* ---------- history log (localStorage, per user + subject) ----------
  * Round document: {v,id,set,mode,filter,n,answered,correct,startedAt,updatedAt,finishedAt,events:[{q,t,k,c,a,ok,ms,at}]}
- * Same shape as the exam-drill-builder skill, so the skill's analysis loop works on an export. */
+ * Analysed by assets/js/analytics.js (Progress tab, progress.html, JSON export). */
 const LOG = { rounds: store.get('rounds', {}) };
 function roundDoc() {
   const { ok, answered } = tally();
@@ -275,62 +275,79 @@ function logRound() {
   if (!$('view-history').hidden) renderHistory();
 }
 
-function stats() {
-  const rounds = Object.values(LOG.rounds).filter(r => r && Array.isArray(r.events));
-  const ev = []; rounds.forEach(r => r.events.forEach(e => { if (e && e.c !== null && e.c !== undefined) ev.push(e); }));
-  const byT = {}, byK = {}, byQ = {};
-  ev.forEach(e => {
-    const t = byT[e.t] = byT[e.t] || { n: 0, ok: 0 }; t.n++; t.ok += e.ok ? 1 : 0;
-    const k = byK[e.k] = byK[e.k] || { n: 0, ok: 0 }; k.n++; k.ok += e.ok ? 1 : 0;
-    const q = byQ[e.q] = byQ[e.q] || { n: 0, miss: 0 }; q.n++; q.miss += e.ok ? 0 : 1;
-  });
-  const topics = Object.entries(byT).map(([k, v]) => ({ k, ...v, p: v.ok / v.n })).sort((a, b) => a.p - b.p || b.n - a.n);
-  const missed = Object.entries(byQ).filter(([, v]) => v.miss >= 2).sort((a, b) => b[1].miss - a[1].miss);
-  const ok = ev.filter(e => e.ok).length;
-  rounds.sort((a, b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
-  const exams = rounds.filter(r => r.mode === 'exam' && r.finishedAt);
-  const best = exams.reduce((m, r) => (r.n && (!m || r.correct / r.n > m.correct / m.n)) ? r : m, null);
-  return { rounds, ev, topics, byK, missed, ok, best };
-}
-const roundLabel = s => s === 'topic' ? 'Topic drill' : s === 'weak-topics' ? 'Weakest topics'
+const roundLabel = s => s === 'topic' ? 'Topic drill' : s === 'weak-topics' ? 'Weakest topics' : s === 'missed' ? 'Questions you keep missing'
   : /-retry$/.test(s) ? roundLabel(s.replace(/-retry$/, '')) + ' (retry)' : (SETBY[s] ? SETBY[s].label : String(s));
+let SUGG = [];
 
 function renderHistory() {
-  const s = stats();
-  $('hstatus').textContent = `Saved in this browser for ${user.name}. Nothing is sent anywhere. Use “Copy summary for Claude” to paste your results into a chat for a study plan.`;
-  $('hstats').innerHTML = [[s.rounds.length, 'rounds'], [s.ev.length, 'answers logged'], [s.ev.length ? pct(s.ok, s.ev.length) + '%' : '–', 'correct overall'],
-    [s.best ? `${s.best.correct} / ${s.best.n}` : '–', 'best exam-mode score']].map(([b, l]) => `<div><b>${esc(b)}</b><span>${l}</span></div>`).join('');
-  const meter = p => `<div class="meter"><i class="${p < .6 ? 'lo' : p < .8 ? 'mid' : ''}" style="width:${Math.round(p * 100)}%"></i></div>`;
-  $('htopics').innerHTML = s.topics.length ? s.topics.map(t => `<div class="trow"><span>${esc(topicLabel(t.k))}</span><span class="num">${t.ok}/${t.n} · ${pct(t.ok, t.n)}%</span>${meter(t.p)}</div>`).join('') : '<p class="empty2">No answers yet. Finish a few questions in the Quiz tab.</p>';
-  $('hkinds').innerHTML = Object.keys(KIND).filter(k => s.byK[k]).map(k => `<div class="trow"><span>${esc(KIND[k])}</span><span class="num">${s.byK[k].ok}/${s.byK[k].n} · ${pct(s.byK[k].ok, s.byK[k].n)}%</span>${meter(s.byK[k].ok / s.byK[k].n)}</div>`).join('') || '<p class="empty2">Nothing yet.</p>';
-  $('hmissed').innerHTML = s.missed.length ? `<ul class="rlist">${s.missed.slice(0, 10).map(([id, v]) => `<li>${esc(byId[id] ? byId[id].question : id)} <span style="color:var(--bad)">· missed ${v.miss}×</span></li>`).join('')}</ul>` : '<p class="empty2">No question missed twice yet.</p>';
-  $('hrounds').innerHTML = s.rounds.length ? s.rounds.slice(0, 8).map(r => `<div class="trow"><span>${esc(new Date(r.startedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))} · ${esc(roundLabel(r.set))} · ${esc(r.mode)}${r.finishedAt ? '' : ' (unfinished)'}</span><span class="num">${esc(r.correct)}/${esc(r.answered)}</span>${meter(r.answered ? r.correct / r.answered : 0)}</div>`).join('') : '<p class="empty2">No rounds yet.</p>';
+  const A = Analytics.report(D, LOG.rounds), s = A.summary;
+  const meter = p => `<div class="meter"><i class="${p < 60 ? 'lo' : p < 80 ? 'mid' : ''}" style="width:${p}%"></i></div>`;
+  const split = t => `<div class="split2" role="img" aria-label="${t.right} right, ${t.wrong} wrong">${t.right ? `<i class="r" style="flex:${t.right}"></i>` : ''}${t.wrong ? `<i class="w" style="flex:${t.wrong}"></i>` : ''}</div>`;
+  const tierBadge = t => t.tier === 'hot' ? ' <span class="badge b-hot">Very likely</span>' : t.tier === 'likely' ? ' <span class="badge b-likely">Likely</span>' : '';
+  $('hstatus').textContent = `Saved in this browser for ${user.name}. Nothing is sent anywhere. Download your progress as JSON to move it to another device or to give it to an AI assistant for a study plan.`;
+  $('hstats').innerHTML = [[s.rounds, 'rounds'], [s.answers, 'answers logged'], [s.answers ? s.accuracy + '%' : '–', 'correct overall'],
+    [`${s.questionsMastered} / ${s.questionsInBank}`, 'questions mastered'], [`${s.questionsSeen} / ${s.questionsInBank}`, 'questions seen'],
+    [s.bestExam ? `${s.bestExam.correct} / ${s.bestExam.n}` : '–', 'best exam-mode score']].map(([b, l]) => `<div><b>${esc(b)}</b><span>${l}</span></div>`).join('');
+
+  SUGG = A.suggestions;
+  $('hsugg').innerHTML = Analytics.suggestionsHTML(SUGG);
+  $('hchart').innerHTML = Analytics.chartHTML(A.trend, roundLabel);
+  Analytics.wireChart($('hchart'));
+
+  const done = A.topics.filter(t => t.answers).sort((a, b) => a.accuracy - b.accuracy || b.answers - a.answers);
+  const todo = A.topics.filter(t => !t.answers && t.questions);
+  const trow = t => `<div class="trow tw" data-topic-row="${esc(t.key)}"><span>${esc(t.label)}${tierBadge(t)}<span class="tsub">Mastered ${t.mastered} of ${t.questions} question${t.questions === 1 ? '' : 's'}</span></span>
+      <span class="num"><span class="okc">${t.right} right</span><br><span class="noc">${t.wrong} wrong</span></span>${split(t)}</div>`;
+  $('htopics').innerHTML = done.length
+    ? done.slice(0, 10).map(trow).join('')
+      + (done.length > 10 ? `<details class="more"><summary>Show all ${done.length} practised topics</summary>${done.slice(10).map(trow).join('')}</details>` : '')
+      + (todo.length ? `<p class="note">Not practised yet: ${todo.map(t => esc(t.label)).join(', ')}.</p>` : '')
+    : '<p class="empty2">No answers yet. Finish a few questions in the Quiz tab.</p>';
+  $('hstrong').innerHTML = A.strong.length ? A.strong.slice(0, 6).map(t => `<div class="trow"><span>${esc(t.label)}</span><span class="num">${t.right}/${t.answers} · ${t.accuracy}%</span>${meter(t.accuracy)}</div>`).join('')
+    : '<p class="empty2">A topic shows here once you get at least 85% right over 4 or more answers.</p>';
+  $('hkinds').innerHTML = Object.keys(KIND).filter(k => A.kinds[k]).map(k => { const v = A.kinds[k], p = pct(v.right, v.answers);
+    return `<div class="trow"><span>${esc(KIND[k])}</span><span class="num">${v.right}/${v.answers} · ${p}%</span>${meter(p)}</div>`; }).join('') || '<p class="empty2">Nothing yet.</p>';
+  const keep = A.missed.filter(m => m.misses >= 2);
+  $('hmissed').innerHTML = keep.length ? `<ul class="rlist">${keep.slice(0, 10).map(m => `<li>${esc(m.question)} <span style="color:var(--bad)">· missed ${m.misses}×</span>${m.lastCorrect ? ' <span style="color:var(--good)">· right last time</span>' : ''}<span class="tsub">Answer: ${esc(m.correct.join(' / '))}</span></li>`).join('')}</ul>`
+    : '<p class="empty2">No question missed twice yet.</p>';
+  const rounds = Object.values(LOG.rounds).filter(r => r && Array.isArray(r.events)).sort((a, b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
+  $('hrounds').innerHTML = rounds.length ? rounds.slice(0, 8).map(r => `<div class="trow"><span>${esc(new Date(r.startedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))} · ${esc(roundLabel(r.set))} · ${esc(r.mode)}${r.finishedAt ? '' : ' (unfinished)'}</span><span class="num">${esc(r.correct)}/${esc(r.answered)}</span>${meter(r.answered ? pct(r.correct, r.answered) : 0)}</div>`).join('') : '<p class="empty2">No rounds yet.</p>';
 }
-function summaryText() {
-  const s = stats();
-  const lines = [`${SUB.name} (${SUB.code || slug}) drill history for ${user.name}, exported ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`,
-    `${s.rounds.length} rounds, ${s.ev.length} answers, ${pct(s.ok, s.ev.length)}% correct. Best exam-mode score: ${s.best ? `${s.best.correct}/${s.best.n} (${roundLabel(s.best.set)})` : 'none'}.`, '', 'By topic (weakest first):'];
-  s.topics.forEach(t => lines.push(`- ${topicLabel(t.k)}: ${t.ok}/${t.n} (${pct(t.ok, t.n)}%)`));
-  lines.push('', 'By question type:');
-  Object.keys(KIND).forEach(k => { if (s.byK[k]) lines.push(`- ${KIND[k]}: ${s.byK[k].ok}/${s.byK[k].n} (${pct(s.byK[k].ok, s.byK[k].n)}%)`); });
-  lines.push('', 'Wrong answers (question id | topic | picked -> correct | seconds):');
-  const seen = new Set();
-  s.rounds.forEach(r => r.events.forEach(e => { if (!e.ok && e.c !== null && byId[e.q]) { const key = e.q + ':' + e.c; if (seen.has(key)) return; seen.add(key); const q = byId[e.q];
-    lines.push(`- ${e.q} | ${topicLabel(e.t)} | ${q.question.slice(0, 90)} | picked "${q.options[e.c]}" -> "${ansText(q)}" | ${e.ms ? (e.ms / 1000).toFixed(1) : '?'}`); } }));
-  lines.push('', 'Recent rounds:');
-  s.rounds.slice(0, 10).forEach(r => lines.push(`- ${r.startedAt} ${roundLabel(r.set)} ${r.mode}: ${r.correct}/${r.answered}${r.finishedAt ? '' : ' (unfinished)'}`));
-  return lines.join('\n');
+function summaryText() { return Analytics.summaryText(Analytics.report(D, LOG.rounds), user.name, roundLabel); }
+function downloadJSON() {
+  Analytics.download(Analytics.filename(user.name, SUB.name), Analytics.exportDoc(user.name, [{ bank: D, rounds: LOG.rounds }]));
+  $('copied').textContent = 'Downloaded. Upload it on another device under My progress, or attach it in a chat with an AI assistant.';
 }
 function clearLog() { LOG.rounds = {}; store.set('rounds', {}); renderHistory(); }
 function drillWeak() {
-  const s = stats();
-  const weak = s.topics.filter(t => t.n >= 2 && t.p < 1).slice(0, 3).map(t => t.k);
-  const keys = weak.length ? weak : s.topics.slice(0, 3).map(t => t.k);
+  const A = Analytics.report(D, LOG.rounds);
+  const done = A.topics.filter(t => t.answers).sort((a, b) => a.accuracy - b.accuracy || b.answers - a.answers);
+  const weak = done.filter(t => t.answers >= 2 && t.accuracy < 100).slice(0, 3).map(t => t.key);
+  const keys = weak.length ? weak : done.slice(0, 3).map(t => t.key);
   if (!keys.length) { $('copied').textContent = 'Answer some questions first.'; return; }
   const ids = ALL.filter(q => !q.ref && keys.includes(q.topic)).map(q => q.id);   // skip predicted repeats (duplicates of bank questions)
   location.hash = 'quiz';
   newRound(shuffled(ids), 'practice', 'weak-topics');
   $('poolinfo').textContent = `Drilling your weakest topics: ${keys.map(topicLabel).join(', ')} (${ids.length} questions).`;
+}
+/* Run a suggestion's action from the Progress tab. */
+function runSuggestion(sg) {
+  const a = sg && sg.action; if (!a) return;
+  const inBank = a.kind === 'topic' && ALL.some(q => q.set === BANK.key && q.topic === a.topic);
+  if (inBank) { S.topic = a.topic; S.mode = 'practice'; renderSetup(); start(); }
+  else if (a.kind === 'topic' || a.kind === 'ids') {
+    const ids = (a.ids || []).filter(id => byId[id] && !byId[id].retired);
+    if (!ids.length) return;
+    S.topic = null; renderSetup();
+    newRound(S.shuffle ? shuffled(ids) : ids, 'practice', a.kind === 'ids' ? 'missed' : 'topic');
+    $('poolinfo').textContent = a.kind === 'ids' ? `Retrying ${ids.length} question${ids.length === 1 ? '' : 's'} you keep missing.` : `Topic: ${topicLabel(a.topic)}. ${ids.length} questions.`;
+  } else if (a.kind === 'set' && SETBY[a.set]) {
+    S.set = a.set; S.topic = null;
+    if (a.mode) S.mode = a.mode;
+    if (a.focus) S.focus = a.focus;
+    renderSetup(); start();
+  } else return;
+  location.hash = 'quiz';
 }
 
 /* ---------- repeat map ---------- */
@@ -370,6 +387,7 @@ document.addEventListener('click', e => {
   if (b.dataset.topic) { S.topic = b.dataset.topic; S.mode = 'practice'; renderSetup(); start(); location.hash = 'quiz'; return; }
   if (b.dataset.go !== undefined) { go(+b.dataset.go); $('card').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
   if (b.dataset.oi !== undefined) { answer(+b.dataset.oi); return; }
+  if (b.dataset.sugg !== undefined) { runSuggestion(SUGG[+b.dataset.sugg]); return; }
   switch (b.id) {
     case 'shuf': S.shuffle = !S.shuffle; renderSetup(); break;
     case 'start': start(); break;
@@ -382,6 +400,7 @@ document.addEventListener('click', e => {
     case 'tab-repeats': location.hash = 'repeats'; break;
     case 'tab-history': location.hash = 'history'; break;
     case 'drillweak': drillWeak(); break;
+    case 'dljson': downloadJSON(); break;
     case 'copylog': {
       const txt = summaryText(), dump = $('dump'), note = $('copied');
       dump.value = txt; dump.classList.add('show');

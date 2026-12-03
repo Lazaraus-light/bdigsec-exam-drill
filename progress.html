@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My progress · exam drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+<script src="assets/js/auth.js"></script>
+<script>Auth.require();</script>
+</head>
+<body>
+<nav class="topbar" id="topbar"></nav>
+
+<header class="band">
+  <div class="wrap">
+    <a class="backlink" href="index.html">← All subjects</a>
+    <h1>My progress</h1>
+    <p class="sub">Your progress in every subject, what to practise next, and your answer history as a file. Download it to move to another device or to ask an AI assistant for a study plan.</p>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats" id="pstats"></div>
+    <div class="pgrid" id="psubjects"><p class="empty2">Loading…</p></div>
+    <p class="note" id="pnot"></p>
+
+    <div class="panel" id="pio" style="margin-top:24px">
+      <h2>Download or upload your progress</h2>
+      <p class="fine" style="margin-top:0">The JSON file has your answers, a summary per subject and topic, the questions you got wrong and the study suggestions. It does not contain your PIN. Uploading a file adds its rounds to <b id="pme"></b>'s profile in this browser; rounds you already have are not duplicated.</p>
+      <div class="hbtns">
+        <button class="btn pri" id="dlall">Download all progress (JSON)</button>
+        <button class="btn" id="upbtn">Upload a progress file</button>
+        <input type="file" id="upfile" accept="application/json,.json" hidden>
+        <span class="copied" id="pmsg" role="status"></span>
+      </div>
+      <p class="err" id="perr" role="alert"></p>
+      <p class="fine"><b>Using it with an AI assistant:</b> attach the file in a chat and ask for a study plan. The file starts with a <code>howToUse</code> note that explains its fields, so the assistant knows what it is reading.</p>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/progress.js"></script>
+</body>
+</html>

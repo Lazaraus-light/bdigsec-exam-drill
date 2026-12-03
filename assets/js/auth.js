@@ -75,8 +75,8 @@
       }
       return u;
     },
-    /* Only follow redirects back to our own quiz page. */
-    safeNext(raw) { return raw && /^quiz\.html(\?[\w=&%.-]*)?(#[\w-]*)?$/.test(raw) ? raw : null; }
+    /* Only follow redirects back to our own pages. */
+    safeNext(raw) { return raw && /^(quiz|progress)\.html(\?[\w=&%.-]*)?(#[\w-]*)?$/.test(raw) ? raw : null; }
   };
   window.Auth = Auth;
 })();
