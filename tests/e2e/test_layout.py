@@ -22,6 +22,21 @@ def test_login_fits_phone(phone, base_url):
     assert overflow(phone) <= 0
 
 
+@pytest.mark.parametrize("path", ["index.html", "quiz.html?s=" + BANKS[0]["slug"], "progress.html"])
+def test_self_hosted_font_loads(page, base_url, path):
+    """Hanken Grotesk comes from assets/fonts, with Norwegian letters, on every page."""
+    login(page, base_url, NAME, PIN)
+    wait_home(page)
+    page.goto(base_url + path)
+    page.wait_for_load_state("networkidle")
+    for weight in (300, 400, 700):
+        assert page.evaluate(f"""async () => {{ await document.fonts.load('{weight} 16px "Hanken Grotesk"', 'Æøå');
+            return document.fonts.check('{weight} 16px "Hanken Grotesk"', 'Æøå'); }}""")
+    loaded = page.evaluate("""[...document.fonts].filter(f => f.family.replace(/"/g, '') === 'Hanken Grotesk'
+        && f.status === 'loaded').length""")
+    assert loaded >= 1
+
+
 def test_subject_list_fits_phone(phone, base_url):
     login(phone, base_url, NAME, PIN)
     wait_home(phone)
