@@ -1,0 +1,637 @@
+[
+ {
+  "id": "PE-8.1",
+  "set": "bank",
+  "group": "PE",
+  "topic": "refactor",
+  "question": "Stacken har tre subnett laget med count. Du bytter til for_each over et map med nøklene web, app og data, og navnene i Azure er de samme som før. Du legger ikke til moved-blokker. Hva viser terraform plan?",
+  "options": [
+   "0 to add, 0 to change, 0 to destroy – Terraform kjenner igjen subnettene på navnet",
+   "3 to add, 0 to change, 3 to destroy",
+   "0 to add, 3 to change, 0 to destroy – bare adressene i state oppdateres",
+   "1 to add, 0 to change, 2 to destroy – bare subnettene som har byttet posisjon, erstattes"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Uten moved kjenner Terraform igjen ressurser på adresse, ikke navn. subnet[0]–[2] forsvinner og subnet[\"web\"] osv. er nye: 3 rives, 3 lages.",
+  "source": "Prøveeksamen, oppgave 8.1; fasit i Prøveeksamen – løsningsforslag",
+  "num": 1
+ },
+ {
+  "id": "PE-8.2",
+  "set": "bank",
+  "group": "PE",
+  "topic": "drift",
+  "question": "En kollega legger til et ekstra subnett i portalen, i et vnet som Terraform eier. Subnettet finnes ikke i koden. Hva skjer ved neste terraform plan?",
+  "options": [
+   "Planen viser at subnettet vil bli slettet",
+   "Planen viser at subnettet vil bli importert til state",
+   "Planen nevner ikke subnettet, fordi det ikke står i state",
+   "Planen feiler, fordi state og Azure ikke stemmer"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Terraform forvalter bare det som står i state, så et subnett laget som egen ressurs i portalen er usynlig for planen. (Unntak: med innebygde subnet-blokker i vnet-et ville vnet-et vist drift.)",
+  "source": "Prøveeksamen, oppgave 8.2; fasit i Prøveeksamen – løsningsforslag",
+  "num": 2
+ },
+ {
+  "id": "PE-8.3",
+  "set": "bank",
+  "group": "PE",
+  "topic": "versions",
+  "question": "Hva tillater required_version = \"~> 1.16.0\"?",
+  "options": [
+   "1.16.0 og alle senere 1.x-versjoner",
+   "Bare nøyaktig 1.16.0",
+   "1.16.0 og alle senere versjoner, også 2.x",
+   "1.16.0 og senere 1.16.x-versjoner, men ikke 1.17.0"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "~> lar bare det siste oppgitte sifferet øke: >= 1.16.0, < 1.17.0.",
+  "source": "Prøveeksamen, oppgave 8.3; fasit i Prøveeksamen – løsningsforslag",
+  "num": 3
+ },
+ {
+  "id": "PE-8.4",
+  "set": "bank",
+  "group": "PE",
+  "topic": "secure",
+  "question": "Workflowen logger inn i Azure med OIDC. Hva sjekker Entra ID før runneren får et token?",
+  "options": [
+   "At tokenet er utstedt av GitHub, og at subject (repo og environment) stemmer med en federated credential",
+   "At client secret i GitHub Secrets stemmer med den som er lagret på app registrationen",
+   "At runnerens IP-adresse tilhører GitHub",
+   "At brukeren som pushet, har rollen Contributor på subscriptionen"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "OIDC bruker ingen secret. Entra ID sjekker utsteder (GitHub), audience og subject mot en federated credential.",
+  "source": "Prøveeksamen, oppgave 8.4; fasit i Prøveeksamen – løsningsforslag",
+  "num": 4
+ },
+ {
+  "id": "PE-8.5",
+  "set": "bank",
+  "group": "PE",
+  "topic": "flow",
+  "question": "Prod-jobben kjører terraform plan -out=tfplan, venter på godkjenning, og kjører så terraform apply tfplan. Hva er hovedgrunnen til å bruke plan-fila?",
+  "options": [
+   "apply går raskere, fordi Terraform slipper å kontakte Azure",
+   "Den samme plan-fila kan brukes i dev, test og prod, slik at alle miljøene får nøyaktig samme endring",
+   "Det som rulles ut, er nøyaktig det godkjenneren så. Har state endret seg i mellomtiden, avviser Terraform planen",
+   "Plan-fila inneholder ingen hemmeligheter, så den kan trygt legges i repoet"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Plan-fila låser det godkjenneren så. Er state endret siden planen ble laget, avviser apply den som utdatert.",
+  "source": "Prøveeksamen, oppgave 8.5; fasit i Prøveeksamen – løsningsforslag",
+  "num": 5
+ },
+ {
+  "id": "PE-8.6",
+  "set": "bank",
+  "group": "PE",
+  "topic": "flow",
+  "question": "Hva er det som promoteres fra dev til test og videre til prod, i leveranseflyten faget har brukt?",
+  "options": [
+   "Plan-fila fra dev",
+   "Det som er nyest på main når workflowen for hvert miljø starter",
+   ".tfvars-fila fra dev, som kopieres og tilpasses for hvert miljø",
+   "Commiten (SHA-en) som ble rullet ut i forrige miljø, med den samme låsefila og de samme modulversjonene"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "Det er commiten som promoteres. Hvert miljø lager sin egen plan mot sin egen state.",
+  "source": "Prøveeksamen, oppgave 8.6; fasit i Prøveeksamen – løsningsforslag",
+  "num": 6
+ },
+ {
+  "id": "PE-8.7",
+  "set": "bank",
+  "group": "PE",
+  "topic": "versions",
+  "question": "Modulen network er på v1.4.2. Du fjerner variabelen subnet_newbits og regner verdien ut inne i modulen i stedet. Outputene er de samme som før. Hva blir neste versjon?",
+  "options": [
+   "v1.4.3",
+   "v1.5.0",
+   "v2.0.0",
+   "v1.4.2, med taggen flyttet til den nye commiten"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Å fjerne en variabel knekker kallere som setter den. Det er en bakoverinkompatibel endring, altså ny hovedversjon.",
+  "source": "Prøveeksamen, oppgave 8.7; fasit i Prøveeksamen – løsningsforslag",
+  "num": 7
+ },
+ {
+  "id": "PE-8.8",
+  "set": "bank",
+  "group": "PE",
+  "topic": "state",
+  "question": "En commit slettet en storage account med data i prod. Du kjører git revert på commiten, og den nye commiten går gjennom pipelinen til prod. Hva er resultatet?",
+  "options": [
+   "Storage accounten opprettes på nytt, men uten dataene",
+   "Storage accounten og dataene kommer tilbake slik de var",
+   "Ingenting skjer i Azure, fordi revert bare endrer Git-historikken",
+   "Terraform henter dataene tilbake fra state-fila"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "Revert gjør koden lik igjen, så Terraform lager en ny, tom storage account. Data finnes ikke i state.",
+  "source": "Prøveeksamen, oppgave 8.8; fasit i Prøveeksamen – løsningsforslag",
+  "num": 8
+ },
+ {
+  "id": "PE-8.9",
+  "set": "bank",
+  "group": "PE",
+  "topic": "drift",
+  "question": "drift.yml kjører terraform plan -detailed-exitcode hver hverdag og blir rød ved exit-kode 2. Hva slags kontroll er dette, med begrepene fra kapittel 21?",
+  "options": [
+   "En delivery control som hindrer",
+   "En monitoring control som oppdager",
+   "En monitoring control som retter",
+   "En platform control som hindrer"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Jobben ser på miljøet etter at det kjører og varsler, men retter ingenting.",
+  "source": "Prøveeksamen, oppgave 8.9; fasit i Prøveeksamen – løsningsforslag",
+  "num": 9
+ },
+ {
+  "id": "PE-8.10",
+  "set": "bank",
+  "group": "PE",
+  "topic": "state",
+  "question": "Teamet vil skrive key = \"env/${var.environment}/nettverk.tfstate\" i backend-blokka. Hva skjer?",
+  "options": [
+   "Det virker. Terraform setter inn verdien ved init",
+   "Det virker bare hvis variabelen har en default-verdi",
+   "Det virker bare hvis variabelen settes med TF_VAR_environment",
+   "init feiler. backend-blokka kan ikke bruke variabler, så nøkkelen må gis med -backend-config ved init"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "backend-blokka evalueres før variablene og kan ikke bruke dem. Nøkkelen gis med -backend-config (partial configuration).",
+  "source": "Prøveeksamen, oppgave 8.10; fasit i Prøveeksamen – løsningsforslag",
+  "num": 10
+ },
+ {
+  "id": "PE-6.1",
+  "set": "bank",
+  "group": "PE",
+  "topic": "refactor",
+  "question": "Sant eller usant: En moved-blokk endrer bare adressen i state. Ressursen i Azure blir ikke rørt.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "moved flytter bare adressen i state. Så lenge konfigurasjonen ellers er lik, gjør Azure ingenting.",
+  "source": "Prøveeksamen, oppgave 6.1; fasit i Prøveeksamen – løsningsforslag"
+ },
+ {
+  "id": "PE-6.2",
+  "set": "bank",
+  "group": "PE",
+  "topic": "secure",
+  "question": "Sant eller usant: sensitive = true på en variabel hindrer at verdien lagres i state-fila.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "sensitive skjuler verdien i output og logger, men den lagres i klartekst i state. Derfor må state beskyttes.",
+  "source": "Prøveeksamen, oppgave 6.2; fasit i Prøveeksamen – løsningsforslag"
+ },
+ {
+  "id": "PE-6.3",
+  "set": "bank",
+  "group": "PE",
+  "topic": "state",
+  "question": "Sant eller usant: Når state ligger i en Azure Storage-konto, får den andre av to samtidige apply mot samme state-fil en feil om at state er låst.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "Azure-backenden låser state med en lease på bloben. Den andre apply får en låsefeil (eller venter, med -lock-timeout).",
+  "source": "Prøveeksamen, oppgave 6.3; fasit i Prøveeksamen – løsningsforslag"
+ },
+ {
+  "id": "PE-6.4",
+  "set": "bank",
+  "group": "PE",
+  "topic": "state",
+  "question": "Sant eller usant: Dev og prod kan bruke samme stack-kode og samme storage account for state, så lenge de har hver sin state-nøkkel.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "Det virker teknisk, siden hver nøkkel er en egen state-fil. Det er ikke optimalt for segregation, men påstanden spør om det kan.",
+  "source": "Prøveeksamen, oppgave 6.4; fasit i Prøveeksamen – løsningsforslag"
+ },
+ {
+  "id": "PE-6.5",
+  "set": "bank",
+  "group": "PE",
+  "topic": "tools",
+  "question": "Sant eller usant: terraform validate oppdager at et subnett ligger utenfor adresserommet til vnet-et.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "validate kontakter ikke Azure og sjekker ikke adresseregler. Feilen kommer fra Azure-API-et ved apply.",
+  "source": "Prøveeksamen, oppgave 6.5; fasit i Prøveeksamen – løsningsforslag"
+ },
+ {
+  "id": "PE-6.6",
+  "set": "bank",
+  "group": "PE",
+  "topic": "versions",
+  "question": "Sant eller usant: En stack som henter en modul med ?ref=network-v1.4.2, får automatisk med seg nye versjoner av modulen når de publiseres.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "?ref= peker på en fast tag. Nye versjoner må velges ved å endre ref-en.",
+  "source": "Prøveeksamen, oppgave 6.6; fasit i Prøveeksamen – løsningsforslag"
+ },
+ {
+  "id": "PE-5.1",
+  "set": "bank",
+  "group": "PE",
+  "topic": "tools",
+  "question": "Hvilket verktøy feiler hvis koden ikke følger standard formatering, men endrer ingen filer?",
+  "options": [
+   "terraform fmt -check",
+   "terraform validate",
+   "TFLint",
+   "Checkov",
+   "terraform plan -detailed-exitcode"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "-check rapporterer bare; uten flagget skriver fmt om filene.",
+  "source": "Prøveeksamen, oppgave 5 (1–C); fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Paroppgave som flervalg"
+ },
+ {
+  "id": "PE-5.2",
+  "set": "bank",
+  "group": "PE",
+  "topic": "tools",
+  "question": "Hvilket verktøy sjekker, uten å kontakte Azure, at konfigurasjonen er gyldig og henger sammen, for eksempel at alle variabler som brukes, er deklarert?",
+  "options": [
+   "terraform fmt -check",
+   "terraform validate",
+   "TFLint",
+   "Checkov",
+   "terraform plan -detailed-exitcode"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "validate sjekker syntaks og intern sammenheng lokalt.",
+  "source": "Prøveeksamen, oppgave 5 (2–D); fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Paroppgave som flervalg"
+ },
+ {
+  "id": "PE-5.3",
+  "set": "bank",
+  "group": "PE",
+  "topic": "tools",
+  "question": "Hvilket verktøy finner kode som bryter konvensjoner eller er vanskelig å vedlikeholde, for eksempel variabler uten description eller navn som ikke er snake_case?",
+  "options": [
+   "terraform fmt -check",
+   "terraform validate",
+   "TFLint",
+   "Checkov",
+   "terraform plan -detailed-exitcode"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "TFLint er linteren for konvensjoner og vedlikeholdbarhet.",
+  "source": "Prøveeksamen, oppgave 5 (3–E); fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Paroppgave som flervalg"
+ },
+ {
+  "id": "PE-5.4",
+  "set": "bank",
+  "group": "PE",
+  "topic": "tools",
+  "question": "Hvilket verktøy finner kode som bryter sikkerhets- og etterlevelseskrav, for eksempel en NSG-regel som slipper inn SSH fra hele internett?",
+  "options": [
+   "terraform fmt -check",
+   "terraform validate",
+   "TFLint",
+   "Checkov",
+   "terraform plan -detailed-exitcode"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "Checkov er policy-skanneren for sikkerhet og etterlevelse.",
+  "source": "Prøveeksamen, oppgave 5 (4–A); fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Paroppgave som flervalg"
+ },
+ {
+  "id": "PE-5.5",
+  "set": "bank",
+  "group": "PE",
+  "topic": "tools",
+  "question": "Hvilket verktøy sammenligner koden med state og det som finnes i Azure, og gir exit-kode 2 hvis noe må endres?",
+  "options": [
+   "terraform fmt -check",
+   "terraform validate",
+   "TFLint",
+   "Checkov",
+   "terraform plan -detailed-exitcode"
+  ],
+  "answer": 4,
+  "kind": "official",
+  "why": "Exit-kodene er 0 = ingen endring, 1 = feil, 2 = endringer finnes.",
+  "source": "Prøveeksamen, oppgave 5 (5–B); fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Paroppgave som flervalg"
+ },
+ {
+  "id": "PE-3.a",
+  "set": "bank",
+  "group": "PE",
+  "topic": "flow",
+  "question": "En utvikler legger til et nytt subnett på en gren, og endringen skal helt fram til prod. Hva er riktig rekkefølge? D = valider.sh lokalt, F = porten på PR-en kjører fmt/validate/TFLint/Checkov/plan mot dev, C = kollega leser planen og godkjenner PR-en, B = merge til main, G = CD ruller merge-commiten ut i dev og så samme SHA i test, A = prod-jobben kjører plan -out=tfplan, E = godkjenner på prod godkjenner og jobben kjører apply tfplan.",
+  "options": [
+   "F, D, C, B, A, G, E",
+   "D, F, C, B, G, E, A",
+   "D, C, F, B, G, A, E",
+   "D, F, C, B, G, A, E"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "Godkjenning av PR-en kommer etter at porten har laget planen, og prod-godkjenningen kommer etter prod-planen. Den typiske feilen er å bytte om A og E: da godkjenner man noe man ikke har sett.",
+  "source": "Prøveeksamen, oppgave 3; fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Rekkefølgeoppgave som flervalg"
+ },
+ {
+  "id": "PE-3.b",
+  "set": "bank",
+  "group": "PE",
+  "topic": "flow",
+  "question": "I leveranseflyten fra gren til prod: hva må skje rett før godkjenneren på environmentet prod godkjenner?",
+  "options": [
+   "Utvikleren kjører valider.sh lokalt",
+   "Prod-jobben kjører terraform plan -out=tfplan mot prod",
+   "Porten kjører Checkov mot dev",
+   "Endringen merges til main"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Godkjenneren skal se planen som faktisk rulles ut; deretter kjører apply tfplan nøyaktig den.",
+  "source": "Prøveeksamen, oppgave 3; fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Rekkefølgeoppgave som flervalg"
+ },
+ {
+  "id": "PE-4.a",
+  "set": "bank",
+  "group": "PE",
+  "topic": "refactor",
+  "question": "Et vnet skal flyttes fra stacken network til shared-network i alle miljøer uten at noe rives. Hva er riktig rekkefølge? C = øyeblikksbilde av ressurs-ID og createdTime, F = PR med removed-blokk (destroy = false) i network, G = les planen: 0 to destroy, B = merge og promoter første PR til prod, D = PR med import-blokker i shared-network, A = les planen: bare import, E = merge og promoter, nytt øyeblikksbilde og sammenlign.",
+  "options": [
+   "C, F, G, B, D, A, E",
+   "C, F, D, G, A, B, E",
+   "C, D, A, B, F, G, E",
+   "F, G, B, C, D, A, E"
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "Slipp før du importerer. Importerer du først, eier to stacks de samme ressursene samtidig, og en endring i den ene kan overskrive eller rive det den andre eier.",
+  "source": "Prøveeksamen, oppgave 4; fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Rekkefølgeoppgave som flervalg"
+ },
+ {
+  "id": "PE-4.b",
+  "set": "bank",
+  "group": "PE",
+  "topic": "refactor",
+  "question": "Når ressurser flyttes mellom to stacks: hvorfor skal den første stacken slippe ressursene (med removed) før den andre importerer dem?",
+  "options": [
+   "Rekkefølgen spiller ingen rolle",
+   "Ellers eier to stacks de samme ressursene samtidig, og en endring i den ene kan overskrive eller rive det den andre eier",
+   "Fordi import bare virker på tomme subscriptions",
+   "Fordi removed sletter ressursene i Azure"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Det er hele poenget med rekkefølgen i oppgave 4. Øyeblikksbildene før og etter beviser at samme ID og createdTime er bevart.",
+  "source": "Prøveeksamen, oppgave 4; fasit i Prøveeksamen – løsningsforslag",
+  "badge": "Rekkefølgeoppgave som flervalg"
+ },
+ {
+  "id": "PE-1.1",
+  "set": "bank",
+  "group": "PE",
+  "topic": "drift",
+  "question": "Hva er drift i infrastruktur som kode, og hvordan oppdages den best?",
+  "options": [
+   "At Terraform-versjonen er utdatert; oppdages med terraform version",
+   "At to utviklere jobber på samme gren; oppdages i Git",
+   "Avvik mellom infrastrukturen slik den faktisk er i Azure og slik koden og state sier den skal være; oppdages ved å kjøre terraform plan -detailed-exitcode automatisk og regelmessig",
+   "At state-fila er for stor; oppdages i Azure Storage"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Sterkt svar nevner årsak (endring utenom pipelinen, f.eks. klikk i portalen eller hastefiks med az-CLI), konsekvens (neste apply overskriver, miljøene glir fra hverandre) og en automatisk, regelmessig oppdagelse.",
+  "source": "Prøveeksamen, oppgave 1.1; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-1.2",
+  "set": "bank",
+  "group": "PE",
+  "topic": "flow",
+  "question": "Hva er likt og hva varierer mellom miljøene under prinsippet «build once, deploy many» slik faget bruker det?",
+  "options": [
+   "Likt: commiten med stack-koden, låsefila og pinnede modulversjoner. Varierer: variabelverdier, backend-nøkkel for state og identiteten pipelinen logger inn med",
+   "Likt: plan-fila. Varierer: koden",
+   "Likt: ingenting; hvert miljø bygges på nytt",
+   "Likt: state-fila. Varierer: låsefila"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Det som ble testet i test, er det samme som havner i prod; forskjellene er bare verdier, ikke kode. Å si at plan-fila promoteres er et svakt svar (se 8.6).",
+  "source": "Prøveeksamen, oppgave 1.2; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-1.3",
+  "set": "bank",
+  "group": "PE",
+  "topic": "drift",
+  "question": "Hvilket eksempel er en kontroll som retter (corrective) i IaC-verktøykjeden?",
+  "options": [
+   "Den daglige drift-sjekken med plan -detailed-exitcode",
+   "Azure Policy i audit-modus",
+   "Checkov i PR-porten som avviser en NSG-regel",
+   "En jobb som kjører apply for å overskrive drift, eller en Azure Policy med modify/deployIfNotExists"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Hindrende kontroller stopper før (Checkov, policy med deny), oppdagende finner etterpå (drift-sjekk, audit), rettende bringer systemet tilbake (apply, modify/deployIfNotExists).",
+  "source": "Prøveeksamen, oppgave 1.3; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-2.1a",
+  "set": "bank",
+  "group": "PE",
+  "topic": "design",
+  "question": "Applikasjonsstacken trenger subnettet fra en nettverksstack som et annet team eier. Hva anbefaler løsningsforslaget, og hvorfor?",
+  "options": [
+   "terraform_remote_state mot nettverksstackens state, fordi det gir flest detaljer",
+   "Resource matching med en data source på navnekonvensjonen, fordi navnene er en smal kontrakt og nettverksteamet kan refaktorere eller bytte backend uten å knekke oss",
+   "Å hardkode subnett-ID-en i applikasjonsstacken",
+   "Å kopiere nettverkskoden inn i applikasjonsstacken"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Stack data lookup (remote state) gjør oss avhengige av nettverksstackens interne detaljer og krever lesetilgang til en state-fil som kan inneholde hemmeligheter. Et integrasjonsregister (f.eks. App Configuration eller Key Vault) er et like godt svar.",
+  "source": "Prøveeksamen, oppgave 2.1; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-2.1b",
+  "set": "bank",
+  "group": "PE",
+  "topic": "design",
+  "question": "Hva blir applikasjonsstacken avhengig av når den bruker terraform_remote_state mot nettverksstacken?",
+  "options": [
+   "At begge stackene bruker samme modulversjon",
+   "Bare navnet på subnettet i Azure",
+   "Ingenting; remote state er helt løst koblet",
+   "Hvor nettverksstackens state ligger, navnene på outputene, at den er Terraform, og lesetilgang til en state-fil som kan inneholde hemmeligheter"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Det er nettopp koblingen gjennom state-fila som gjør mønsteret tett når et annet team eier nettverket.",
+  "source": "Prøveeksamen, oppgave 2.1; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-2.2a",
+  "set": "bank",
+  "group": "PE",
+  "topic": "design",
+  "question": "I oppgave 7 knyttes NSG-en til web-subnettet bare i prod (count = var.environment == \"prod\" ? 1 : 0). Hvilket hensyn i miljødesign svekkes mest av dette?",
+  "options": [
+   "Ingen; det er god praksis",
+   "Variation",
+   "Segregation",
+   "Consistency: dev og test kjører aldri med NSG-en på, så feil i regelen eller tilknytningen oppdages først i prod"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Tommelfingerregelen: lik struktur, ulike verdier, og isolasjon av state og tilgang.",
+  "source": "Prøveeksamen, oppgave 2.2; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-2.2b",
+  "set": "bank",
+  "group": "PE",
+  "topic": "design",
+  "question": "Én felles storage account for state i alle miljøer gir enkelhet. Hvilket hensyn svekkes?",
+  "options": [
+   "Ytelsen til plan",
+   "Consistency",
+   "Variation",
+   "Segregation, fordi dev-pipelinens identitet da kan lese og endre prod sin state"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Segregation betyr at en feil eller en kompromittert identitet i dev ikke skal kunne ramme prod.",
+  "source": "Prøveeksamen, oppgave 2.2; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-7.1a",
+  "set": "bank",
+  "group": "PE",
+  "topic": "secure",
+  "question": "Koden i oppgave 7 har access_key i backend-blokka i et offentlig repo. Hva er riktig tiltak?",
+  "options": [
+   "Flytt nøkkelen til en kommentar",
+   "Fjern linja, roter nøkkelen med en gang fordi den ligger i Git-historikken, og autentiser med OIDC og Entra ID (use_oidc, use_azuread_auth)",
+   "Gjør repoet privat og la nøkkelen stå",
+   "Bare fjern linja i neste commit"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Nøkkelen gir full tilgang til storage accounten og dermed state. Å fjerne linja er ikke nok; den må roteres, og nøkkelbasert tilgang bør vurderes skrudd av.",
+  "source": "Prøveeksamen, oppgave 7.1; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-7.1b",
+  "set": "bank",
+  "group": "PE",
+  "topic": "state",
+  "question": "Backend-blokka har én fast key = \"bestilling.tfstate\" for alle miljøer. Hva skjer når pipelinen kjører plan -var environment=test?",
+  "options": [
+   "Planen feiler fordi nøkkelen er brukt",
+   "Terraform lager automatisk en egen state for test",
+   "Test bruker dev sin state, ser at navnene endres og planlegger å rive dev og bygge test i stedet",
+   "Ingenting; nøkkelen påvirker ikke planen"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Navnene på ressursgruppe, vnet og NSG endres, noe som tvinger replace. Nøkkelen per miljø må gis med -backend-config ved init.",
+  "source": "Prøveeksamen, oppgave 7.1; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-7.1c",
+  "set": "bank",
+  "group": "PE",
+  "topic": "design",
+  "question": "Variabelen environment har default = \"dev\" og ingen type, description eller validation. Hva er risikoen?",
+  "options": [
+   "Terraform nekter å kjøre uten type",
+   "Ingen risiko",
+   "Variabelen blir synlig i state",
+   "Glemmer pipelinen -var, rulles det stille ut mot dev, og en skrivefeil som prd lager et helt nytt sett ressurser"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "En validation-blokk som bare tillater dev, test og prod, og ingen default, gjør at feil fanges før noe rulles ut.",
+  "source": "Prøveeksamen, oppgave 7.1; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "PE-7.2",
+  "set": "bank",
+  "group": "PE",
+  "topic": "refactor",
+  "question": "Hvordan bytter du subnettene fra count til for_each uten at noe i dev rives?",
+  "options": [
+   "Gi subnettene nye navn så de ikke kolliderer",
+   "Slett state og importer alt på nytt",
+   "Bytt til for_each og kjør apply",
+   "Bruk for_each over et map med samme navn og adresser, og legg til moved-blokker fra subnet[0] til subnet[\"web\"] osv.; planen i dev skal vise 3 moved og 0 to add/change/destroy"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Uten moved gir byttet 3 to add og 3 to destroy (se 8.1). Viser planen noe annet enn bare flytting, stopper man.",
+  "source": "Prøveeksamen, oppgave 7.2; mønstersvar i Prøveeksamen – løsningsforslag",
+  "badge": "Skriveoppgave som flervalg"
+ }
+]
