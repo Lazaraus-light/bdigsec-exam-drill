@@ -1,0 +1,1486 @@
+[
+ {
+  "id": "Y25-14",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "injection",
+  "question": "Which of the following is one of the best ways to deal with attacks like SQL, LDAP, and XML injection attacks?",
+  "options": [
+   "Using emanations",
+   "Performing adequate parameter validation",
+   "Manually reviewing code",
+   "Using type-safe languages"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Injection works because input is interpreted as code or query syntax. Validating (and, for SQL, parameterising) parameters stops it at the source; type-safe languages do not prevent injection.",
+  "source": "Exam spring 2025, question 14; key in the 2025 sensor guide",
+  "num": 14
+ },
+ {
+  "id": "Y25-15",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "session",
+  "question": "Which of the following measures is most effective in mitigating session fixation attacks?",
+  "options": [
+   "Enabling multi-factor authentication",
+   "Regenerating session token after user authentication",
+   "Using HTTPS for all communications",
+   "Implementing strong password policies"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "In session fixation the attacker plants a known session ID before login. Issuing a new session token when the user authenticates makes the planted ID worthless.",
+  "source": "Exam spring 2025, question 15; key in the 2025 sensor guide",
+  "num": 15
+ },
+ {
+  "id": "Y25-16",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "session",
+  "question": "Which of the following techniques is commonly used by attackers to perform a session token prediction attack?",
+  "options": [
+   "SQL Injection",
+   "Brute Force",
+   "Phishing",
+   "Cross-Site Request Forgery (CSRF)"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Predictable tokens can be guessed by trying many candidate values, i.e. brute force. Long random tokens from a secure generator prevent it.",
+  "source": "Exam spring 2025, question 16; key in the 2025 sensor guide",
+  "num": 16
+ },
+ {
+  "id": "Y25-17",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "vuln",
+  "question": "Which of the following statements about the Common Vulnerability Scoring System (CVSS) is correct?",
+  "options": [
+   "CVSS scores are determined solely based on the complexity of the attack.",
+   "CVSS does not consider the environmental factors when scoring a vulnerability.",
+   "CVSS is used to measure the potential impact of a vulnerability on the confidentiality, integrity, and availability of a system.",
+   "CVSS scores software risks on a scale from 0 to 10."
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "CVSS rates the impact on confidentiality, integrity and availability together with exploitability. It does include environmental metrics, and it scores vulnerabilities, not “software risks”.",
+  "source": "Exam spring 2025, question 17; key in the 2025 sensor guide",
+  "num": 17
+ },
+ {
+  "id": "Y25-18",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "vuln",
+  "question": "Which of the following best describes a zero-day exploit?",
+  "options": [
+   "An exploit that targets outdated software versions",
+   "An exploit that is used by attackers before the vulnerability is known to the vendor",
+   "An exploit that is publicly disclosed but not yet used by attackers",
+   "An exploit that targets a vulnerability after it has been patched"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "A zero-day is exploited before the vendor knows about the vulnerability, so there has been zero days to fix it.",
+  "source": "Exam spring 2025, question 18; key in the 2025 sensor guide",
+  "num": 18
+ },
+ {
+  "id": "Y25-19",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "privacy",
+  "question": "News about Gravy Analytics being hacked (along with their Norwegian merger Unacast) appeared in the news earlier this year. We had a look at this event during a lecture. What happened?",
+  "options": [
+   "The company suffered severe business disruption due to a massive DDoS attack, impacting bank services in Europe.",
+   "The company provides ship management systems to vessels, and a software update infected more than 70 customers with ransomware.",
+   "There was a data breach of location data collected from mobile apps.",
+   "The company was accused of using Meta’s platforms to undermine upcoming European elections."
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "Gravy Analytics (merged with Norwegian Unacast) was breached in January 2025, leaking location data collected through ordinary mobile apps.",
+  "source": "Exam spring 2025, question 19; key in the 2025 sensor guide",
+  "num": 19
+ },
+ {
+  "id": "Y25-26",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "crypto",
+  "question": "What is the Kerckhoff’s principle?",
+  "options": [
+   "Kerckhoff’s principle states that the security of a cryptographic system should depend solely on the secrecy of the algorithm.",
+   "According to Kerckhoff’s principle, a cryptographic system should remain secure even if everything about the system, except the key, is public knowledge.",
+   "Kerckhoff’s principle suggests that the security of a cryptographic system relies on the complexity of the encryption algorithm.",
+   "Kerckhoff’s principle emphasizes that the security of a cryptographic system should not depend on the secrecy of the key."
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Kerckhoffs: the system must stay secure even if everything except the key is public. Security through a secret algorithm is the opposite.",
+  "source": "Exam spring 2025, question 26; key in the 2025 sensor guide",
+  "num": 26
+ },
+ {
+  "id": "Y25-27",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "crypto",
+  "question": "Bob wants to use public key cryptography to send an encrypted message to Alice. What key does he need to use to encrypt the message?",
+  "options": [
+   "His private key",
+   "His public key",
+   "Her public key",
+   "Her private key"
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "To encrypt for Alice, Bob uses Alice's public key; only her private key can decrypt.",
+  "source": "Exam spring 2025, question 27; key in the 2025 sensor guide",
+  "num": 27,
+  "twins": [
+   "Y22-8",
+   "Y23-26",
+   "Y25-27"
+  ],
+  "twin": "The same idea is asked every year: 2022 and 2023 word for word, 2025 as Bob and Alice (keyed: her public key)."
+ },
+ {
+  "id": "Y25-28",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "testing",
+  "question": "In static code analysis for software security, which source of the following data is trustworthy?",
+  "options": [
+   "Web parameters and cookies",
+   "Hard-coded constant data in the code",
+   "Data from web service",
+   "Data from file"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Taint analysis treats anything from outside the program as untrusted: parameters, cookies, files, web services. Constants written into the code are the only trusted source.",
+  "source": "Exam spring 2025, question 28; key in the 2025 sensor guide",
+  "num": 28
+ },
+ {
+  "id": "Y25-29",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "privacy",
+  "question": "According to Ross Anderson, why has it been easy for the UK Government to get access to mobile-phone location data?",
+  "options": [
+   "Information about location of phones counts as traffic data.",
+   "Location data collected by app service providers must be made available to the officials.",
+   "Cell phones are easy to tap into.",
+   "The UK police can automatically get a warrant when they suspect terrorism."
+  ],
+  "answer": 0,
+  "kind": "official",
+  "why": "Anderson explains that phone location is treated as traffic data (communications metadata), which UK law lets the authorities obtain far more easily than content.",
+  "source": "Exam spring 2025, question 29; key in the 2025 sensor guide",
+  "num": 29
+ },
+ {
+  "id": "Y25-30",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "privacy",
+  "question": "DPIA as defined in GDPR article 35 stands for:",
+  "options": [
+   "Displaced People in Action",
+   "Data Processing Impact Assurance",
+   "Data Processing Impact Agreement",
+   "Data Protection Impact Assessment"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "GDPR article 35 requires a Data Protection Impact Assessment for processing likely to result in high risk.",
+  "source": "Exam spring 2025, question 30; key in the 2025 sensor guide",
+  "num": 30
+ },
+ {
+  "id": "Y25-31",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "supply",
+  "question": "Which countermeasure technique does NOT belong to the transparency strategy?",
+  "options": [
+   "In-toto",
+   "Version Locking",
+   "NPM-audit",
+   "SBOM"
+  ],
+  "answer": 1,
+  "kind": "official",
+  "why": "Transparency means seeing what is in and what happened to your dependencies: SBOM, in-toto, npm audit. Version locking is about controlling change, not transparency.",
+  "source": "Exam spring 2025, question 31; key in the 2025 sensor guide",
+  "num": 31,
+  "twins": [
+   "Y24-31",
+   "Y25-31"
+  ],
+  "twin": "2024 and 2025 both ask which countermeasure is NOT transparency; the 2025 key says Version Locking."
+ },
+ {
+  "id": "Y25-32",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "threatmodel",
+  "question": "Which of the following statements about the STRIDE threat model is correct?",
+  "options": [
+   "STRIDE focuses exclusively on the physical security of a system.",
+   "STRIDE is an acronym that stands for Security, Trust, Reliability, Integrity, Data, and Encryption.",
+   "STRIDE is a framework for evaluating secure software development methodologies.",
+   "STRIDE is used to identify and categorize potential threats to a system based on six threat categories."
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "STRIDE = Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege: six categories for identifying threats.",
+  "source": "Exam spring 2025, question 32; key in the 2025 sensor guide",
+  "num": 32
+ },
+ {
+  "id": "Y25-33",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "sdl",
+  "question": "Which of the following definitions of the role of the Security Engineer/Champion is Wrong?",
+  "options": [
+   "Security Engineer/Champion assists with activities in security and threat modeling etc.",
+   "Security Engineer/Champion helps adoption of security strategy for the product.",
+   "Security Engineer/Champion is the only person responsible for security in the team.",
+   "Security Engineer/Champion helps on the process of self-managing security in the team."
+  ],
+  "answer": 2,
+  "kind": "official",
+  "why": "A security champion supports and spreads security work in the team. Security is never one person's responsibility, so that definition is the wrong one.",
+  "source": "Exam spring 2025, question 33; key in the 2025 sensor guide",
+  "num": 33
+ },
+ {
+  "id": "Y25-34",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "requirements",
+  "question": "Which of these is a good security requirement?",
+  "options": [
+   "The system shall encrypt all confidential data using the RSA algorithm",
+   "The system should be free from vulnerabilities",
+   "The system shall work just like the previous one, but on a new platform",
+   "End user data should be encrypted at rest"
+  ],
+  "answer": 3,
+  "kind": "official",
+  "why": "A good security requirement states what must be achieved, is testable and does not lock in a mechanism. “Encrypt using RSA” fixes the how; “free from vulnerabilities” cannot be verified.",
+  "source": "Exam spring 2025, question 34; key in the 2025 sensor guide",
+  "num": 34,
+  "twins": [
+   "Y24-28",
+   "Y25-34",
+   "Y23-19"
+  ],
+  "twin": "2024 and 2025 ask the identical question (keyed 2025: “End user data should be encrypted at rest”); 2023 asks the principle behind it."
+ },
+ {
+  "id": "Y24-16",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "crypto",
+  "question": "Which of the following methods is NOT a recommended approach for generating cryptographic keys?",
+  "options": [
+   "Reusing a previously generated key for a new encryption task",
+   "Collecting entropy from user-generated input, such as mouse movements or keyboard strokes.",
+   "Deriving keys from a passphrase using a key derivation function",
+   "Employing a software-based secure pseudo-random number generator with unique seeds",
+   "Using a hardware random number generator"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Reusing a key across encryption tasks breaks key separation and enlarges what one leaked key exposes. The other methods are accepted ways to produce key material.",
+  "source": "Exam spring 2024, question 16",
+  "num": 16,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y23-22",
+   "Y24-16"
+  ],
+  "twin": "Same question in 2023 and 2024."
+ },
+ {
+  "id": "Y24-17",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "threatmodel",
+  "question": "What is the best way of performing threat modeling?",
+  "options": [
+   "Attack trees were the first and is still the most recognized way of modeling threats.",
+   "It is better to create multiple threat modeling representations because there is no single ideal view",
+   "DFD is the most widely used threat modeling technique and should therefore be used",
+   "You should create your own threat modeling technique that is tailored for the job.",
+   "Misuse case diagrams were invented at NTNU and considered to be the most useful way."
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "No single notation captures every view of a system; the course (after Shostack) recommends combining representations such as DFDs, attack trees and misuse cases.",
+  "source": "Exam spring 2024, question 17",
+  "num": 17,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y24-19",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "basics",
+  "question": "Which of the following principles is part of the CIA triad?",
+  "options": [
+   "Auditability: Enables monitoring and recording of system activities for security analysis.",
+   "Availability: Ensures that authorized users can access data when needed.",
+   "Accountability: refers to the principle that an individual is entrusted to safeguard and control equipment, keying material, and information.",
+   "Attacks: involve direct actions against a system or network.",
+   "Authentication: Verifies the identity of users or processes."
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "CIA = Confidentiality, Integrity, Availability. Auditability, accountability and authentication are related security properties, but not part of the triad.",
+  "source": "Exam spring 2024, question 19",
+  "num": 19,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y23-28",
+   "Y24-19"
+  ],
+  "twin": "CIA is asked in 2023 and 2024 with different wording."
+ },
+ {
+  "id": "Y24-24",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "vuln",
+  "question": "What does CVSS stand for in the context of cybersecurity?",
+  "options": [
+   "Cyber Vulnerability Secret Service",
+   "Critical Vulnerability Scoring System",
+   "Cybersecurity Vulnerability Severity Scale",
+   "Common Vulnerability Security System",
+   "Common Vulnerability Scoring System"
+  ],
+  "answer": 4,
+  "kind": "older",
+  "why": "CVSS = Common Vulnerability Scoring System, maintained by FIRST.",
+  "source": "Exam spring 2024, question 24",
+  "num": 24,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y24-26",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "crypto",
+  "question": "Which statements regarding public key cryptography algorithm are FALSE? 1. Message sender and receiver use identical keys when they use public key cryptography algorithms. 2. The public key cryptography algorithms are usually open to public. 3. Stream cipher is a public key cryptography algorithm. 4. ECDSA is not a public key cryptography algorithm.",
+  "options": [
+   "1, 2, and 4",
+   "1, 3, and 4",
+   "2, 3, and 4",
+   "All of them"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Statement 1 is false (public-key crypto uses different keys), 2 is true (the algorithms are public), 3 is false (stream ciphers are symmetric) and 4 is false (ECDSA is a public-key signature scheme). So 1, 3 and 4.",
+  "source": "Exam spring 2024, question 26",
+  "num": 26,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y24-28",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "requirements",
+  "question": "Which of these is a good security requirement?",
+  "options": [
+   "The system must have good usability",
+   "End user data should be encrypted at rest",
+   "The system shall work just like the previous one, but on a new platform",
+   "The system should be free from vulnerabilities",
+   "The system shall encrypt all confidential data using the RSA algorithm"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Same question as 2025, where the key marks “End user data should be encrypted at rest”: it states the goal without prescribing the mechanism, and it can be tested.",
+  "source": "Exam spring 2024, question 28",
+  "num": 28,
+  "conf": "official",
+  "badge": "Same question keyed in 2025",
+  "twins": [
+   "Y24-28",
+   "Y25-34",
+   "Y23-19"
+  ],
+  "twin": "2024 and 2025 ask the identical question (keyed 2025: “End user data should be encrypted at rest”); 2023 asks the principle behind it."
+ },
+ {
+  "id": "Y24-30",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "testing",
+  "question": "Which approach does NOT belong to static code analysis for vulnerability detection?",
+  "options": [
+   "Control flow analysis",
+   "Pattern matching",
+   "Penetration testing",
+   "Taint analysis"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "Control-flow analysis, pattern matching and taint analysis read the code without running it. Penetration testing attacks a running system, so it is dynamic.",
+  "source": "Exam spring 2024, question 30",
+  "num": 30,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y24-31",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "supply",
+  "question": "Which is NOT a transparency countermeasure of software supply chain security?",
+  "options": [
+   "Dependabot",
+   "Version Locking",
+   "Sigstore",
+   "Software Bill of Materials (SBOM)"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Dependabot, Sigstore and SBOM make dependencies and their provenance visible. Version locking is not a transparency measure; the 2025 key says the same.",
+  "source": "Exam spring 2024, question 31",
+  "num": 31,
+  "conf": "official",
+  "badge": "Same question keyed in 2025",
+  "twins": [
+   "Y24-31",
+   "Y25-31"
+  ],
+  "twin": "2024 and 2025 both ask which countermeasure is NOT transparency; the 2025 key says Version Locking."
+ },
+ {
+  "id": "Y24-32",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "micro",
+  "question": "What is the countermeasure to defend against attacks targeting the load balancer in the microservice architecture?",
+  "options": [
+   "Service-to-service authentication",
+   "Rate throttling",
+   "Secure container",
+   "Service-level authorization"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "The load balancer is an entry point that attackers flood. Rate throttling limits how many requests get through; the other options protect service-to-service traffic or containers.",
+  "source": "Exam spring 2024, question 32",
+  "num": 32,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-16",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "crypto",
+  "question": "What is a symmetric algorithm and how can it be used in software to ensure secure data transmission?",
+  "options": [
+   "A symmetric algorithm is a type of encryption algorithm that uses the same key for both encryption and decryption. In software, symmetric algorithms can be used to encrypt data before it is transmitted over a network, and then decrypt it on the receiving end using the same key. This ensures that the data is secure and cannot be intercepted or read by unauthorized parties.",
+   "A symmetric algorithm is a type of compression algorithm that is used to reduce the size of data before it is transmitted over a network. In software, symmetric algorithms can be used to compress large files or data sets, making them easier and faster to transmit over a network. This can help to improve network performance and reduce bandwidth usage.",
+   "A symmetric algorithm is a type of routing algorithm that is used to direct network traffic between different nodes. In software, symmetric algorithms can be used to optimize network routing and ensure that data is transmitted along the most efficient path. This can help to improve network performance and reduce latency."
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Symmetric encryption uses the same secret key to encrypt and decrypt; the other two options describe routing and compression.",
+  "source": "Exam spring 2023, question 16",
+  "num": 16,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-17",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "session",
+  "question": "A web developer is looking to mitigate the risk of session hijacking attacks on their website. Which of the following options would be effective in preventing session hijacking?",
+  "options": [
+   "Setting the \"HttpOnly\" and \"secure\" flags on session cookies",
+   "Deploying the website on a blockchain",
+   "Signing the website certificate with a quantum-safe signature algorithm",
+   "Enforcing a password policy of minimum 16 characters",
+   "Ensuring that only AES is used to encrypt TLS traffic"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "HttpOnly stops scripts from reading the session cookie (limits XSS theft) and Secure sends it only over HTTPS, which are direct protections against hijacking.",
+  "source": "Exam spring 2023, question 17",
+  "num": 17,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-18",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "memory",
+  "question": "What are some recommended ways of defending against buffer overflow attaks?",
+  "options": [
+   "Use parameterized queries, limit access to memory, escape special characters, sanitize all input and ouput.",
+   "Use safe functions, leverage defences in compilers, use static analysis tools, rewrite in a type-safe language.",
+   "Use non-standard C functions to manipulate strings, such as strcpy and strcat. These will not lead to buffer overflow vulnerabilities found in standard C functions, such as strncpy and strncat.",
+   "Close all unused ports in the firewall, reduce the number of buffers, fine programmers making coding mistakes."
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Use bounded/safe functions, compiler protections (stack canaries, ASLR/DEP), static analysis, or a memory-safe language. The first option describes injection defences.",
+  "source": "Exam spring 2023, question 18",
+  "num": 18,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-19",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "requirements",
+  "question": "What is a good security requirement?",
+  "options": [
+   "Defining the choice of protection mechanism",
+   "Stating what should be achieved, not how",
+   "Stating what should not happen to the system",
+   "A zero-knowledge proof",
+   "A functional requirement"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Security requirements should state the goal (what), not the protection mechanism (how), so designers can choose and testers can verify. This is the Firesmith rule of thumb from the lectures.",
+  "source": "Exam spring 2023, question 19",
+  "num": 19,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y24-28",
+   "Y25-34",
+   "Y23-19"
+  ],
+  "twin": "2024 and 2025 ask the identical question (keyed 2025: “End user data should be encrypted at rest”); 2023 asks the principle behind it."
+ },
+ {
+  "id": "Y23-20",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "risk",
+  "question": "In a scenario where a cyber attack has already compromised a company's database, which of the following countermeasures would provide the least effective return of investment (ROI) in terms of mitigating the damage caused by the breach?",
+  "options": [
+   "Investing in incident response and digital forensics capabilities",
+   "Implementing network segmentation and access controls",
+   "Deploying endpoint protection solutions and intrusion detection systems",
+   "Conducting regular vulnerability assessments and penetration testing",
+   "Pursuing legal action against the attackers."
+  ],
+  "answer": 4,
+  "kind": "older",
+  "why": "Once the database is compromised, legal action against (often unknown, foreign) attackers does almost nothing to limit the damage. Response, segmentation and detection do.",
+  "source": "Exam spring 2023, question 20",
+  "num": 20,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-22",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "crypto",
+  "question": "Which of the following methods is NOT a recommended approach for generating cryptographic keys?",
+  "options": [
+   "Employing a software-based secure pseudo-random number generator with unique seeds",
+   "Reusing a previously generated key for a new encryption task",
+   "Collecting entropy from user-generated input, such as mouse movements or keyboard strokes.",
+   "Deriving keys from a passphrase using a key derivation function",
+   "Using a hardware random number generator"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Reusing an old key for a new task is not recommended. The other options are accepted ways to get key material.",
+  "source": "Exam spring 2023, question 22",
+  "num": 22,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y23-22",
+   "Y24-16"
+  ],
+  "twin": "Same question in 2023 and 2024."
+ },
+ {
+  "id": "Y23-23",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "injection",
+  "question": "Consider the following code snippet: import xml.etree.ElementTree as ET xml_string = input(\"Enter some XML: \") root = ET.fromstring(xml_string) What is the security vulnerability in this code and how can it be prevented?",
+  "options": [
+   "The security vulnerability in this code is SQL injection, which allows an attacker to manipulate the database by sending malicious SQL queries. To prevent this vulnerability, the code should use parameterized queries and input validation to ensure that user input is safe to use in database operations.",
+   "The security vulnerability in this code is XML injection. An attacker could send a malicious XML payload that includes an external entity reference, allowing the attacker to read arbitrary files on the server. To prevent this type of attack, we can disable external entities in the XML parser",
+   "The security vulnerability in this code is Cross-Site Scripting (XSS), which allows an attacker to inject malicious scripts into a web page viewed by other users. To prevent this vulnerability, the code should sanitize user input and encode any output to prevent the execution of malicious scripts."
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Parsing untrusted XML with external entities enabled allows XXE: the attacker's entity can read local files. Disable external entities (or use defusedxml).",
+  "source": "Exam spring 2023, question 23",
+  "num": 23,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-24",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "injection",
+  "question": "A web application allows users to search for files on the server by entering a file name into a search form. The application takes the user's input and runs it as a command on the server using the function system(). Which of the following inputs would be an example of a successful command injection attack?",
+  "options": [
+   "\"file.txt && echo 'hello'\"",
+   "\"file.txt | grep 'secret'\"",
+   "\"file.txt\"",
+   "\"file.txt; rm -rf /\""
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "kind": "older",
+  "why": "system() hands the string to a shell, where ; && and | all start another command. Three of the four inputs are successful injections; only the plain file name is harmless, so any of the three counts as correct here. Fix: avoid the shell (pass arguments as a list) and validate the file name.",
+  "source": "Exam spring 2023, question 24",
+  "num": 24,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-25",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "session",
+  "question": "Consider the following code snippet: name = fetchNamefromDatabase() print('Hello, ' + name + '!') What is the security vulnerability in this code and how can it be prevented?",
+  "options": [
+   "The security vulnerability in this code is SQL injection, which allows an attacker to manipulate the database by sending malicious SQL queries. To prevent this vulnerability, the code should use parameterized queries and input validation to ensure that user input is safe to use in database operations.",
+   "The security vulnerability in this code is Cross-Site Scripting (XSS), which allows an attacker to inject malicious scripts into a web page viewed by other users. To prevent this vulnerability, the code should sanitize user input and encode any output to prevent the execution of malicious scripts.",
+   "The security vulnerability in this code is Cross-Site Request Forgery (CSRF), which allows an attacker to trick a user into performing unintended actions on a website. To prevent this vulnerability, the code should use CSRF tokens to ensure that form submissions are coming from legitimate sources."
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "The name comes from storage and is written into the page unescaped, so a stored script runs in other users' browsers: stored XSS. Encode output.",
+  "source": "Exam spring 2023, question 25",
+  "num": 25,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-26",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "crypto",
+  "question": "In an asymmetric key system, each user has a pair of keys: a private key and a public key. To send an encrypted message to someone, what must you encrypt the message with?",
+  "options": [
+   "Your private key",
+   "The recipient’s private key",
+   "Your public key",
+   "The recipient’s public key"
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "Encrypt with the recipient's public key; only the recipient's private key can decrypt. The 2025 key confirms this.",
+  "source": "Exam spring 2023, question 26",
+  "num": 26,
+  "conf": "official",
+  "badge": "Same question keyed in 2025",
+  "twins": [
+   "Y22-8",
+   "Y23-26",
+   "Y25-27"
+  ],
+  "twin": "The same idea is asked every year: 2022 and 2023 word for word, 2025 as Bob and Alice (keyed: her public key)."
+ },
+ {
+  "id": "Y23-27",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "vuln",
+  "question": "Which of following most accurately describe the purposes of CVE and CVSS?",
+  "options": [
+   "CVSS provides a list of top vulnerabilities. CVE is a list of scores for vulnerabilities in a system.",
+   "CVSS provides a score that indicates the severity of a vulnerability. CVE integrates all the security tools available in an organization and automates incident responses.",
+   "CVSS provides a score that indicates the severity of a vulnerability. CVE is a list of publicly known vulnerabilities containing ID numbers, descriptions, and references.",
+   "CVSS is a “low and slow” style of attack executed to infiltrate a network and remain inside undetected. CVE is a list of publicly known vulnerabilities containing ID numbers, descriptions, and references."
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "CVSS scores severity; CVE is the public list of vulnerabilities with IDs, descriptions and references.",
+  "source": "Exam spring 2023, question 27",
+  "num": 27,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y22-7",
+   "Y23-27"
+  ],
+  "twin": "Asked word for word in 2022 and 2023."
+ },
+ {
+  "id": "Y23-28",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "basics",
+  "question": "Which of the following describes the CIA triad when applied to software security?",
+  "options": [
+   "Confidentiality prevents unauthorized access, integrity prevents unauthorized modification, and availability deals with countermeasures to prevent denial of service to authorized users.",
+   "Confidentiality deals with countermeasures to prevent denial of service to authorized users, integrity prevents unauthorized modification, and availability prevents unauthorized access.",
+   "Confidentiality prevents unauthorized access, integrity prevents unauthorized modification, and availability deals with countermeasures to prevent unauthorized access.",
+   "Confidentiality prevents unauthorized modification, integrity prevents unauthorized access, and availability deals with countermeasures to prevent denial of service to authorized users."
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Confidentiality: no unauthorised access. Integrity: no unauthorised modification. Availability: authorised users are not denied service.",
+  "source": "Exam spring 2023, question 28",
+  "num": 28,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y23-28",
+   "Y24-19"
+  ],
+  "twin": "CIA is asked in 2023 and 2024 with different wording."
+ },
+ {
+  "id": "Y23-29",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "session",
+  "question": "Consider a web application that allows users to create accounts, login, and access sensitive data. Which of the following statements is true about the use of captchas and other security measures in secure coding practices?",
+  "options": [
+   "Captchas are an effective security measure that can prevent automated attacks and protect user data, and should be used as the primary means of preventing such attacks.",
+   "Captchas are effective in preventing automated attacks, but can also be bypassed by sophisticated attackers using machine learning or other advanced techniques. Therefore, they should not be used in secure coding practices.",
+   "Captchas can be effective in preventing automated attacks, but should not be relied upon as the sole means of protecting user data. Additional security measures, such as input validation, parameterized queries, and user authentication and authorization, should also be used.",
+   "Captchas are unnecessary and can actually decrease the security of a website by creating a false sense of security, and should not be used in secure coding practices."
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "Captchas slow down automated attacks but can be bypassed, so they are one layer among input validation, parameterised queries and proper authentication and authorization.",
+  "source": "Exam spring 2023, question 29",
+  "num": 29,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-30",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "crypto",
+  "question": "Which statement regarding cryptography concepts is FALSE?",
+  "options": [
+   "Symmetric key algorithms are typically faster than asymmetric systems.",
+   "Symmetric key algorithms are often referred to as public key algorithms.",
+   "ECC is an example of an asymmetric public key cryptosystem.",
+   "Symmetric key algorithms use the same private key for encryption and decryption."
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Public-key algorithms are the asymmetric ones. Calling symmetric algorithms “public key” is the false statement.",
+  "source": "Exam spring 2023, question 30",
+  "num": 30,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-31",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "memory",
+  "question": "Consider the following code snippet: #include <stdio.h> #include <string.h> int main() { char data[5]; strcpy(data, \"Hello World\"); printf(\"%s\\n\", data); return 0; } What is the security vulnerability in this code and how can it be prevented?",
+  "options": [
+   "The security vulnerability in this code is Cross-Site Scripting (XSS), which allows an attacker to inject malicious scripts into a web page viewed by other users. To prevent this vulnerability, the code should sanitize user input and encode any output to prevent the execution of malicious scripts.",
+   "The security vulnerability in this code is SQL injection, which allows an attacker to manipulate the database by sending malicious SQL queries. To prevent this vulnerability, the code should use parameterized queries and input validation to ensure that user input is safe to use in database operations.",
+   "The security vulnerability in this code is buffer overflow, which allows an attacker to overwrite memory beyond the bounds of the buffer and potentially execute arbitrary code or cause a denial of service. To prevent this vulnerability, the code should use safe functions, such as strncpy() and strlcpy(), to copy strings and ensure that the buffer is not overflowed."
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "strcpy copies 12 bytes into a 5-byte array and overwrites adjacent memory: a buffer overflow. Use bounded copies (strncpy/strlcpy with size checks) or a larger buffer.",
+  "source": "Exam spring 2023, question 31",
+  "num": 31,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y23-32",
+  "set": "bank",
+  "group": "Y23",
+  "topic": "crypto",
+  "question": "Which of the following is a disadvantage of the symmetric encryption compared to asymmetric encryption?",
+  "options": [
+   "Key management",
+   "Key strength",
+   "Key size",
+   "Speed"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Symmetric crypto is fast with short keys; its weakness is distributing and managing the shared secret between every pair of parties.",
+  "source": "Exam spring 2023, question 32",
+  "num": 32,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y22-16",
+   "Y23-32"
+  ],
+  "twin": "Same question in 2022 and 2023."
+ },
+ {
+  "id": "Y22-7",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "vuln",
+  "question": "Which of following most accurately describe the purposes of CVE and CVSS?",
+  "options": [
+   "CVSS provides a score that indicates the severity of a vulnerability. CVE is a list of publicly known vulnerabilities containing ID numbers, descriptions, and references.",
+   "CVSS is a “low and slow” style of attack executed to infiltrate a network and remain inside undetected. CVE is a list of publicly known vulnerabilities containing ID numbers, descriptions, and references.",
+   "CVSS provides a score that indicates the severity of a vulnerability. CVE integrates all the security tools available in an organization and automates incident responses.",
+   "CVSS provides a list of top vulnerabilities. CVE is a list of scores for vulnerabilities in a system."
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "CVSS gives a severity score; CVE is the list of publicly known vulnerabilities with IDs.",
+  "source": "Exam spring 2022, question 7",
+  "num": 7,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y22-7",
+   "Y23-27"
+  ],
+  "twin": "Asked word for word in 2022 and 2023."
+ },
+ {
+  "id": "Y22-8",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "crypto",
+  "question": "In an asymmetric key system, each user has a pair of keys: a private key and a public key. To send an encrypted message to someone, what must you encrypt the message with?",
+  "options": [
+   "The recipient’s public key",
+   "Your public key",
+   "Your private key",
+   "The recipient’s private key"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Encrypt with the recipient's public key. The 2025 key (Bob → Alice: her public key) confirms the answer.",
+  "source": "Exam spring 2022, question 8",
+  "num": 8,
+  "conf": "official",
+  "badge": "Same question keyed in 2025",
+  "twins": [
+   "Y22-8",
+   "Y23-26",
+   "Y25-27"
+  ],
+  "twin": "The same idea is asked every year: 2022 and 2023 word for word, 2025 as Bob and Alice (keyed: her public key)."
+ },
+ {
+  "id": "Y22-9",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "malware",
+  "question": "OmniTec’s new programmer has left several entry points in its new e-commerce shopping cart program for testing and development. Which of the following terms best describes these entry points?",
+  "options": [
+   "SQL injections",
+   "XSS",
+   "Trojan",
+   "Backdoor"
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "Hidden entry points that bypass normal access control are backdoors (also called maintenance hooks).",
+  "source": "Exam spring 2022, question 9",
+  "num": 9,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y22-10",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "risk",
+  "question": "When the cost of a countermeasure outweighs the value of the asset, which of the following is the best approach?",
+  "options": [
+   "Increase the value of the asset",
+   "Increase the cost of exposure",
+   "Take no action",
+   "Mitigate the risk"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "If the countermeasure costs more than the asset is worth, the rational choice is to accept the risk, i.e. take no action.",
+  "source": "Exam spring 2022, question 10",
+  "num": 10,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y22-11",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "social",
+  "question": "Several of your organization’s employees have been hit with email scams over the past several weeks. One of these attacks successfully tricked an employee into revealing his username and password. Management has asked you to look for possible solutions to these attacks. Which of the following is the best solution?",
+  "options": [
+   "Increase the organization’s email-filtering ability.",
+   "Implement a new, more robust password policy that requires complex passwords.",
+   "Develop a policy that restricts email to official use only.",
+   "Start a training and awareness program."
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "Credentials were given away through deception; filters and password rules do not stop that. Training and awareness addresses the human weakness the attack exploited.",
+  "source": "Exam spring 2022, question 11",
+  "num": 11,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y22-12",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "ai",
+  "question": "What is the purpose of a \"Taboo trap\" in machine learning?",
+  "options": [
+   "Predict illegal social behaviour patterns",
+   "Detect adversarial input",
+   "Deliberately adding illegal input to the training data to make the model more robust",
+   "Checking for classifications that are ethically wrong"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "A taboo trap (Anderson's group) trains a network to avoid certain activation patterns; inputs that trigger the “taboo” are flagged as adversarial.",
+  "source": "Exam spring 2022, question 12",
+  "num": 12,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y22-13",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "privacy",
+  "question": "What is considered as lawful consent in the GDPR?",
+  "options": [
+   "A continuation of navigation on a site of a mobile application by a simple scroll.",
+   "A clear affirmative act by which the person freely expresses, in a specific and informed manner, their consent to data processing.",
+   "None of the alternatives",
+   "The simple act of downloading a document from a site or a mobile application."
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "GDPR consent must be a clear affirmative act that is freely given, specific, informed and unambiguous. Scrolling or downloading is not consent.",
+  "source": "Exam spring 2022, question 13",
+  "num": 13,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y22-14",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "malware",
+  "question": "After Debbie becomes the programmer for the new payroll application, she places some extra code in the application that will cause the program to halt if she is fired and her name is removed from payroll. What type of attack can be launched?",
+  "options": [
+   "Buffer overflow",
+   "Logic bomb",
+   "Salami attack",
+   "Rounding down"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Code that triggers a harmful action when a condition occurs (her name removed from payroll) is a logic bomb.",
+  "source": "Exam spring 2022, question 14",
+  "num": 14,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y22-15",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "ai",
+  "question": "How can you sabotage an automatic translation system using unicode characters?",
+  "options": [
+   "Replace a character with a symbol that looks like the regular character",
+   "Add characters that are longer than the allowed input buffer",
+   "Switch from UTF-8 to ISO 8859-1 encoding",
+   "Poison the traning data with illegal unicode characters"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "The “Bad Characters” research (Anderson et al.) shows invisible or look-alike Unicode characters (homoglyphs) change how NLP systems read text without a human noticing.",
+  "source": "Exam spring 2022, question 15",
+  "num": 15,
+  "badge": "No official key: answer checked by Claude"
+ },
+ {
+  "id": "Y22-16",
+  "set": "bank",
+  "group": "Y22",
+  "topic": "crypto",
+  "question": "Which of the following is a disadvantage of symmetric encryption compared to asymmetric encryption?",
+  "options": [
+   "Key size",
+   "Key strength",
+   "Key management",
+   "Speed"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "Key management (getting a shared secret to each party safely) is the classic disadvantage of symmetric encryption.",
+  "source": "Exam spring 2022, question 16",
+  "num": 16,
+  "badge": "No official key: answer checked by Claude",
+  "twins": [
+   "Y22-16",
+   "Y23-32"
+  ],
+  "twin": "Same question in 2022 and 2023."
+ },
+ {
+  "id": "Y25-W1",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "session",
+  "question": "What is the difference between reflected and stored XSS?",
+  "options": [
+   "Reflected XSS runs on the server; stored XSS runs in the browser",
+   "Reflected XSS needs a database; stored XSS does not",
+   "There is no difference; the names are synonyms",
+   "Reflected XSS is echoed back immediately in the response to the request that carried it; stored XSS is saved on the server (e.g. in the database) and served to every user who views it"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Stored XSS spreads more easily because it is served repeatedly to everyone who loads the page.",
+  "source": "Exam spring 2025, written task “XSS”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W2",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "testing",
+  "question": "What is a web debugging proxy such as Burp Suite or OWASP ZAP used for in software security?",
+  "options": [
+   "To compile code with security flags",
+   "To capture, inspect and manipulate requests and responses between browser and server",
+   "To block all JavaScript",
+   "To encrypt traffic end to end"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "The guide lists capturing and examining traffic and manipulating payloads; the same tools can also be used to attack.",
+  "source": "Exam spring 2025, written task “Debugging proxy”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W3",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "basics",
+  "question": "Which list gives one correct example of each of the three ways to authenticate?",
+  "options": [
+   "Something you know: IP address; something you have: cookie; something you are: email address",
+   "Something you know: fingerprint; something you have: PIN; something you are: BankID device",
+   "Something you know: password; something you have: phone with authenticator app; something you are: fingerprint",
+   "Something you know: keycard; something you have: password; something you are: username"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Knowledge, possession and inherence (biometrics) are the three factor types.",
+  "source": "Exam spring 2025, written task “Authentication”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W4",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "logging",
+  "question": "Which of these is an example of OWASP A09 “Security logging and monitoring failures”?",
+  "options": [
+   "The site uses HTTPS everywhere",
+   "Passwords are hashed with bcrypt",
+   "Input is validated on the server",
+   "Failed logins and high-value transactions are not logged, or logs are only stored locally"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The lecture's six examples: auditable events not logged, unclear log messages, logs not monitored, logs only local, no alert thresholds or escalation, no real-time detection.",
+  "source": "Exam spring 2025, written task “Logging and monitoring”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W5",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "testing",
+  "question": "Which is a limitation of automatic vulnerability scanners?",
+  "options": [
+   "They require the source code",
+   "They always find zero-day vulnerabilities",
+   "They never produce false positives",
+   "They often cannot test functionality behind a login and do not understand the application's business logic"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The guide also lists missing zero-days (they rely on known patterns) and high false positive/negative rates.",
+  "source": "Exam spring 2025, written task “Pentest and automated tools”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W6",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "injection",
+  "question": "Your system may be exposed to injection. Which strategy limits the impact if an injection succeeds?",
+  "options": [
+   "Give the database account only the privileges it needs (no DROP for normal users) and never show stack traces to external users",
+   "Run the application as root so errors are logged",
+   "Store the encryption key in the same database as the data",
+   "Use longer variable names"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Impact mitigation: avoid information leakage, limit privileges, encrypt sensitive data, keep keys out of the database, hash passwords.",
+  "source": "Exam spring 2025, written task “Impact mitigation strategy”; sensor guide 2024 Q2 and 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W7",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "ai",
+  "question": "Which is a security or privacy risk of using a large language model for code generation, according to the sensor guide?",
+  "options": [
+   "It makes code run slower",
+   "It prevents the use of version control",
+   "It always produces code with a GPL licence",
+   "It can leak sensitive data and suggest vulnerable code"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The guide names sensitive data leaks, vulnerable code suggestions and overlooking security.",
+  "source": "Exam spring 2025, written task “Security and Large Language Model”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W8",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "supply",
+  "question": "What is the order of the four steps of a software supply chain attack?",
+  "options": [
+   "Alteration → Exploitation → Compromise → Propagation",
+   "Exploitation → Propagation → Alteration → Compromise",
+   "Compromise → Alteration → Propagation → Exploitation",
+   "Propagation → Compromise → Exploitation → Alteration"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "The attacker compromises a weak link, alters the chain, the change propagates downstream and is exploited there. Also asked in 2024 (Q13) with the countermeasure strategies transparency, validity, separation and recovery.",
+  "source": "Exam spring 2025 and 2024 (Q13), “Software supply chain security”; sensor guides",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W9",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "social",
+  "question": "Which of these is one of the six principles of persuasion used in social engineering?",
+  "options": [
+   "People ignore urgency",
+   "People listen to authority",
+   "People trust encrypted email",
+   "People never reuse passwords"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "The six: people give when they get, listen to authority, do as similar people do, like those who like them, commit to their statements, avoid loss of advantage. Asked in both 2024 and 2025.",
+  "source": "Exams 2024 (Q11) and 2025, “Social engineering”; sensor guides",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W10",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "privacy",
+  "question": "Which of these is a GDPR data protection principle?",
+  "options": [
+   "Data minimisation",
+   "Unlimited retention",
+   "Data maximisation",
+   "Purpose expansion"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Lawfulness, fairness and transparency; purpose limitation; data minimisation; accuracy; storage limitation; integrity and confidentiality; accountability.",
+  "source": "Exam spring 2025, written task “Data Privacy Principles”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W11",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "ai",
+  "question": "What is the core idea of a PoisonGPT attack?",
+  "options": [
+   "Steal a model's weights by querying it",
+   "Flood an AI API with requests until it crashes",
+   "Inject SQL through a chatbot prompt",
+   "Take an open-source model, edit its weights to plant false facts while keeping benchmark accuracy, and upload it to a public model hub"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The guide's five steps: obtain GPT-J from Hugging Face, modify the weights, check it still scores the same, upload the poisoned model, cause harm.",
+  "source": "Exam spring 2025, written task “PoisonGPT”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W12",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "micro",
+  "question": "What security challenge does a polyglot microservice architecture bring?",
+  "options": [
+   "Services cannot talk to each other",
+   "It removes the need for authentication",
+   "Each language and framework has its own versions, life cycle and security issues, so the team needs security expertise in every stack",
+   "It forces all services to share one database"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Polyglot means services written in different languages; every extra stack is another set of patches and pitfalls to master.",
+  "source": "Exam spring 2025, written task “Microservice security”; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W13",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "threatmodel",
+  "question": "In an attacker-centric threat model, what must each threat agent be described with to get full marks?",
+  "options": [
+   "A STRIDE category",
+   "The line of code it exploits",
+   "A CVSS score",
+   "Attributes such as means, motivation and opportunity"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Attacker-centric models describe the opponents (e.g. insiders, spooks, hacktivists) with attributes; agents without attributes gave at most one point each.",
+  "source": "Exam spring 2025, case task 3; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W14",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "risk",
+  "question": "What is the primary business risk of disabling MFA for privileged accounts?",
+  "options": [
+   "Higher licence costs",
+   "Loss of backups",
+   "Slower page loads",
+   "Unauthorized access"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The guide expects “unauthorized access” or similar, tied to access control; purely technical risks give one point.",
+  "source": "Exam spring 2025, case task 4; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W15",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "requirements",
+  "question": "Which is a well-formed security requirement by Firesmith's rules of thumb?",
+  "options": [
+   "Security",
+   "The system should be secure and fast",
+   "Enforce least privilege, granting users the minimum access required for their duties",
+   "Use AES-256 with GCM in the login module"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Requirements should be well-formulated statements of what must hold, not single words or design decisions.",
+  "source": "Exam spring 2025, case task 7; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y25-W16",
+  "set": "bank",
+  "group": "Y25",
+  "topic": "threatmodel",
+  "question": "Monitoring of who accesses union-membership data is turned off. Which STRIDE category does this threat mainly belong to?",
+  "options": [
+   "Spoofing",
+   "Denial of service",
+   "Tampering",
+   "Repudiation"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Without monitoring, users can deny what they did: repudiation. The guide's example table uses exactly this.",
+  "source": "Exam spring 2025, case task 5; sensor guide 2025",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W1",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "crypto",
+  "question": "Why is it insecure to encrypt two messages with the same One-Time Pad key?",
+  "options": [
+   "XOR-ing the two ciphertexts cancels the key and gives the XOR of the two plaintexts, so knowing part of one reveals part of the other",
+   "The second message cannot be decrypted",
+   "The key gets shorter each time it is used",
+   "It makes the ciphertext twice as long"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "C1 ⊕ C2 = P1 ⊕ P2. The guide gives no points unless XOR is mentioned.",
+  "source": "Exam spring 2024, Q3; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W2",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "crypto",
+  "question": "Why can the One-Time Pad not guarantee integrity?",
+  "options": [
+   "Because the key is random",
+   "Because it uses public keys",
+   "An attacker can flip ciphertext bits, and the receiver cannot tell if the decrypted text still looks sensible",
+   "Because the ciphertext is always readable"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "OTP gives perfect secrecy but no authentication; a MAC is needed for integrity.",
+  "source": "Exam spring 2024, Q3.3; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W3",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "ai",
+  "question": "What is the difference between malicious abuse of AI and malicious use of AI?",
+  "options": [
+   "Abuse: the AI system is the target (e.g. adversarial images fool a classifier). Use: AI is the tool that makes attacks better (e.g. AI-written phishing or voice cloning)",
+   "Abuse is legal, use is illegal",
+   "Abuse means using AI too often; use means using it correctly",
+   "There is no difference"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "The guide distinguishes AI as target (abuse) from AI as attack enhancer (use).",
+  "source": "Exam spring 2024, Q4; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W4",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "privacy",
+  "question": "How can a controller demonstrate data protection under GDPR?",
+  "options": [
+   "By promising users that data is safe",
+   "With evidence such as threat models, code review reports, static analysis logs, developer training and an incident management plan",
+   "By deleting the privacy policy",
+   "By storing all data in Norway"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Accountability means being able to show compliance; the guide lists documentation and process evidence like these.",
+  "source": "Exam spring 2024, Q5; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W5",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "micro",
+  "question": "What is the purpose of the circuit breaker pattern in microservice security?",
+  "options": [
+   "To encrypt traffic between services",
+   "To restart all services every night",
+   "To authenticate users",
+   "When failures from a service pass a threshold, calls are cut and a fallback is used, so failures and attacks do not cascade through the system"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The guide gives full points for understanding that it prevents failure or attack propagation (fail-safe).",
+  "source": "Exam spring 2024, Q7; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W6",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "basics",
+  "question": "In the Bell-LaPadula model, what does the * (star) property say?",
+  "options": [
+   "A subject may not read up",
+   "A subject may only read objects at its own level",
+   "A subject may not write to an object at a lower classification (no write down)",
+   "Objects can never be modified"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "*-property = no write down (prevents leaking secrets downwards). The strong * property allows writing only at the subject's own level.",
+  "source": "Exam spring 2024, Q8; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W7",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "ai",
+  "question": "What is concept drift in machine learning?",
+  "options": [
+   "Training data is stolen",
+   "The model forgets its weights after restarting",
+   "The model's code is modified by an attacker",
+   "The statistical properties of the data change over time, so a model trained on old data gets worse"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Example from the guide: a consumer-behaviour model loses accuracy as behaviour changes, so it must be retrained. For security ML this means detection degrades.",
+  "source": "Exam spring 2024, Q9; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W8",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "testing",
+  "question": "Which is a con of penetration testing tools, according to the 2024 sensor guide?",
+  "options": [
+   "Limited coverage, and a false sense of security if you do not understand what they test",
+   "They find every vulnerability",
+   "They are always free",
+   "They cannot save time"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Pros: helpful and time-saving. Cons: limited coverage, false sense of security, cost.",
+  "source": "Exam spring 2024, Q10; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ },
+ {
+  "id": "Y24-W9",
+  "set": "bank",
+  "group": "Y24",
+  "topic": "micro",
+  "question": "Which of these is one of the attack areas of microservices deployed in a cloud?",
+  "options": [
+   "Communication between services",
+   "The developer's keyboard layout",
+   "The company logo",
+   "The product backlog"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "The guide lists the system entry point, load balancer, service entry point, communication between services, and container or hardware.",
+  "source": "Exam spring 2024, Q14; sensor guide 2024",
+  "badge": "Written task as multiple choice"
+ }
+]
