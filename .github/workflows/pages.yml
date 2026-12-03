@@ -1,7 +1,7 @@
 name: CI and deploy
 
 # validate + e2e run on every pull request and are required by the main-branch ruleset.
-# deploy runs only after a merge to main, and only if both passed.
+# build + deploy run only after a merge to main, and only if both passed.
 on:
   push:
     branches: [main]
@@ -54,20 +54,12 @@ jobs:
           path: test-results/
           retention-days: 7
 
-  deploy:
+  # Upload and deploy are separate jobs (as in GitHub's Pages starter workflows): in one job,
+  # deploy-pages sometimes looked up the artifact before it was registered, found none and failed.
+  build:
     needs: [validate, e2e]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Assemble site
@@ -78,5 +70,19 @@ jobs:
         with:
           path: _site
           include-hidden-files: true   # v4+ drops dotfiles by default; keep .nojekyll
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
