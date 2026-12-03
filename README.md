@@ -1,5 +1,12 @@
 # BDIGSEC exam drill
 
+[![Validate and deploy](https://github.com/Lazaraus-light/bdigsec-exam-drill/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Lazaraus-light/bdigsec-exam-drill/actions/workflows/pages.yml)
+[![Site](https://img.shields.io/website?url=https%3A%2F%2Flazaraus-light.github.io%2Fbdigsec-exam-drill%2F&label=site&up_message=online&down_message=offline)](https://lazaraus-light.github.io/bdigsec-exam-drill/)
+[![Last commit](https://img.shields.io/github/last-commit/Lazaraus-light/bdigsec-exam-drill)](https://github.com/Lazaraus-light/bdigsec-exam-drill/commits/main)
+[![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20vanilla%20JS-0a2540)](CLAUDE.md)
+[![Programme](https://img.shields.io/badge/NTNU-BDIGSEC-0a2540)](https://www.ntnu.no/studier/bdigsec)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-ff5c8a)](COLLABORATORS.md)
+
 Multiple-choice exam practice for the BDIGSEC bachelor at NTNU Trondheim. Students log in with a
 name and PIN, pick a subject, and drill past exam questions in practice mode (instant feedback) or
 exam mode (graded at the end). Every answer is logged in the browser so the History tab can show
