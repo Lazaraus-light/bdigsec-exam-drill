@@ -1,6 +1,6 @@
 # BDIGSEC exam drill — instructions for Claude Code
 
-A static GitHub Pages site where BDIGSEC students (NTNU Trondheim) log in, pick a subject and drill
+A static GitHub Pages site where BDIGSEC students (NTNU) log in, pick a subject and drill
 multiple-choice exam questions. The look and the quiz behaviour come from the IIKG3020 exam drill
 (see `tools/reference/iikg3020/`), generalised so one engine serves every subject.
 
@@ -34,11 +34,14 @@ data/subjects.json         registry: every subject, its semester, its data file 
 data/subjects/<slug>.json  one question bank per subject
 sources/<slug>/            meta.json + extracted source JSON used to build the bank
 tools/validate.py          schema + integrity checks (CI runs it)
-tools/test_site.py         Playwright end-to-end test
+tools/test_site.py         Playwright smoke run that saves screenshots (visual check)
 tools/import_drill_json.py converts exam-drill-builder output into a subject file
 tools/reference/iikg3020/  original IIKG3020 build scripts and page (reference only)
+tests/e2e/                 pytest + Playwright end-to-end suite (required in CI)
 .claude/skills/exam-drill-builder/  how to build a new subject's question bank
-.github/workflows/pages.yml validate → deploy to GitHub Pages
+.github/workflows/pages.yml  validate + e2e on every PR; deploy to Pages after merge to main
+.github/workflows/pr-rules.yml  linked-issue: every PR must close an issue
+.github/ISSUE_TEMPLATE/    issue forms (content, subject, bug, feature, chore)
 ```
 
 ## Commands
@@ -46,10 +49,26 @@ tools/reference/iikg3020/  original IIKG3020 build scripts and page (reference o
 python3 -m http.server 8000            # then open http://localhost:8000 (fetch() needs a server)
 python3 tools/validate.py              # must pass before every commit
 python3 tools/validate.py --write-counts   # after adding/removing questions
-python3 tools/test_site.py --shots /tmp/shots   # needs: pip install playwright && python3 -m playwright install chromium
+pip install -r tests/requirements.txt && python3 -m playwright install chromium   # once
+python3 -m pytest                      # e2e suite; -m "not slow" skips the full-set rounds
+python3 tools/test_site.py --shots /tmp/shots   # screenshots for the visual check
 ```
-Definition of done for any change: validator passes, `test_site.py` prints OK, and you have looked
-at the screenshots at desktop and 390 px width.
+Definition of done for any change: validator passes, `pytest` passes, and you have looked at the
+`test_site.py` screenshots at desktop and 390 px width. A new subject is covered by the e2e suite
+automatically (it reads `data/subjects.json`); add tests when you change the engine or pages.
+
+## Workflow (enforced on GitHub)
+`main` is protected by a ruleset: no direct pushes, no force pushes, no deletion. Every change goes
+issue → branch → pull request → squash merge:
+1. **Issue:** Issues → New issue → pick a form (content, subject, bug, feature, chore). The form
+   sets the `type: …` label (personal repos have no GitHub issue types, so labels stand in).
+2. **Branch from the issue:** issue sidebar → Development → *Create a branch*, or
+   `gh issue develop <n> --checkout`. Branch names start with the issue number (`12-add-databaser`).
+3. **Pull request:** the template starts with `Closes #<n>`. Required checks: `validate`, `e2e`,
+   `linked-issue`; the branch must be up to date with `main`.
+4. **Merge:** squash merge only; the branch is deleted and the issue closes. The merge deploys.
+Claude: never push to `main`, never merge a pull request, and never bypass or edit the ruleset
+unless the owner asks in this session.
 
 ## Data schema
 ### `data/subjects.json`

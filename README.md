@@ -21,9 +21,21 @@ python3 -m http.server 8000      # open http://localhost:8000
 ```
 Opening `index.html` straight from disk will not work: the pages load JSON with `fetch()`.
 
+## Test
+```bash
+pip install -r tests/requirements.txt && python3 -m playwright install chromium   # once
+python3 tools/validate.py     # schema and integrity of every question bank
+python3 -m pytest             # end-to-end tests (login, subject list, every question set, history, phone width)
+```
+
 ## Deploy
-Push to GitHub, then Settings → Pages → Source: **GitHub Actions**. Every push to `main` runs the
-validator and publishes `index.html`, `quiz.html`, `assets/` and `data/` (nothing else).
+Pages builds from GitHub Actions. `main` is protected, so changes arrive through pull requests
+that must pass `validate`, `e2e` and `linked-issue`. Each merge to `main` publishes `index.html`,
+`quiz.html`, `assets/` and `data/`, and nothing else.
+
+## Contribute
+Start with an issue: **Issues → New issue**, then pick a form. Create a branch from the issue and
+open a pull request that closes it. See [COLLABORATORS.md](COLLABORATORS.md).
 
 ## Add a subject
 See `CLAUDE.md` and `.claude/skills/exam-drill-builder/SKILL.md`. With Claude Code, open the repo

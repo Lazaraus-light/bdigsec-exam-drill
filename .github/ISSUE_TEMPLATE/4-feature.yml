@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea for the site or the quiz engine.
+title: "[Feature] "
+labels: ["type: feature", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: When I drill on my phone I can't …
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: The site stays static (HTML, CSS, vanilla JS on GitHub Pages) with no framework or build step. Ideas that need a server go under "real auth" in CLAUDE.md.

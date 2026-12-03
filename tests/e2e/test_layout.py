@@ -1,0 +1,42 @@
+"""Phone width (390 px): nothing may scroll sideways."""
+import pytest
+
+from helpers import BANKS, NAME, PIN, login, open_quiz, wait_home
+
+PHONE = {"width": 390, "height": 844}
+
+
+def overflow(page):
+    return page.evaluate("document.documentElement.scrollWidth") - PHONE["width"]
+
+
+@pytest.fixture
+def phone(page):
+    page.set_viewport_size(PHONE)
+    return page
+
+
+def test_login_fits_phone(phone, base_url):
+    phone.goto(base_url + "index.html")
+    phone.wait_for_selector("#view-login:not([hidden])")
+    assert overflow(phone) <= 0
+
+
+def test_subject_list_fits_phone(phone, base_url):
+    login(phone, base_url, NAME, PIN)
+    wait_home(phone)
+    assert overflow(phone) <= 0
+
+
+@pytest.mark.parametrize("slug", [s["slug"] for s in BANKS])
+@pytest.mark.parametrize("tab", ["quiz", "repeats", "history"])
+def test_quiz_tabs_fit_phone(phone, base_url, slug, tab):
+    login(phone, base_url, NAME, PIN)
+    wait_home(phone)
+    open_quiz(phone, base_url, slug)
+    if phone.locator(f"#tab-{tab}").is_hidden():
+        pytest.skip(f"{tab} tab not shown for this subject")
+    phone.click(f"#tab-{tab}")
+    phone.wait_for_selector(f"#view-{tab}:not([hidden])")
+    phone.keyboard.press("1") if tab == "quiz" else None
+    assert overflow(phone) <= 0, f"{tab}: page is wider than the phone"

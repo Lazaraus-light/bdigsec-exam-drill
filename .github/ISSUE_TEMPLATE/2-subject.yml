@@ -1,0 +1,47 @@
+name: Add or extend a subject
+description: Build a question bank for a subject, or add a new exam year to an existing one.
+title: "[Subject] "
+labels: ["type: subject", "triage"]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Subject
+      description: Name as shown on the site (codes are fine here; they are never shown in the UI).
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you want to do?
+      options:
+        - New question bank for a "Coming soon" subject
+        - Add a new exam year to an existing bank
+        - Add practice questions from lectures or the book
+        - Predict the next exam
+    validations:
+      required: true
+  - type: checkboxes
+    id: material
+    attributes:
+      label: Material you have
+      description: Do NOT attach PDFs, slides or exports here. They stay outside the repo.
+      options:
+        - label: Past exams with an answer key or sensor guide
+        - label: Past exams without a key
+        - label: Lecturer quizzes (Kahoot etc.) with marked answers
+        - label: Slides and/or the course book
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: Which years and sets, roughly how many questions, anything unusual about the exam format.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I will not commit course files (PDF, slides, zip). Only extracted JSON goes in `sources/<slug>/`.
+          required: true
+        - label: Every question I write cites a source and explains the answer.
+          required: true

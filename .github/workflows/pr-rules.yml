@@ -1,0 +1,41 @@
+name: PR rules
+
+# Every change starts as an issue. A pull request must close one: write "Closes #12" in the
+# description (the PR template has the line) or link the issue under Development.
+# Required by the main-branch ruleset.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  linked-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull request closes an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          BODY: ${{ github.event.pull_request.body }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          linked=$(gh api graphql -F owner="${REPO%/*}" -F name="${REPO#*/}" -F n="$NUMBER" -f query='
+            query($owner:String!,$name:String!,$n:Int!){ repository(owner:$owner,name:$name){
+              pullRequest(number:$n){ closingIssuesReferences(first:10){ nodes { number } } } } }' \
+            -q '.data.repository.pullRequest.closingIssuesReferences.nodes[].number' || true)
+          if [ -z "$linked" ] && printf '%s' "$BODY" | grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?)[[:space:]]+#[0-9]+'; then
+            linked=$(printf '%s' "$BODY" | grep -Eio '#[0-9]+' | head -1)
+          fi
+          if [ -z "$linked" ]; then
+            echo "::error::This pull request does not close an issue. Add 'Closes #<issue>' to the description, or link the issue under Development. See COLLABORATORS.md."
+            exit 1
+          fi
+          echo "Closes issue(s): $(echo $linked)"
+          if ! printf '%s' "$BRANCH" | grep -Eq '^[0-9]+-'; then
+            echo "::warning::Branch '$BRANCH' does not start with an issue number. Create branches from the issue (Development → Create a branch)."
+          fi

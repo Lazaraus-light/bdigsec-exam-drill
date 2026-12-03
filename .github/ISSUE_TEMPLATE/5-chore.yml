@@ -1,0 +1,11 @@
+name: Docs, CI or tooling
+description: Documentation, GitHub Actions, tests, validator or other maintenance.
+title: "[Chore] "
+labels: ["type: chore", "triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What needs doing, and why?
+    validations:
+      required: true
