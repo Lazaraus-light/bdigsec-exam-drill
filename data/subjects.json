@@ -19,7 +19,7 @@
     { "slug": "databaser", "name": "Databaser", "code": "IDATT2002", "semester": 2, "file": null, "questions": 0, "nameVerified": true },
     { "slug": "objektorientert-programmering", "name": "Objektorientert programmering (Java)", "code": "TDT4100", "semester": 2, "file": null, "questions": 0, "nameVerified": true },
 
-    { "slug": "sammenkoblede-nettverk", "name": "Sammenkoblede nettverk og nettverkssikkerhet", "code": "DCST2001", "semester": 3, "file": null, "questions": 0, "nameVerified": true },
+    { "slug": "sammenkoblede-nettverk", "name": "Sammenkoblede nettverk og nettverkssikkerhet", "code": "DCST2001", "semester": 3, "file": "data/subjects/sammenkoblede-nettverk.json", "questions": 66, "nameVerified": true },
     { "slug": "examen-philosophicum", "name": "Examen philosophicum", "code": "EXPH0300", "semester": 3, "file": null, "questions": 0, "nameVerified": false },
     { "slug": "operativsystemer", "name": "Operativsystemer", "code": "IDATT2202", "semester": 3, "file": null, "questions": 0, "nameVerified": false },
     { "slug": "webutvikling", "name": "Webutvikling", "code": "IT2810", "semester": 3, "file": null, "questions": 0, "nameVerified": true },
