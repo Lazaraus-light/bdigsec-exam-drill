@@ -12,6 +12,8 @@ SLUG = BANKS[0]["slug"]
 DATA = bank(SLUG)
 MAIN = next((s for s in DATA["sets"] if s.get("filters")), DATA["sets"][0])
 FMT = "bdigsec-exam-drill/analytics"
+# The "Loading…" placeholder is also .empty2; wait for the rendered "No answers yet" instead.
+LOADED_EMPTY = "#psubjects .empty2:not([data-loading])"
 
 
 def go_progress(page):
@@ -173,12 +175,13 @@ def test_progress_page_requires_login(page, base_url):
     page.fill("#pin", PIN)
     page.click("#loginbtn")
     page.wait_for_url("**/progress.html")
-    page.wait_for_selector("#psubjects .empty2")
+    page.wait_for_selector(LOADED_EMPTY)
 
 
 def test_topbar_links_to_progress(user):
     user.click("#myprogress")
     user.wait_for_url("**/progress.html")
+    user.wait_for_selector(LOADED_EMPTY)
     assert "No answers yet" in user.locator("#psubjects").inner_text()
     assert user.locator("#dlall").is_disabled()
 
@@ -207,7 +210,7 @@ def test_upload_restores_history_in_another_profile(user, base_url, tmp_path):
     login(user, base_url, "Second Device", "4321")
     wait_home(user)
     user.goto(base_url + "progress.html")
-    user.wait_for_selector("#psubjects .empty2")
+    user.wait_for_selector(LOADED_EMPTY)
     user.set_input_files("#upfile", str(path))
     user.wait_for_selector(f'.pcard[data-slug="{SLUG}"]')
     msg = user.locator("#pmsg").inner_text()
@@ -232,7 +235,7 @@ def test_upload_restores_history_in_another_profile(user, base_url, tmp_path):
 ])
 def test_upload_rejects_bad_files(user, base_url, tmp_path, content, error):
     user.goto(base_url + "progress.html")
-    user.wait_for_selector("#psubjects .empty2")
+    user.wait_for_selector(LOADED_EMPTY)
     f = tmp_path / "bad.json"
     f.write_text(content, encoding="utf-8")
     user.set_input_files("#upfile", str(f))
@@ -252,7 +255,7 @@ def test_upload_skips_unknown_subjects_and_bad_rounds(user, base_url, tmp_path):
     f = tmp_path / "mixed.json"
     f.write_text(json.dumps(doc), encoding="utf-8")
     user.goto(base_url + "progress.html")
-    user.wait_for_selector("#psubjects .empty2")
+    user.wait_for_selector(LOADED_EMPTY)
     user.set_input_files("#upfile", str(f))
     user.wait_for_selector(f'.pcard[data-slug="{SLUG}"]')
     msg = user.locator("#pmsg").inner_text()
