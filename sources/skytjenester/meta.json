@@ -1,0 +1,80 @@
+{
+  "subject": {
+    "slug": "skytjenester",
+    "name": "Skytjenester",
+    "code": "INFT2504",
+    "intro": "{count} spørsmål fra de to eksamenene i emnet: de 10 flervalgsspørsmålene fra høsten 2025 med offisiell fasit, og skriveoppgavene fra høsten 2025 og den utsatte eksamenen våren 2026 gjort om til flervalg ut fra sensorveiledningen. Conditional Access, phishing, sensitivitetsmerker og DLP gikk igjen på begge eksamenene.",
+    "examSize": 20,
+    "mapTitle": "Samme temaer gikk igjen på begge eksamenene",
+    "mapNote": "Very likely betyr at temaet var med på begge eksamenene (høst 2025 og utsatt vår 2026). Det finnes bare to eksamener i emnet, så dette er et grovt mønster, ikke en prognose. Spørsmålene merket «Skriveoppgave som flervalg» er skrevet av Claude ut fra oppgaveteksten og sensorveiledningen høsten 2025; den utsatte eksamenen har ingen sensorveiledning.",
+    "kindLabels": {
+      "official": "Flervalg høst 2025",
+      "practice": "Skriveoppgave som flervalg"
+    },
+    "updated": "2026-12-03"
+  },
+  "sets": [
+    {
+      "key": "bank",
+      "label": "Eksamen 2025–26",
+      "kind": "official",
+      "answerLabel": "Svaret",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "H25",
+          "label": "Høst 2025",
+          "year": 2025
+        },
+        {
+          "key": "V26",
+          "label": "Vår 2026 (utsatt)",
+          "year": 2026
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "key": "entra",
+      "label": "Entra ID: brukere, grupper og roller"
+    },
+    {
+      "key": "privilege",
+      "label": "Minste privilegium, PIM og Just-in-Time"
+    },
+    {
+      "key": "ca",
+      "label": "Conditional Access"
+    },
+    {
+      "key": "signin",
+      "label": "Feilsøking av pålogging"
+    },
+    {
+      "key": "labels",
+      "label": "Purview og sensitivitetsmerker"
+    },
+    {
+      "key": "dlp",
+      "label": "Data Loss Prevention"
+    },
+    {
+      "key": "phishing",
+      "label": "Defender for Office 365 og phishing"
+    },
+    {
+      "key": "safe",
+      "label": "Safe Links og Safe Attachments"
+    },
+    {
+      "key": "mailflow",
+      "label": "Tenant Allow/Block og e-postautentisering"
+    },
+    {
+      "key": "governance",
+      "label": "Styring, oversikt og skygge-IT"
+    }
+  ]
+}

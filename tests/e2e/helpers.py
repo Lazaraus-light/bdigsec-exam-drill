@@ -42,7 +42,9 @@ def open_quiz(page, base_url, slug, hash_=""):
 
 
 def choose(page, set_key=None, mode=None):
-    if set_key:
+    """Pick a question set and mode. A subject with a single set hides the set chips, so only
+    click the chip when it is visible (the one set is then already selected)."""
+    if set_key and page.locator(f'[data-set="{set_key}"]').is_visible():
         page.click(f'[data-set="{set_key}"]')
     if mode:
         page.click(f'[data-mode="{mode}"]')

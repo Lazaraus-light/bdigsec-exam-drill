@@ -1,0 +1,125 @@
+{
+  "subject": {
+    "slug": "risikostyring",
+    "name": "Risikostyring",
+    "code": "DCST2005",
+    "intro": "{count} practice questions from 13 mock exams for the course: ISO 27001/27002/27005, risk treatment, FAIR and ALE calculations, business continuity, third-party risk, metrics and the EU AI Act. These are practice sets, not past exams, so treat the keys as study material and check anything that surprises you against the slides.",
+    "examSize": 27,
+    "years": [],
+    "kindLabels": {
+      "practice": "Mock exam question"
+    },
+    "updated": "2026-12-03"
+  },
+  "sets": [
+    {
+      "key": "bank",
+      "label": "Mock exams",
+      "kind": "practice",
+      "answerLabel": "The key's answer",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "M1",
+          "label": "Mock 1"
+        },
+        {
+          "key": "M2",
+          "label": "Mock 2"
+        },
+        {
+          "key": "M3",
+          "label": "Mock 3"
+        },
+        {
+          "key": "M5",
+          "label": "Mock 5"
+        },
+        {
+          "key": "M6",
+          "label": "Mock 6"
+        },
+        {
+          "key": "M7",
+          "label": "Mock 7"
+        },
+        {
+          "key": "M8",
+          "label": "Mock 8"
+        },
+        {
+          "key": "M9",
+          "label": "Mock 9"
+        },
+        {
+          "key": "M10",
+          "label": "Mock 10"
+        },
+        {
+          "key": "M11",
+          "label": "Mock 11"
+        },
+        {
+          "key": "M13",
+          "label": "Mock 13"
+        },
+        {
+          "key": "M14",
+          "label": "Mock 14"
+        },
+        {
+          "key": "CT",
+          "label": "Mock 15 (two parts)"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "key": "isms",
+      "label": "ISMS and ISO 27001"
+    },
+    {
+      "key": "controls",
+      "label": "Controls, ISO 27002 and SoA"
+    },
+    {
+      "key": "process",
+      "label": "Risk assessment process (ISO 27005)"
+    },
+    {
+      "key": "treatment",
+      "label": "Risk treatment and acceptance"
+    },
+    {
+      "key": "quant",
+      "label": "Quantitative risk and FAIR"
+    },
+    {
+      "key": "bcm",
+      "label": "Business continuity and resilience"
+    },
+    {
+      "key": "thirdparty",
+      "label": "Third parties and supply chain"
+    },
+    {
+      "key": "metrics",
+      "label": "Metrics: KPI, KRI, KCI"
+    },
+    {
+      "key": "privacy",
+      "label": "Regulation and privacy"
+    },
+    {
+      "key": "ai",
+      "label": "AI risk and the EU AI Act"
+    },
+    {
+      "key": "terms",
+      "label": "Core risk concepts"
+    }
+  ],
+  "tierRule": "none"
+}
