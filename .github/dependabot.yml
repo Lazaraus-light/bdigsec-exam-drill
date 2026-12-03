@@ -1,0 +1,30 @@
+# Keeps the test tooling and the GitHub Actions current. The site itself has no dependencies.
+# Updates are grouped (one PR per ecosystem per week) and go through the normal checks;
+# pr-rules.yml lets Dependabot's PRs through without a linked issue.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /tests              # tests/requirements.txt
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Oslo
+    groups:
+      test-tooling:                # playwright and pytest-playwright must move together
+        patterns: ["*"]
+    labels: ["type: chore"]
+    commit-message:
+      prefix: "Test tooling"
+
+  - package-ecosystem: github-actions
+    directory: /                   # .github/workflows/
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Oslo
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: ["type: chore"]
+    commit-message:
+      prefix: "CI"

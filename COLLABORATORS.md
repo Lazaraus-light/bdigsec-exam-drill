@@ -52,6 +52,10 @@ Every change starts as an issue. Nobody, the owner included, can push straight t
 6. **Merge:** the owner squash-merges. The branch is deleted, the issue closes, and the site
    redeploys.
 
+**Dependency updates** are the one exception: Dependabot opens a grouped pull request each Monday
+for the test tooling (`tests/requirements.txt`) and the GitHub Actions. It needs no issue, but
+`validate` and `e2e` must still pass before the owner merges it.
+
 Before you open a pull request:
 ```bash
 pip install -r tests/requirements.txt && python3 -m playwright install chromium   # once

@@ -23,7 +23,13 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
           BODY: ${{ github.event.pull_request.body }}
           BRANCH: ${{ github.head_ref }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
+          # Dependabot cannot open an issue first; its update PRs still need validate and e2e.
+          if [ "$AUTHOR" = "dependabot[bot]" ]; then
+            echo "Dependency update by Dependabot: no linked issue needed."
+            exit 0
+          fi
           linked=$(gh api graphql -F owner="${REPO%/*}" -F name="${REPO#*/}" -F n="$NUMBER" -f query='
             query($owner:String!,$name:String!,$n:Int!){ repository(owner:$owner,name:$name){
               pullRequest(number:$n){ closingIssuesReferences(first:10){ nodes { number } } } } }' \
