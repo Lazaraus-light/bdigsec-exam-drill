@@ -24,6 +24,17 @@ Course material for this programme lives **outside** the repo, by default in
    - **older**: past exams without a key. Only usable where the answer is *confirmed* (identical
      later official question, the lecturer's quiz, or a slide that states it explicitly).
    - **material**: slides, notes, books, exercises — basis for `practice` / `predicted` questions.
+
+   | Input | Typical location | Used for |
+   |---|---|---|
+   | Past exams with answer keys (often green ticks) | `Modules/<past exams>/` | Main bank (`official`) |
+   | Older exams without keys | same folder | Topic frequency; confirmed subset only (`older`) |
+   | Lecture slides | `Modules/<lectures>/` | Answer checks, `source` citations, predicted questions |
+   | Wrap-up / exam-info lecture | usually the last lecture | `examSize`, recapped topics (`flag`) |
+   | Lecturer quiz (Kahoot etc.) | often linked only in slides | Ask the owner for a PDF export (`kahoot`) |
+
+   Take stock with `pdfinfo` and `pdftotext <f> - | wc -c` per PDF. No extractable text → render
+   the pages and read them as images.
 3. Check the exam *format*. Only multiple-choice (or questions that convert cleanly to MC without
    changing what is asked) become `official`. Essay/calculation exams give topics and frequencies,
    not questions; convert them to `practice` questions you write and cite.
@@ -40,6 +51,13 @@ Work in a scratch dir or `sources/<slug>/raw/` (git-ignored). Never commit PDFs/
   questions with 0 or >1 marked answers, merged options, page-break artefacts, hyphenation
   ("need- to-know"), or options that reference images you cannot reproduce (drop those, or keep
   them only if the text stands alone).
+- **Keyed exams** (Appendix A): `pdftotext -bbox-layout` plus pages rendered at 72 dpi
+  (1 px = 1 pt). A question is a line starting with its number at the left margin; options follow
+  the "select one alternative" line. Green-tick clusters on the right map to the nearest option
+  line. Check: exactly one tick and 2–6 options per question, no orphan ticks, 2–3 pages eyeballed.
+- **Older exams** (Appendix B): plain-text parse. Frequency only until confirmed (§2b).
+- **Lecturer quiz**: same tick detection with the Kahoot thresholds in Appendix A. Several correct
+  answers are allowed (`answer: [..]`); `seen` = which earlier exams had the question.
 
 Write `sources/<slug>/meta.json` (subject block + sets, same shape as the subject file without
 questions — copy `sources/hendelseshandtering/meta.json`) and the extracted question JSON.
@@ -55,6 +73,17 @@ questions — copy `sources/hendelseshandtering/meta.json`) and the extracted qu
   stem is the same but the answer differs) and `twins` (the other IDs).
 - `flag: true` on topics in a specific recent source (e.g. a wrap-up lecture), with
   `flagLabel`/`flagShort` in the subject block. Omit if there is no such source.
+- Course signals: wrap-up lecture slide titles → `flag` on the recapped topics; an exam-format
+  slide → `examSize`; references dated after last year's exam = new material to weight up.
+
+## 2b. Confirming older answers
+An `older` question goes in only if its answer is confirmed:
+- the same question is keyed elsewhere (stem similarity ≥ 0.85 **and** that answer is among its
+  options), or a slide states the answer explicitly;
+- reject matches that ask the opposite ("is" vs "is NOT", first vs last);
+- drop exact duplicates of lecturer-quiz questions;
+- set `conf` to what confirmed it (`official`, `kahoot`, `slide`).
+Unconfirmed questions stay out — they still count towards topic frequency.
 
 ## 3. Sets
 | set kind | when | question `kind` |
@@ -77,8 +106,10 @@ A subject without exam history gets one `practice` set with `filters: true` and 
   here), similar length, no "all of the above" unless the course does it. Shuffle the answer
   position — check the final distribution is roughly even across A–D.
 - Write questions in the language of the real exam (English or Norwegian); keep consistent within a set.
-- Predicted set: weight by tier (most questions from `hot`, then `likely`), include material the
-  lecturer emphasised but has not examined yet, and say so in the set's `info`.
+- Predicted set: mirror the latest exam's mix of repeats / new-on-a-known-topic / brand-new, and
+  weight by tier (most questions from `hot`, then `likely`). Repeats copy official questions
+  verbatim with `ref`. New questions come **only** from slides, slide images or course reports.
+  Include material the lecturer emphasised but has not examined yet, and say so in the set's `info`.
 
 ## 5. IDs (never reuse)
 - Official: `<group>-<num>` (`H25-3`, `V24-12`). Kahoot: `K<yy>-<n>`. Older: `<year>-<n>`.
@@ -99,6 +130,8 @@ python3 tools/import_drill_json.py sources/<slug>/meta.json sources/<slug>/quest
    desktop and 390 px: intro text, repeat map (if `years`), every set in practice and exam mode.
 4. Make sure no course code appears in `name`, `intro`, set labels or `info`.
 5. `git status` — only `data/`, `sources/<slug>/*.json` (no `raw/`), and docs should change.
+6. Report to the owner: counts per set, topics marked hot/likely, answers you could not confirm
+   (left out, not guessed), and which questions you wrote yourself.
 
 ## 7. Ship
 Follow CLAUDE.md → Workflow: an issue from the "Add or extend a subject" form, then a branch
@@ -108,3 +141,42 @@ per branch. Run `python3 -m pytest` as well as the validator. Commit message
 Before publishing, confirm with the owner that the course staff are fine with the questions
 being public (CLAUDE.md → Content and copyright). Open a PR with `Closes #<n>`; the owner merges,
 which deploys. Never push to `main` or merge yourself.
+
+## Analysing a student's progress
+Students paste the Progress tab's "Copy summary for Claude", or upload the JSON from
+"Download progress" / the My progress page (`howToUse` explains its fields). Report: accuracy on
+first attempts by question type; slow-but-correct (> 8 s vs a typical 2–4 s) = shaky; fast wrong
+answers repeated after correction = entrenched misconception; errors that share one `source`;
+projected score on the likely mix → NTNU grade (A 89, B 77, C 65, D 53, E 41 %). Then tutor one
+gap at a time.
+
+## Pitfalls
+- Grouping wrapped option lines by the gap from the *bottom* of the previous line merges options;
+  use the gap between line *starts*.
+- Course pages and file-name dates can be stale; trust slide content.
+- Quiz links often live only in slides. Quiz questions can have several right answers.
+- New exam questions often come from the required book, not the slides.
+
+## Appendix A: green-tick detection
+```python
+LINE_RE = re.compile(r'<line xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</line>', re.S)
+def green_marks(png):                     # page rendered at 72 dpi
+    im = Image.open(png).convert('RGB'); px = im.load(); w, h = im.size; rows = []
+    for y in range(h):
+        if any((lambda c: c[1] > c[0]+50 and c[1] > c[2]+50)(px[x, y]) for x in range(int(w*.6), w)): rows.append(y)
+    clusters, cur = [], []
+    for y in rows:
+        if cur and y - cur[-1] > 3: clusters.append(cur); cur = []
+        cur.append(y)
+    if cur: clusters.append(cur)
+    return [(c[0]+c[-1])/2 for c in clusters if len(c) >= 4]
+# options: after the "select one alternative" line; new option if (y0 - last_y0) >= 22 else append
+# assign each mark to the option line on the same page whose [y0-4, y1+4] contains it (nearest otherwise, <10pt)
+```
+Kahoot PDFs: right 20 % of the page, `g > r+40 and g > b+30`, minimum cluster 3, nearest line centre.
+
+## Appendix B: older-exam text parse
+```python
+t = re.sub(r'\n(?!\s*\d+\)\s|\s*[a-d]\)\s)', ' ', text)   # join wrapped lines
+# r'^(\d+)\)\s*(.*)' starts a question, r'^[a-d]\) ' adds an option
+```
