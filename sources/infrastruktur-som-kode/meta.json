@@ -1,0 +1,66 @@
+{
+  "subject": {
+    "slug": "infrastruktur-som-kode",
+    "name": "Infrastruktur som kode",
+    "code": "DCST3005",
+    "intro": "{count} spørsmål fra prøveeksamenen i emnet: de lukkede oppgavene med faglærers fasit (flervalg, sant/usant, par og rekkefølge), og skriveoppgavene om drift, build once deploy many, kontroller, integrasjon mellom stacks, miljødesign og kodeanalyse gjort om til flervalg ut fra løsningsforslaget. De ordinære eksamenssettene ligger bare i Canvas og er ikke med her.",
+    "examSize": 20,
+    "years": [],
+    "kindLabels": {
+      "official": "Prøveeksamen, faglærers fasit",
+      "practice": "Skriveoppgave som flervalg"
+    },
+    "updated": "2026-12-03"
+  },
+  "sets": [
+    {
+      "key": "bank",
+      "label": "Prøveeksamen",
+      "kind": "official",
+      "answerLabel": "Fasit",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "PE",
+          "label": "Prøveeksamen"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "key": "flow",
+      "label": "Leveranseflyt og promotering"
+    },
+    {
+      "key": "state",
+      "label": "State og backend"
+    },
+    {
+      "key": "refactor",
+      "label": "Refaktorering: moved, import, removed, for_each"
+    },
+    {
+      "key": "tools",
+      "label": "Verktøy og sjekker i porten"
+    },
+    {
+      "key": "versions",
+      "label": "Versjoner og moduler"
+    },
+    {
+      "key": "secure",
+      "label": "Hemmeligheter, OIDC og sikkerhet"
+    },
+    {
+      "key": "drift",
+      "label": "Drift og kontroller"
+    },
+    {
+      "key": "design",
+      "label": "Miljødesign og integrasjon mellom stacks"
+    }
+  ],
+  "tierRule": "none"
+}
