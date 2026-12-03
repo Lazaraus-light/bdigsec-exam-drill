@@ -37,7 +37,7 @@
   function topbar(user, extra) {
     const el = document.getElementById('topbar'); if (!el) return;
     el.innerHTML = `<a class="brand" href="index.html">BDIGSEC <span>exam drill</span></a>
-      ${user ? `<div class="who">${extra || ''}<span>Logged in as <b style="color:var(--ink)">${esc(user.name)}</b></span><button class="linkbtn" id="logout">Log out</button></div>` : ''}`;
+      ${user ? `<div class="who">${extra || ''}<a class="linkbtn" href="progress.html" id="myprogress">My progress</a><span>Logged in as <b style="color:var(--ink)">${esc(user.name)}</b></span><button class="linkbtn" id="logout">Log out</button></div>` : ''}`;
     const lo = document.getElementById('logout');
     if (lo) lo.addEventListener('click', () => window.Auth.logout());
   }

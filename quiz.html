@@ -23,7 +23,7 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-quiz" aria-selected="true">Quiz</button>
       <button class="tab" role="tab" id="tab-repeats" aria-selected="false">Repeat map</button>
-      <button class="tab" role="tab" id="tab-history" aria-selected="false">History</button>
+      <button class="tab" role="tab" id="tab-history" aria-selected="false">Progress</button>
     </div>
   </div>
 </header>
@@ -81,20 +81,30 @@
 
 <section class="band view" id="view-history" hidden style="padding-top:8px">
   <div class="wrap">
-    <h2 style="font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em">Your answer history</h2>
+    <h2 style="font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em">Your progress</h2>
     <p class="hstatus" id="hstatus"></p>
     <div class="stats" id="hstats"></div>
+    <div class="panel sbox" id="sbox">
+      <h2>What to practise and read next</h2>
+      <div class="sugg" id="hsugg"></div>
+    </div>
     <div class="hgrid">
-      <div class="panel"><h2>Accuracy by topic, weakest first</h2><div id="htopics"></div></div>
       <div style="display:grid;gap:20px">
+        <div class="panel"><h2>Accuracy per round</h2><div id="hchart"></div></div>
+        <div class="panel"><h2>Right and wrong by topic, weakest first</h2><div id="htopics"></div></div>
+      </div>
+      <div style="display:grid;gap:20px">
+        <div class="panel"><h2>Strongest topics</h2><div id="hstrong"></div></div>
         <div class="panel"><h2>By question type</h2><div id="hkinds"></div></div>
-        <div class="panel"><h2>Missed more than once</h2><div id="hmissed"></div></div>
+        <div class="panel"><h2>Questions you keep missing</h2><div id="hmissed"></div></div>
         <div class="panel"><h2>Recent rounds</h2><div id="hrounds"></div></div>
       </div>
     </div>
     <div class="hbtns">
       <button class="btn pri" id="drillweak">Drill my 3 weakest topics</button>
+      <button class="btn" id="dljson">Download progress (JSON)</button>
       <button class="btn" id="copylog">Copy summary for Claude</button>
+      <a class="btn" href="progress.html" id="allprog">All subjects and upload</a>
       <button class="btn" id="clearlog">Clear history</button>
       <span class="copied" id="copied"></span>
     </div>
@@ -104,6 +114,7 @@
 </div>
 
 <script src="assets/js/common.js"></script>
+<script src="assets/js/analytics.js"></script>
 <script src="assets/js/quiz.js"></script>
 </body>
 </html>

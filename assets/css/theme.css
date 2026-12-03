@@ -179,3 +179,39 @@ a.subj:hover{border-color:var(--sky)}
 .backlink{font-size:15px;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:10px}
 .backlink:hover{color:var(--ink)}
 .loading{padding:60px max(5vw,16px);color:var(--muted)}
+
+/* ---------- progress: suggestions, round chart, right/wrong split (theme variables only) ---------- */
+.sbox{margin-top:18px;border-color:color-mix(in srgb,var(--sky) 45%,var(--line))}
+.sugg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:10px}
+.sg{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start}
+.sg.hot{border-left-color:var(--pink)}
+.sg b{font-size:16px;font-weight:600}
+.sg p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.sg .read{grid-column:1/-1;margin:0;font-size:13px}
+.sg .read b{font-size:13px;color:var(--ink)}
+.sg .btn{min-height:38px;padding:8px 14px;font-size:14px;white-space:nowrap}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.rchart{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;height:170px;padding-top:44px}
+.ry{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;margin:-7px 0}
+.rplot{display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
+.rcol{flex:1 1 0;max-width:28px;height:100%;display:flex;align-items:flex-end;outline:none;cursor:default}
+.rcol i{display:block;width:100%;background:var(--sky);border-radius:4px 4px 0 0}
+.rcol:hover i,.rcol:focus-visible i{background:var(--ink)}
+.rtip{position:absolute;top:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}
+.rx{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:4px 0 0 2.8em}
+.trow.tw{grid-template-columns:minmax(0,1fr) 5.5em 7em}
+.trow .badge{font-size:11px;padding:2px 7px;margin-left:4px;vertical-align:1px}
+.tsub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.okc{color:var(--good)}.noc{color:var(--bad)}
+.split2{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--bg)}
+.split2 i{display:block;height:100%}
+.split2 .r{background:var(--good)}.split2 .w{background:var(--bad)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;margin-top:18px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.pcard h3{margin:0;font-size:18px;font-weight:600}
+.pcard .pline{font-size:14px;color:var(--muted)}
+.pcard ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.pcard .nav{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.trow.tw{grid-template-columns:minmax(0,1fr) 4.8em 4em}.sg{grid-template-columns:minmax(0,1fr)}.sg .btn{justify-self:start}}
+.topbar .who{flex-wrap:wrap}
+.more summary{cursor:pointer;color:var(--sky);font-size:14px;padding:10px 0}

@@ -74,7 +74,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html quiz.html assets data _site/
+          cp -r index.html quiz.html progress.html assets data _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

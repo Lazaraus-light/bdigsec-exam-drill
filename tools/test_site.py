@@ -93,15 +93,18 @@ def main():
                 page.goto(base + f"quiz.html?s={s['slug']}#repeats"); page.wait_for_selector("#maptable tbody tr")
                 page.click(".drill >> nth=0"); page.wait_for_selector("#view-quiz:not([hidden]) #card .opt")
 
+        page.goto(base + "progress.html"); page.wait_for_selector(".pcard")
+        shot(page, "06-progress")
+
         # phone width: nothing may overflow horizontally
         phone = browser.new_context(viewport={"width": 390, "height": 844}, storage_state=ctx.storage_state())
         pp = phone.new_page()
-        for url in ["index.html"] + [f"quiz.html?s={s['slug']}" for s in reg["subjects"] if s["file"]]:
+        for url in ["index.html", "progress.html"] + [f"quiz.html?s={s['slug']}" for s in reg["subjects"] if s["file"]]:
             pp.goto(base + url); pp.wait_for_timeout(400)
             sw = pp.evaluate("document.documentElement.scrollWidth")
             if sw > 390:
                 problems.append(f"{url}: scrollWidth {sw} > 390 at phone width")
-        shot(pp, "06-phone-quiz")
+        shot(pp, "07-phone-quiz")
         browser.close()
     srv.shutdown()
     for m in problems:

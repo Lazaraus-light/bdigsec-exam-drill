@@ -28,6 +28,16 @@ def test_subject_list_fits_phone(phone, base_url):
     assert overflow(phone) <= 0
 
 
+def test_progress_page_fits_phone(phone, base_url):
+    login(phone, base_url, NAME, PIN)
+    wait_home(phone)
+    open_quiz(phone, base_url, BANKS[0]["slug"])
+    phone.keyboard.press("1")
+    phone.goto(base_url + "progress.html")
+    phone.wait_for_selector(".pcard")
+    assert overflow(phone) <= 0
+
+
 @pytest.mark.parametrize("slug", [s["slug"] for s in BANKS])
 @pytest.mark.parametrize("tab", ["quiz", "repeats", "history"])
 def test_quiz_tabs_fit_phone(phone, base_url, slug, tab):
