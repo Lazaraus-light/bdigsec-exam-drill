@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from helpers import (BANKS, NAME, PIN, answer_current, bank, correct_texts, finish_round, login, open_quiz,
+from helpers import (BANKS, NAME, PIN, answer_current, bank, choose, correct_texts, finish_round, login, open_quiz,
                      round_size, rounds_logged, start_round, wait_home)
 
 SLUG = BANKS[0]["slug"]
@@ -78,8 +78,7 @@ def test_right_and_wrong_per_topic_match_the_answers(user, base_url):
 def test_repeated_misses_become_a_suggestion(user, base_url):
     st = first_normal_set()
     open_quiz(user, base_url, SLUG)
-    user.click(f'[data-set="{st["key"]}"]')
-    user.click('[data-mode="practice"]')
+    choose(user, st["key"], "practice")
     if user.get_attribute("#shuf", "aria-pressed") == "true":
         user.click("#shuf")                      # original order: the same question comes first each round
     for _ in range(2):

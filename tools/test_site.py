@@ -75,7 +75,9 @@ def main():
             shot(page, f"03-{s['slug']}-quiz")
             for st in data["sets"]:
                 for mode in ("practice", "exam"):
-                    page.click(f'[data-set="{st["key"]}"]'); page.click(f'[data-mode="{mode}"]'); page.click("#start")
+                    if page.locator(f'[data-set="{st["key"]}"]').is_visible():   # hidden when the subject has one set
+                        page.click(f'[data-set="{st["key"]}"]')
+                    page.click(f'[data-mode="{mode}"]'); page.click("#start")
                     total = int(page.inner_text("#nav button:last-child") or 0)
                     for _ in range(total):
                         page.keyboard.press("1")
