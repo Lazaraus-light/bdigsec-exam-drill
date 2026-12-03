@@ -28,6 +28,7 @@ index.html                 login card + subject selector (grouped by semester)
 quiz.html                  quiz shell; loads ?s=<slug>
 progress.html              My progress: every subject's progress, suggestions, JSON download/upload
 assets/css/theme.css       shared theme
+assets/fonts/              self-hosted Hanken Grotesk (woff2 + OFL); the site calls no outside services
 assets/js/auth.js          window.Auth — login adapter (local profiles)
 assets/js/common.js        window.Common — esc, per-user storage, fetch, shuffle, top bar
 assets/js/quiz.js          generic quiz engine (Quiz / Repeat map / Progress tabs; tab id stays #history)
