@@ -1,0 +1,3471 @@
+{
+ "schema": 1,
+ "subject": {
+  "slug": "hendelseshandtering",
+  "name": "Hendelseshåndtering",
+  "code": "IIKG3020",
+  "intro": "95 questions from the 2023–2025 exams with the official answer keys, the lecturer’s wrap-up Kahoot, 13 confirmed questions from 2018–2021, and a predicted 2026 exam. Recurring topics are highlighted, and every answer is logged so your weak spots show up in History.",
+  "examSize": 25,
+  "years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2023,
+   2024,
+   2025
+  ],
+  "recentYears": [
+   2023,
+   2024,
+   2025
+  ],
+  "flagLabel": "In 2026 wrap-up lecture",
+  "flagShort": "2026 L13",
+  "mapTitle": "Most of each exam is built from the same core topics",
+  "mapNote": "How the flags are set: Very likely means the topic appeared in all three recent exams (2023–2025), or in at least 5 of the 7 exams with 2 of them recent. Likely means the topic appeared in at least 3 exams, or in 2 of the 3 recent ones. Reused marks a question that appears almost word for word in another of the 2023–2025 exams. The outlined square shows the topic is on the slides of the 19 Nov 2026 wrap-up lecture (Lecture 13). These flags are a prediction from past patterns, not information about this year's exam. There is no 2022 exam in the course folder, and the 2018–2021 exams only count towards topic frequency because they have no official answers.",
+  "updated": "2026-12-03",
+  "kindLabels": {
+   "official": "Past exam 2023–25",
+   "kahoot": "Lecturer’s Kahoot",
+   "older": "Confirmed 2018–21"
+  }
+ },
+ "sets": [
+  {
+   "key": "official",
+   "label": "Past exams 2023–25",
+   "kind": "official",
+   "answerLabel": "The official answer",
+   "filters": true,
+   "defaultMode": "practice",
+   "groups": [
+    {
+     "key": "H23",
+     "label": "2023"
+    },
+    {
+     "key": "H24",
+     "label": "2024"
+    },
+    {
+     "key": "H25",
+     "label": "2025"
+    }
+   ]
+  },
+  {
+   "key": "kahoot",
+   "label": "Lecturer’s Kahoot",
+   "short": "Kahoot",
+   "kind": "kahoot",
+   "answerLabel": "The lecturer’s answer",
+   "defaultMode": "practice",
+   "info": "The lecturer’s own wrap-up Kahoot (linked on Lecture 13, slide 61), with the answers she marked. 17 of the 20 questions appeared on earlier exams; Q6, Q7 and Q9 are new. In Q6 every option is marked correct."
+  },
+  {
+   "key": "older",
+   "label": "Confirmed 2018–21",
+   "kind": "older",
+   "answerLabel": "The confirmed answer",
+   "defaultMode": "practice",
+   "info": "Questions from the 2018–2021 exams (no official keys) whose answer is confirmed by the identical question in the Kahoot, by an identical later official question, or explicitly by a slide. Exact duplicates of Kahoot questions are left out."
+  },
+  {
+   "key": "predicted",
+   "label": "Predicted 2026 exam",
+   "short": "Predicted 2026",
+   "kind": "predicted",
+   "answerLabel": "The answer",
+   "defaultMode": "exam",
+   "highlight": true,
+   "info": "A prediction, not the real exam. Revised after the wrap-up lecture and the Kahoot: questions that past exams or the lecturer’s Kahoot confirm, new questions on recurring topics, and questions on material that is in the slides but has not been examined yet (OpenIOC, UEBA, exercise planning, the 2026 dwell-time figures, the Polish energy case). Claude wrote the new questions and checked each answer against the slide or report named under it."
+  }
+ ],
+ "topics": [
+  {
+   "key": "lifecycle",
+   "label": "IR / incident handling life cycle",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 3,
+   "flag": true
+  },
+  {
+   "key": "tlp",
+   "label": "Traffic Light Protocol (TLP)",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 3,
+   "flag": true
+  },
+  {
+   "key": "services",
+   "label": "CSIRT services (reactive / proactive / SQM)",
+   "years": [
+    2018,
+    2019,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 3,
+   "flag": true
+  },
+  {
+   "key": "kc_phase",
+   "label": "Kill chain phases & courses of action",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2023,
+    2025
+   ],
+   "tier": "hot",
+   "count": 2,
+   "flag": true
+  },
+  {
+   "key": "anomaly",
+   "label": "Anomaly vs signature detection (zero-days)",
+   "years": [
+    2018,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 3,
+   "flag": true
+  },
+  {
+   "key": "cvss",
+   "label": "CVSS scoring",
+   "years": [
+    2018,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 3,
+   "flag": true
+  },
+  {
+   "key": "containment",
+   "label": "Containment, eradication & recovery",
+   "years": [
+    2019,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 4,
+   "flag": true
+  },
+  {
+   "key": "ioc_sharing",
+   "label": "IOC sharing (MISP, STIX/TAXII)",
+   "years": [
+    2018,
+    2019,
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "count": 2,
+   "flag": true
+  },
+  {
+   "key": "indicators",
+   "label": "Indicator types (atomic / computed / host-based / pivoting)",
+   "years": [
+    2018,
+    2019,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 5,
+   "flag": true
+  },
+  {
+   "key": "attack",
+   "label": "MITRE ATT&CK",
+   "years": [
+    2020,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 4,
+   "flag": true
+  },
+  {
+   "key": "tools",
+   "label": "Detection & response tooling (SOAR, SIEM, EDR, UEBA)",
+   "years": [
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 6,
+   "flag": true
+  },
+  {
+   "key": "metrics",
+   "label": "Metrics & reporting to management",
+   "years": [
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 3,
+   "flag": false
+  },
+  {
+   "key": "pyramid",
+   "label": "Pyramid of Pain",
+   "years": [
+    2019,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 3,
+   "flag": true
+  },
+  {
+   "key": "hunting",
+   "label": "Threat hunting",
+   "years": [
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 4,
+   "flag": true
+  },
+  {
+   "key": "hierarchy",
+   "label": "IR Hierarchy of Needs",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "tier": "hot",
+   "count": 3,
+   "flag": true
+  },
+  {
+   "key": "ddos",
+   "label": "DDoS (reflection, anti-spoofing, who to call)",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2023
+   ],
+   "tier": "likely",
+   "count": 2,
+   "flag": false
+  },
+  {
+   "key": "orgmodel",
+   "label": "CSIRT organisational models",
+   "years": [
+    2018,
+    2019,
+    2021,
+    2023
+   ],
+   "tier": "likely",
+   "count": 1,
+   "flag": true
+  },
+  {
+   "key": "definite",
+   "label": "Definite vs possible incident indicators",
+   "years": [
+    2018,
+    2019,
+    2021,
+    2023
+   ],
+   "tier": "likely",
+   "count": 1,
+   "flag": false
+  },
+  {
+   "key": "idps",
+   "label": "IDPS types, decoys & IPS responses",
+   "years": [
+    2019,
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "count": 3,
+   "flag": true
+  },
+  {
+   "key": "kc_analysis",
+   "label": "Kill chain: reconstruction, campaign analysis, feedback loop",
+   "years": [
+    2019,
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "count": 4,
+   "flag": true
+  },
+  {
+   "key": "legal",
+   "label": "Legal frameworks (GDPR / NIS2)",
+   "years": [
+    2020,
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "count": 2,
+   "flag": false
+  },
+  {
+   "key": "pdns",
+   "label": "Passive DNS",
+   "years": [
+    2019,
+    2020,
+    2021,
+    2023
+   ],
+   "tier": "likely",
+   "count": 1,
+   "flag": false
+  },
+  {
+   "key": "csirt_setup",
+   "label": "Building a CSIRT (CERT/CC first step)",
+   "years": [
+    2018,
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "count": 2,
+   "flag": true
+  },
+  {
+   "key": "dettect",
+   "label": "DETT&CT",
+   "years": [
+    2020,
+    2021,
+    2023
+   ],
+   "tier": "likely",
+   "count": 1,
+   "flag": false
+  },
+  {
+   "key": "ids_tuning",
+   "label": "IDS alarm filtering / tuning",
+   "years": [
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "count": 2,
+   "flag": false
+  },
+  {
+   "key": "ir_planning",
+   "label": "IR planning process",
+   "years": [
+    2020,
+    2021,
+    2023
+   ],
+   "tier": "likely",
+   "count": 1,
+   "flag": true
+  },
+  {
+   "key": "mandiant",
+   "label": "Mandiant attack life cycle",
+   "years": [
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "count": 2,
+   "flag": true
+  },
+  {
+   "key": "ransom_prep",
+   "label": "Ransomware preparation (backups)",
+   "years": [
+    2019,
+    2020,
+    2023
+   ],
+   "tier": "likely",
+   "count": 1,
+   "flag": false
+  },
+  {
+   "key": "ti",
+   "label": "Threat intelligence cycle & intel types",
+   "years": [
+    2019,
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "count": 5,
+   "flag": true
+  },
+  {
+   "key": "actors",
+   "label": "Threat landscape & threat actors",
+   "years": [
+    2021,
+    2023,
+    2025
+   ],
+   "tier": "likely",
+   "count": 2,
+   "flag": true
+  },
+  {
+   "key": "vuln_cat",
+   "label": "Vulnerability catalogues (CWE, CVE, KEV)",
+   "years": [
+    2019,
+    2023,
+    2025
+   ],
+   "tier": "likely",
+   "count": 2,
+   "flag": true
+  },
+  {
+   "key": "ir_docs",
+   "label": "IR plan vs playbooks / runbooks",
+   "years": [
+    2023,
+    2025
+   ],
+   "tier": "likely",
+   "count": 2,
+   "flag": true
+  },
+  {
+   "key": "artifact",
+   "label": "Artifact / malware analysis tools",
+   "years": [
+    2021,
+    2023
+   ],
+   "tier": "",
+   "count": 1,
+   "flag": false
+  },
+  {
+   "key": "cvd",
+   "label": "Coordinated vulnerability disclosure (CVD)",
+   "years": [
+    2021,
+    2023
+   ],
+   "tier": "",
+   "count": 1,
+   "flag": false
+  },
+  {
+   "key": "dwell",
+   "label": "Dwell time",
+   "years": [
+    2021,
+    2023
+   ],
+   "tier": "",
+   "count": 2,
+   "flag": false
+  },
+  {
+   "key": "soc",
+   "label": "SOC operations & strategy (new in 2025)",
+   "years": [
+    2025
+   ],
+   "tier": "",
+   "count": 6,
+   "flag": false
+  },
+  {
+   "key": "mtrends26",
+   "label": "Threat landscape: M-Trends 2026 (new)",
+   "years": [],
+   "tier": "",
+   "count": 0,
+   "flag": false
+  },
+  {
+   "key": "case26",
+   "label": "Case study: Polish energy sector 2025 (new)",
+   "years": [],
+   "tier": "",
+   "count": 0,
+   "flag": false
+  },
+  {
+   "key": "apt1",
+   "label": "Case study: APT1 (Lecture 11)",
+   "years": [],
+   "tier": "",
+   "count": 0,
+   "flag": false
+  }
+ ],
+ "questions": [
+  {
+   "id": "H23-1",
+   "num": 1,
+   "question": "What is DETT&CT?",
+   "options": [
+    "An update to ATT&CK developed by MITRE",
+    "A scoring system for implementation of ATT&CK IDS signatures",
+    "The red team version of ATT&CK",
+    "A framework assisting blue teams to map their detection coverage to ATT&CK"
+   ],
+   "answer": 3,
+   "topic": "dettect",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-2",
+   "num": 2,
+   "question": "Which of these is not an incident containment step?",
+   "options": [
+    "Restore data from backups",
+    "Taking down a server",
+    "Reconfiguring a firewall to block traffic",
+    "Disabling compromised user accounts"
+   ],
+   "answer": 0,
+   "topic": "containment",
+   "twin": "Mirror questions: \"not a containment step\" (2023) vs \"a containment action\" (2025).",
+   "twins": [
+    "H25-23"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-3",
+   "num": 3,
+   "question": "Which if these documents contains the most detailed steps on how to perform incident response?",
+   "options": [
+    "Crisis Management Plan",
+    "Incident Response Plan",
+    "Runbooks",
+    "Playbooks"
+   ],
+   "answer": 2,
+   "topic": "ir_docs",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-4",
+   "num": 4,
+   "question": "Who should be on top of the list of who to communicate with in a DDoS incident?",
+   "options": [
+    "Law enforcement agencies",
+    "Media",
+    "Other incident response teams",
+    "Internet Service Provider"
+   ],
+   "answer": 3,
+   "topic": "ddos",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-5",
+   "num": 5,
+   "question": "What is the main goal of campaign analysis according to the intrusion kill chain model?",
+   "options": [
+    "Reducing the intruder dwell time",
+    "To determine the intruders tactics, techniques, and procedures (TTP)",
+    "Intruder attribution",
+    "To prepare for legal action against intruders"
+   ],
+   "answer": 1,
+   "topic": "kc_analysis",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-6",
+   "num": 6,
+   "question": "In the CVD process, who is responsible for preparing a fix for the vulnerability?",
+   "options": [
+    "Both the reporter and the vendor together",
+    "The reporter",
+    "The vendor",
+    "The coordinator"
+   ],
+   "answer": 2,
+   "topic": "cvd",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-7",
+   "num": 7,
+   "question": "Which TLP marking should be used for sharing information that should only be spread on a need-to-know basis within an organization?",
+   "options": [
+    "TLP AMBER",
+    "TLP GREEN",
+    "TLP AMBER + STRICT",
+    "TLP RED"
+   ],
+   "answer": 2,
+   "topic": "tlp",
+   "twin": "Trap: \"within an organization\" (2023) gives AMBER+STRICT; \"organisation and its clients\" (2024) gives AMBER.",
+   "twins": [
+    "H24-4"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-8",
+   "num": 8,
+   "question": "Which of these is a definite indicator of an incident?",
+   "options": [
+    "Notification of partner or peer",
+    "Notification from user",
+    "Presence of unexpected new accounts",
+    "Notification from IDS"
+   ],
+   "answer": 0,
+   "topic": "definite",
+   "twin": "Both \"use of dormant accounts\" (Kahoot) and \"notification by partner or peer\" (2023) are definite indicators. \"Attack reported by a user\" and \"notification from IDS\" are only probable.",
+   "twins": [
+    "K-5"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-9",
+   "num": 9,
+   "question": "What is the most efficient way of monitoring files and directories for unexpected changes?",
+   "options": [
+    "Honeynet",
+    "HIDPS",
+    "User reports",
+    "Honeytokens"
+   ],
+   "answer": 1,
+   "topic": "idps",
+   "twin": "Trap pair: files ACCESSED without authorisation → honeytokens (Kahoot Q14, 2019 Q11); files or directories CHANGED unexpectedly → HIDPS (2023 Q9).",
+   "twins": [
+    "K-14"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-10",
+   "num": 10,
+   "question": "Who would be the main consumers of tactical threat intelligence in the organization?",
+   "options": [
+    "SOC/IR staff",
+    "Management and the board",
+    "Sysadmins and architects",
+    "Defenders"
+   ],
+   "answer": 2,
+   "topic": "ti",
+   "twin": "Same grid, two questions: more detailed + short term = Technical (SOC/IR staff, IOCs). Tactical (TTPs) goes to sysadmins and architects.",
+   "twins": [
+    "K-7"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-11",
+   "num": 11,
+   "question": "Which of these is an example of a CSIRT reactive service?",
+   "options": [
+    "Development of security tools",
+    "Technology watch",
+    "Risk analysis",
+    "Artifact handling"
+   ],
+   "answer": 3,
+   "topic": "services",
+   "twin": "Same question in 2023 and 2024: which is a reactive service.",
+   "twins": [
+    "H24-24"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-12",
+   "num": 12,
+   "question": "On what time scale would a cyber threat analyst typically perform \"Outside-the-box\" analytics?",
+   "options": [
+    "Seconds-Minutes",
+    "Hours-Days",
+    "Minutes-Hours",
+    "Hours-Months"
+   ],
+   "answer": 2,
+   "topic": "ti",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-13",
+   "num": 13,
+   "question": "Which of these is not a MITRE ATT&CK Tactic category?",
+   "options": [
+    "Lateral Movement",
+    "Reconnaisance",
+    "Privilege Escalation",
+    "Exfiltration"
+   ],
+   "answer": 1,
+   "topic": "attack",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-14",
+   "num": 14,
+   "question": "What does “dwell time” refer to?",
+   "options": [
+    "The average amount of time an attacker spends in the reconnaissance phase before getting initial access to a system",
+    "The average amount of time a threat actor spends inside a system before they get detected by incident responders",
+    "The average amount of time an IoT device is part of a DDoS botnet before it gets cleaned up",
+    "The average amount of time it takes for an incident handler to resolve an incident"
+   ],
+   "answer": 1,
+   "topic": "dwell",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-15",
+   "num": 15,
+   "question": "What is the advantage of intrusion reconstruction using the cyber kill chain from the defender’s point of view?",
+   "options": [
+    "It forces an adversary to change every phase of their intrusion in order to achieve their goals in subsequent intrusions",
+    "It enables defenders to initiate the incident response to after the exploit phase",
+    "It forces the adversary to adjust their actions on objectives",
+    "It enables the defenders to move their detection and analysis to the latter phases of the kill chain"
+   ],
+   "answer": 0,
+   "topic": "kc_analysis",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-16",
+   "num": 16,
+   "question": "When should you develop the actual incident response plan in the IR planning process?",
+   "options": [
+    "After you develop the IR planning policy but before you organise the CSIRT",
+    "After you have created the IR strategies and procedures",
+    "Before you integrate the BIA",
+    "This should be the first step in the process"
+   ],
+   "answer": 1,
+   "topic": "ir_planning",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-17",
+   "num": 17,
+   "question": "How can MISP be used in incident response?",
+   "options": [
+    "For pivoting indicators of compromise during threat hunting",
+    "As a sandbox for dynamic malware analysis",
+    "For sharing of indicators between CSIRTs to implement better hypotheses for threat hunting",
+    "As a tool for reverse engineering"
+   ],
+   "answer": 2,
+   "topic": "ioc_sharing",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-18",
+   "num": 18,
+   "question": "Which catalog should you use to find an overview of vulnerabilities known to be exploited by ransomware campaigns?",
+   "options": [
+    "NVD",
+    "CVE",
+    "KEV",
+    "CWE"
+   ],
+   "answer": 2,
+   "topic": "vuln_cat",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-19",
+   "num": 19,
+   "question": "Why would an anomaly-based IDS be better at detection of zero-day attacks than a signature-based IDS?",
+   "options": [
+    "Anomaly-based detection can start working as soon as the APT weaponizes the vulnerability",
+    "Anomaly-based detection can start working from \"Day 0\"",
+    "Anomaly-based detection might detect the exploit as soon as it is being used",
+    "Signature-based detection is only effective after a patch has been released"
+   ],
+   "answer": 2,
+   "topic": "anomaly",
+   "twin": "Same concept in 2023 and 2024: anomaly-based detection of zero-days.",
+   "twins": [
+    "H24-17"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-20",
+   "num": 20,
+   "question": "What is the most important step in the threat intelligence cycle?",
+   "options": [
+    "Analysis and production",
+    "Collection",
+    "Dissemination",
+    "Planning and direction"
+   ],
+   "answer": 3,
+   "topic": "ti",
+   "twin": "Identical question in 2023 and 2024.",
+   "twins": [
+    "H24-23"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-21",
+   "num": 21,
+   "question": "Why has the \"dwell time\" as reported by Mandiant decreased significantly the last few years?",
+   "options": [
+    "Increased information sharing among responders has led to more efficient response",
+    "Incident responders have become significantly more effective at detecting intrusions",
+    "Nation state threat actors have become less stealthy",
+    "The amount of incident response to ransomware attacks has increased significantly vs APT-style attacks"
+   ],
+   "answer": 3,
+   "topic": "dwell",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-22",
+   "num": 22,
+   "question": "How can passive DNS be used in incident response?",
+   "options": [
+    "Implement allow lists based on legitimate user activity",
+    "Discover which users clicked on a malicious link",
+    "Uncover all domains using the same name server infrastructure used by a “known bad” domain",
+    "Track web browsing activity of insider threat actors"
+   ],
+   "answer": 2,
+   "topic": "pdns",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-23",
+   "num": 23,
+   "question": "A newly disclosed vulnerability requires physical access, has high attack complexity, requires escalated privileges and user interaction to be exploited and impacts confidentiality, integrity and availability to a high degree. What would be the most likely CVSS version 3 score?",
+   "options": [
+    "1.0",
+    "10.0",
+    "2.0",
+    "6.0"
+   ],
+   "answer": 3,
+   "topic": "cvss",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-24",
+   "num": 24,
+   "question": "What is the main advantage of using an intelligence feedback loop in computer network defense?",
+   "options": [
+    "It helps defenders fixing the flaws that resulted in the compromise by root cause analysis",
+    "It increases the adversary’s likelihood of success with each subsequent intrusion attempt",
+    "It increases the defender’s likelihood of discovering new vulnerabilities in their own systems with each subsequent intrusion attempt",
+    "It enables defenders to establish a state of information superiority"
+   ],
+   "answer": 3,
+   "topic": "kc_analysis",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-25",
+   "num": 25,
+   "question": "What is on top of the pyramid of pain?",
+   "options": [
+    "The type of indicator that would cause the most pain to an adversary if you as a defender deny that indicator to them",
+    "The most common indicators",
+    "The least valuable indicators",
+    "Indicators that are the easiest to respond to"
+   ],
+   "answer": 0,
+   "topic": "pyramid",
+   "twin": "Asked in all three recent exams: the top of the pyramid (TTPs).",
+   "twins": [
+    "H24-9",
+    "H25-8"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-26",
+   "num": 26,
+   "question": "In the current cyber threat landscape, which threat actor category has the highest sophistication, resource level and commitment?",
+   "options": [
+    "Crime-syndicates",
+    "Hacktivists",
+    "Nation states",
+    "Cyber terrorists"
+   ],
+   "answer": 2,
+   "topic": "actors",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-27",
+   "num": 27,
+   "question": "In what phase in the intrusion kill chain model is patching a useful course of action?",
+   "options": [
+    "Exploitation",
+    "Reconnaissance",
+    "Command and control",
+    "Installation"
+   ],
+   "answer": 0,
+   "topic": "kc_phase",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-28",
+   "num": 28,
+   "question": "What is the least complex IPS response technique?",
+   "options": [
+    "Changing the security environment by automatic reconfigurations",
+    "Change the attack’s content by removing or replacing malicious files",
+    "Act as a proxy and normalize incoming packets in-line",
+    "Stopping the attack itself by terminating network connections or user sessions"
+   ],
+   "answer": 3,
+   "topic": "idps",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-29",
+   "num": 29,
+   "question": "What kind of response actions would be more challenging to automate with a SOAR?",
+   "options": [
+    "Gathering context to alerts from users",
+    "Enrich and prioritise alerts",
+    "Terminate network connections",
+    "Disable user accounts"
+   ],
+   "answer": 0,
+   "topic": "tools",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-30",
+   "num": 30,
+   "question": "What is an example of an atomic indicator?",
+   "options": [
+    "IDS rule",
+    "IP address",
+    "Regular expression",
+    "Hash value"
+   ],
+   "answer": 1,
+   "topic": "indicators",
+   "twin": "Same question in 2023 and 2024 (same answer).",
+   "twins": [
+    "H24-5"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-31",
+   "num": 31,
+   "question": "What can organisations do to avoid becoming part of the problem and misused as reflectors in DDoS attacks on others?",
+   "options": [
+    "Monitor DDoS backscatter traffic in darknets",
+    "Stress-test own infrastructure to determine bottle-necks",
+    "Deploy anti-spoofing on all network edges",
+    "Monitor BGP traffic to detect IP hijacking"
+   ],
+   "answer": 2,
+   "topic": "ddos",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-32",
+   "num": 32,
+   "question": "Which CSIRT organizational model is most commonly found in large, distributed organisations such as multinational corporations?",
+   "options": [
+    "Internal centralized CSIRT",
+    "Security team model",
+    "Coordinating CSIRT",
+    "Distributed CSIRT"
+   ],
+   "answer": 3,
+   "topic": "orgmodel",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-33",
+   "num": 33,
+   "question": "Which one of these claims related to legal frameworks for CSIRT information sharing is true?",
+   "options": [
+    "GDPR is not applicable to CSIRT information sharing",
+    "Processing of personal data such as IP addresses is allowed for the purposes of ensuring network and information security",
+    "NIS2 gives a weaker legal provision for CSIRT information sharing than GDPR",
+    "GDPR does not allow CSIRTs to share information containing personal data"
+   ],
+   "answer": 1,
+   "topic": "legal",
+   "twin": "Same stem in 2023 and 2024, but different options and a different correct claim. Read the options.",
+   "twins": [
+    "H24-25"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-34",
+   "num": 34,
+   "question": "What best describes threat hunting?",
+   "options": [
+    "\"IOC-free\" threat analysis",
+    "Analysis driven by AI using ML to inform defenders",
+    "Next-gen automated monitoring",
+    "Behavior analysis that continually tracks"
+   ],
+   "answer": 0,
+   "topic": "hunting",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-35",
+   "num": 35,
+   "question": "Which of these tools is typically used for artifact analysis?",
+   "options": [
+    "MISP",
+    "Virustotal",
+    "pDNS",
+    "Domaintools"
+   ],
+   "answer": 1,
+   "topic": "artifact",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-36",
+   "num": 36,
+   "question": "What is the most overlooked critical step when preparing to respond to a ransomware incident?",
+   "options": [
+    "No way for users to report suspicious emails",
+    "Not maintaining a hard copy of contact lists",
+    "Not testing backup recovery processes",
+    "No malware containment processes described"
+   ],
+   "answer": 2,
+   "topic": "ransom_prep",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-37",
+   "num": 37,
+   "question": "What is on top of the Incident Response Hierarchy of Needs?",
+   "options": [
+    "Asset Inventory",
+    "Threat Intelligence",
+    "Threat Hunting",
+    "Information Sharing"
+   ],
+   "answer": 3,
+   "topic": "hierarchy",
+   "twin": "Asked in all three recent exams: top (2023) vs base (2024, 2025) of the hierarchy.",
+   "twins": [
+    "H24-15",
+    "H25-10"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-38",
+   "num": 38,
+   "question": "Which of these measures do you think would be the least accurate performance indicator for measuring CSIRT effectiveness?",
+   "options": [
+    "Number of incidents reported per year",
+    "Number of hours spent on resolving incidents per team member per year",
+    "Staff turnover numbers",
+    "Average time for incident resolution"
+   ],
+   "answer": 0,
+   "topic": "metrics",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-39",
+   "num": 39,
+   "question": "What is usually the purpose of filtering IDS alarms?",
+   "options": [
+    "Minimise false negatives",
+    "Minimise false positives",
+    "Minimise true negatives",
+    "Minimise true positives"
+   ],
+   "answer": 1,
+   "topic": "ids_tuning",
+   "twin": "Same question in 2023 (\"filtering\") and 2024 (\"tuning\"), same answer.",
+   "twins": [
+    "H24-16"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-40",
+   "num": 40,
+   "question": "The “Heartbleed” bug was a serious vulnerability in the OpenSSL cryptographic software library that was published in 2014. When exploited it led to memory leaks that could contain private key material. At the time of publication, it was not known if this bug had already been exploited in the wild. How could analysts find out if this bug had already been exploited in their networks before patches were available and applied?",
+   "options": [
+    "Threat hunting activities in historical logs",
+    "Implementing IDS/IPS rules",
+    "Setting up block lists to stop exploit attempts",
+    "Setting up honeypots to entrap attackers"
+   ],
+   "answer": 0,
+   "topic": "hunting",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-41",
+   "num": 41,
+   "question": "Which of the following incident handling life cycle models involves the most steps?",
+   "options": [
+    "The NIST incident response life cycle",
+    "The MITRE ATT&CK life cycle",
+    "The CERT/CC incident handling life cycle",
+    "The ENISA incident resolution cycle"
+   ],
+   "answer": 2,
+   "topic": "lifecycle",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-42",
+   "num": 42,
+   "question": "Which of these is mostly used to detect insider threats?",
+   "options": [
+    "NIDS",
+    "SIEM",
+    "HIDS",
+    "UEBA"
+   ],
+   "answer": 3,
+   "topic": "tools",
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-43",
+   "num": 43,
+   "question": "What is the first and most important step that CERT/CC recommends when starting the process of implementing a CSIRT?",
+   "options": [
+    "Gather relevant information",
+    "Design the CSIRT vision",
+    "Obtain management support and buy-in",
+    "Determine the CSIRT strategic plan"
+   ],
+   "answer": 2,
+   "topic": "csirt_setup",
+   "twin": "Identical question in 2023 and 2024.",
+   "twins": [
+    "H24-2"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-44",
+   "num": 44,
+   "question": "What comes last of these in the Mandiant cyber attack life cycle?",
+   "options": [
+    "Maintain presence",
+    "Escalate privileges",
+    "Internal recon",
+    "Establish foothold"
+   ],
+   "answer": 0,
+   "topic": "mandiant",
+   "twin": "Mirror questions: what comes last (2023) vs first (2024) in the Mandiant life cycle.",
+   "twins": [
+    "H24-7"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H23-45",
+   "num": 45,
+   "question": "Which of these acronyms represent the most automated type of detection and response tools?",
+   "options": [
+    "MDR",
+    "EDR",
+    "SIEM",
+    "SOAR"
+   ],
+   "answer": 3,
+   "topic": "tools",
+   "twin": "SOAR is the answer in all three recent exams.",
+   "twins": [
+    "H24-19",
+    "H25-12"
+   ],
+   "set": "official",
+   "group": "H23",
+   "kind": "official"
+  },
+  {
+   "id": "H24-1",
+   "num": 1,
+   "question": "What comes second of these actions in the NIST incident response lifecycle",
+   "options": [
+    "Detection and analysis",
+    "Preparation",
+    "Containment, eradication and recovery",
+    "Post-incident activity"
+   ],
+   "answer": 0,
+   "topic": "lifecycle",
+   "twin": "Identical question in 2024 and 2025.",
+   "twins": [
+    "H25-1"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-2",
+   "num": 2,
+   "question": "What is the first and most important step that CERT/CC recommends when starting the process of implementing a CSIRT?",
+   "options": [
+    "Determine the CSIRT strategic plan",
+    "Design the CSIRT vision",
+    "Gather relevant information",
+    "Obtain management support and buy-in"
+   ],
+   "answer": 3,
+   "topic": "csirt_setup",
+   "twin": "Identical question in 2023 and 2024.",
+   "twins": [
+    "H23-43"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-3",
+   "num": 3,
+   "question": "Which of these metrics would be the most relevant to report to upper management after a cyber incident?",
+   "options": [
+    "Number of IDS alerts related to the detected incident",
+    "Number of person-hours diverted from normal operations to respond to the incident",
+    "Number of false positives diverting SOC personell from the incident",
+    "Number of SIEM threat hunting searches performed"
+   ],
+   "answer": 1,
+   "topic": "metrics",
+   "twin": "Same stem in 2024 and 2025, with a different correct answer. Read the options.",
+   "twins": [
+    "H25-24"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-4",
+   "num": 4,
+   "question": "Which TLP marking should be used for sharing information that should only be spread on a need-to-know basis within an organisation and its clients?",
+   "options": [
+    "TLP Amber",
+    "TLP Red",
+    "TLP Green",
+    "TLP Amber + Strict"
+   ],
+   "answer": 0,
+   "topic": "tlp",
+   "twin": "Trap: \"within an organization\" (2023) gives AMBER+STRICT; \"organisation and its clients\" (2024) gives AMBER.",
+   "twins": [
+    "H23-7"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-5",
+   "num": 5,
+   "question": "What is an example of an atomic indicator?",
+   "options": [
+    "File hash",
+    "IP address",
+    "Regular expression",
+    "IDS rule"
+   ],
+   "answer": 1,
+   "topic": "indicators",
+   "twin": "Same question in 2023 and 2024 (same answer).",
+   "twins": [
+    "H23-30"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-6",
+   "num": 6,
+   "question": "What would a CVSS score of 10.0 indicate?",
+   "options": [
+    "This is a vulnerability of minor severity",
+    "This is a very critical vulnerability",
+    "This is a very common software security weakness",
+    "This is a zero-day vulnerability"
+   ],
+   "answer": 1,
+   "topic": "cvss",
+   "twin": "Mirror questions: CVSS 10.0 (2024) vs 1.0 (2025).",
+   "twins": [
+    "H25-20"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-7",
+   "num": 7,
+   "question": "What comes first of these in the Mandiant cyber attack life cycle?",
+   "options": [
+    "Internal reconnaissance",
+    "Move laterally",
+    "Escalate privileges",
+    "Establish foothold"
+   ],
+   "answer": 3,
+   "topic": "mandiant",
+   "twin": "Mirror questions: what comes last (2023) vs first (2024) in the Mandiant life cycle.",
+   "twins": [
+    "H23-44"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-8",
+   "num": 8,
+   "question": "What is the main goal of intrusion reconstruction according to the intrusion kill chain model?",
+   "options": [
+    "Reduce the number of steps the adversary must go through",
+    "Increase the adversarial courses of actions across the kill chain",
+    "Push detection from the latter phases of the kill chain into earlier ones",
+    "Move detection down the kill chain"
+   ],
+   "answer": 2,
+   "topic": "kc_analysis",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-9",
+   "num": 9,
+   "question": "Which of these indicators would cause the adversary the most amount of pain when you implement detection and response?",
+   "options": [
+    "TTPs",
+    "Hash values",
+    "Domain names",
+    "IP addresses"
+   ],
+   "answer": 0,
+   "topic": "pyramid",
+   "twin": "Asked in all three recent exams: the top of the pyramid (TTPs).",
+   "twins": [
+    "H23-25",
+    "H25-8"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-10",
+   "num": 10,
+   "question": "Which of these strategies is typically used in threat hunting?",
+   "options": [
+    "Deductive reasoning and hypothesis testing",
+    "Automated monitoring",
+    "IOC-driven analysis",
+    "Analysis driven by AI using ML"
+   ],
+   "answer": 0,
+   "topic": "hunting",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-11",
+   "num": 11,
+   "question": "Which of these assumptions form the basis of the MITRE ATT&CK model?",
+   "options": [
+    "Automated measuring of endpoint data gives telemetry that can not be distinguished from the typical background noise",
+    "Adversaries tend to exhibit consistent patterns of behaviour while interacting with endpoint or victim systems",
+    "Defense gaps can be discovered by emulating the attacker pre-compromise behaviour",
+    "Pre-compromise operations can be modelled by observing the attacker interactions with endpoints"
+   ],
+   "answer": 1,
+   "topic": "attack",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-12",
+   "num": 12,
+   "question": "What is the distinction between a MITRE ATT&CK technique and an IOC?",
+   "options": [
+    "IOCs are less dependent on specific malware or hacker tools",
+    "ATT&CK techniques cannot be used as input to intrusion detection signature",
+    "IOCs have less utility for defenders",
+    "Many ATT&CK techniques are legitimate system functions, while IOCs are typically not"
+   ],
+   "answer": 3,
+   "topic": "attack",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-13",
+   "num": 13,
+   "question": "What should be the focus of the incident containment phase?",
+   "options": [
+    "Detailed forensics analysis",
+    "Attacker attribution",
+    "Recovering control of the affected systems",
+    "Ransom payment strategy"
+   ],
+   "answer": 2,
+   "topic": "containment",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-14",
+   "num": 14,
+   "question": "What is STIX/TAXII?",
+   "options": [
+    "A malware sharing platform",
+    "A tool to perform campaign analysis using the cyber kill chain model",
+    "An extensible XML schema developed by Mandiant",
+    "An industry standard for sharing IOCs"
+   ],
+   "answer": 3,
+   "topic": "ioc_sharing",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-15",
+   "num": 15,
+   "question": "What is the most basic and foundational incident response capability in the hierarchy of needs?",
+   "options": [
+    "Telemetry",
+    "Detection",
+    "Inventory",
+    "Triage"
+   ],
+   "answer": 2,
+   "topic": "hierarchy",
+   "twin": "Asked in all three recent exams: top (2023) vs base (2024, 2025) of the hierarchy.",
+   "twins": [
+    "H23-37",
+    "H25-10"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-16",
+   "num": 16,
+   "question": "What is usually the purpose of tuning IDS alarms?",
+   "options": [
+    "Minimise false negatives",
+    "Minimise true negatives",
+    "Minimise false positives",
+    "Minimise true positives"
+   ],
+   "answer": 2,
+   "topic": "ids_tuning",
+   "twin": "Same question in 2023 (\"filtering\") and 2024 (\"tuning\"), same answer.",
+   "twins": [
+    "H23-39"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-17",
+   "num": 17,
+   "question": "What type of IDPS is most likely to detect malware containing a zero-day exploit?",
+   "options": [
+    "Automated response IDPS",
+    "Signature-based IDPS",
+    "Network-based IDPS",
+    "Anomaly-based IDPS"
+   ],
+   "answer": 3,
+   "topic": "anomaly",
+   "twin": "Same concept in 2023 and 2024: anomaly-based detection of zero-days.",
+   "twins": [
+    "H23-19"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-18",
+   "num": 18,
+   "question": "What is the least complex adversary tripwire type IDPS?",
+   "options": [
+    "Honeynet",
+    "Honeytoken",
+    "Honeypot",
+    "Honeytrap"
+   ],
+   "answer": 1,
+   "topic": "idps",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-19",
+   "num": 19,
+   "question": "What type of IDPS presents a single pane of glass view for alert triage and management and automates response actions?",
+   "options": [
+    "HIDS",
+    "SIEM",
+    "SOAR",
+    "NIDS"
+   ],
+   "answer": 2,
+   "topic": "tools",
+   "twin": "SOAR is the answer in all three recent exams.",
+   "twins": [
+    "H23-45",
+    "H25-12"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-20",
+   "num": 20,
+   "question": "Which IOCs can typically be used for cross-pivoting when analysing malicious network infrastructure?",
+   "options": [
+    "TTPs, File hashes and Regular expressions",
+    "IDS rules, File hashes and DLLs",
+    "Domain names, IP addresses and SSL certificates",
+    "Tools, Malware artefacts and TTPs"
+   ],
+   "answer": 2,
+   "topic": "indicators",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-21",
+   "num": 21,
+   "question": "What is the purpose of threat intelligence forecasting?",
+   "options": [
+    "Getting ahead of the attack lifecycle",
+    "Input to the root cause analysis",
+    "Getting ahead of the indicator life cycle",
+    "Responding after the point of compromise"
+   ],
+   "answer": 0,
+   "topic": "ti",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-22",
+   "num": 22,
+   "question": "Which of these is typically a host-based indicator?",
+   "options": [
+    "Malware artefacts",
+    "Communication protocol",
+    "Domain name",
+    "Hosting provider"
+   ],
+   "answer": 0,
+   "topic": "indicators",
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-23",
+   "num": 23,
+   "question": "What is the most important step in the threat intelligence cycle?",
+   "options": [
+    "Collection",
+    "Analysis and production",
+    "Dissemination",
+    "Planning and direction"
+   ],
+   "answer": 3,
+   "topic": "ti",
+   "twin": "Identical question in 2023 and 2024.",
+   "twins": [
+    "H23-20"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-24",
+   "num": 24,
+   "question": "What is an example of CSIRT reactive services?",
+   "options": [
+    "Intrusion detection services",
+    "Technology watch",
+    "Vulnerability handling",
+    "Security audit or assessments"
+   ],
+   "answer": 2,
+   "topic": "services",
+   "twin": "Same question in 2023 and 2024: which is a reactive service.",
+   "twins": [
+    "H23-11"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H24-25",
+   "num": 25,
+   "question": "Which one of these claims related to legal frameworks for CSIRT information sharing is true?",
+   "options": [
+    "IP addresses are not considered personal data according to GDPR",
+    "The NIS2 directive gives a stronger legal provision for CSIRT information sharing than GDPR",
+    "GDPR is not applicable to CSIRT information sharing",
+    "GDPR does not allow CSIRTs to share information containing personal data"
+   ],
+   "answer": 1,
+   "topic": "legal",
+   "twin": "Same stem in 2023 and 2024, but different options and a different correct claim. Read the options.",
+   "twins": [
+    "H23-33"
+   ],
+   "set": "official",
+   "group": "H24",
+   "kind": "official"
+  },
+  {
+   "id": "H25-1",
+   "num": 1,
+   "question": "What comes second of these actions in the NIST incident response lifecycle",
+   "options": [
+    "Preparation",
+    "Detection and analysis",
+    "Containment, eradication and recovery",
+    "Post-incident activity"
+   ],
+   "answer": 1,
+   "topic": "lifecycle",
+   "twin": "Identical question in 2024 and 2025.",
+   "twins": [
+    "H24-1"
+   ],
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-2",
+   "num": 2,
+   "question": "The process for gaining and using cyber situational awareness follows the OODA Loop. What does OODA stand for?",
+   "options": [
+    "Outcome, Objective, Data, and Analysis",
+    "Observe, Organise, Defend, and Assess",
+    "Orient, Operate, Detect, and Analyse",
+    "Observe, Orient, Decide, and Act"
+   ],
+   "answer": 3,
+   "topic": "soc",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-3",
+   "num": 3,
+   "question": "Why is it essential for an effective SOC to have a charter and a set of authorities signed by constituency executive(s)?",
+   "options": [
+    "To determine proper ratio of analysts to endpoints (nodes)",
+    "To strictly limit the scope of the SOC's responsibilities to alert triage",
+    "To ensure the SOC can be fully outsourced to a Managed Security Services Provider (MSSP)",
+    "To advocate for needed resources and gain cooperation to execute its mission"
+   ],
+   "answer": 3,
+   "topic": "soc",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-4",
+   "num": 4,
+   "question": "What is the continually evolving, globally accessible knowledge base based on real-world adversary activity that provides a common taxonomy for offence and defence?",
+   "options": [
+    "The Diamond Model of Intrusion Analysis",
+    "The OODA Loop",
+    "MITRE ATT&CK",
+    "Lockheed Martin Cyber Kill Chain"
+   ],
+   "answer": 2,
+   "topic": "attack",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-5",
+   "num": 5,
+   "question": "When balancing data volume with data value, at what point are analysts and tools typically considered overwhelmed, resulting in the signal being lost in the noise?",
+   "options": [
+    "When the amount of data collected far exceeds the peak amount that tools and analysts can process",
+    "When only a single data type is collected",
+    "When the amount of data being collected begins to justify its total cost of ownership",
+    "When data collection focuses solely on preventative logs"
+   ],
+   "answer": 0,
+   "topic": "soc",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-6",
+   "num": 6,
+   "question": "The classical intrusion detection approach where the system characterises what normal behaviour looks like and alerts whenever it observes something that falls outside the scope of that behaviour is known as:",
+   "options": [
+    "Zero trust deployment",
+    "Indicator of Compromise (IOC) matching",
+    "Anomaly detection",
+    "Misuse or signature-based detection"
+   ],
+   "answer": 2,
+   "topic": "anomaly",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-7",
+   "num": 7,
+   "question": "When first implementing a Security, Orchestration, Automation, and Response (SOAR) capability, the SOC should typically start by identifying and automating which types of items?",
+   "options": [
+    "Functions directly tied to the SOC's annual budget review",
+    "High-reward, low-risk items that are frequently repeated in the SOC's daily and weekly incident handling process",
+    "Complex, low-frequency forensics analysis workflows",
+    "Highly critical, high-risk items that involve service interruption when performing containment"
+   ],
+   "answer": 1,
+   "topic": "tools",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-8",
+   "num": 8,
+   "question": "According to the Pyramid of Pain model, which type of indicator is the hardest for an adversary to change, meaning that defences focused here provide the highest resistance?",
+   "options": [
+    "IP addresses",
+    "Hash values",
+    "Tactics, Techniques, and Procedures (TTPs)",
+    "Tools"
+   ],
+   "answer": 2,
+   "topic": "pyramid",
+   "twin": "Asked in all three recent exams: the top of the pyramid (TTPs).",
+   "twins": [
+    "H23-25",
+    "H24-9"
+   ],
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-9",
+   "num": 9,
+   "question": "According to the 7-step Intrusion Kill Chain model, which phase immediately follows Weaponization?",
+   "options": [
+    "Command and Control",
+    "Installation",
+    "Exploitation",
+    "Delivery"
+   ],
+   "answer": 3,
+   "topic": "kc_phase",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-10",
+   "num": 10,
+   "question": "According to the Hierarchy of Needs for IR capabilities, what forms the fundamental base (lowest level) of the pyramid?",
+   "options": [
+    "Detection",
+    "Telemetry",
+    "Triage",
+    "Inventory"
+   ],
+   "answer": 3,
+   "topic": "hierarchy",
+   "twin": "Asked in all three recent exams: top (2023) vs base (2024, 2025) of the hierarchy.",
+   "twins": [
+    "H23-37",
+    "H24-15"
+   ],
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-11",
+   "num": 11,
+   "question": "The CERT/CC organisational models categorise services into Reactive, Proactive and Security Quality Management. Which service falls under the Security Quality Management category?",
+   "options": [
+    "Incident handling",
+    "Alerts and Warnings",
+    "Security Consulting",
+    "Technology Watch"
+   ],
+   "answer": 2,
+   "topic": "services",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-12",
+   "num": 12,
+   "question": "What term refers to systems that autonomously react to incidents based on preconfigured options, allowing for actions such as analysing phishing emails and blocklisting IP addresses?",
+   "options": [
+    "UEBA (User Entity Behaviour Analytics)",
+    "SOAR (Security Orchestration, Automation and Response)",
+    "EDR (Endpoint Detection and Response)",
+    "SIEM (Security Information and Event Management)"
+   ],
+   "answer": 1,
+   "topic": "tools",
+   "twin": "SOAR is the answer in all three recent exams.",
+   "twins": [
+    "H23-45",
+    "H24-19"
+   ],
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-13",
+   "num": 13,
+   "question": "In a Detection-as-Code workflow, which specific stage is responsible for determining if rules contain invalid configuration, duplicate names, or syntax errors?",
+   "options": [
+    "Deploy Changes",
+    "Review & Approve",
+    "Run Tests",
+    "Propose Changes"
+   ],
+   "answer": 2,
+   "topic": "soc",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-14",
+   "num": 14,
+   "question": "In the context of incident eradication and eviction operations, what consequece does the existence of \"technical debt\" create?",
+   "options": [
+    "It mandates the use of proprietary vendor tools",
+    "It requires immediate full domain rebuilding",
+    "It increases the risk of an unsuccessful eviction",
+    "It simplifies the post-incident recovery process"
+   ],
+   "answer": 2,
+   "topic": "containment",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-15",
+   "num": 15,
+   "question": "If a CSIRT receives highly sensitive information that cannot be effectively acted upon without significant risk to the privacy, reputation, or operations of the involved organisations, what Traffic Light Protocol (TLP) designation should be applied?",
+   "options": [
+    "TLP:AMBER",
+    "TLP:CLEAR",
+    "TLP:GREEN",
+    "TLP:RED"
+   ],
+   "answer": 3,
+   "topic": "tlp",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-16",
+   "num": 16,
+   "question": "Which advanced SOC capability involves mixing defensive monitoring and response teams with offensive operators (red teamers) in a collaborative manner to validate security controls and detection effectiveness?",
+   "options": [
+    "Breach and Attack Simulation (BAS)",
+    "Red Teaming",
+    "Purple Teaming",
+    "Digital Forensics"
+   ],
+   "answer": 2,
+   "topic": "soc",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-17",
+   "num": 17,
+   "question": "In the current cyber threat landscape which of the following is the most common high-level motivation for a threat actor along with digital espionage?",
+   "options": [
+    "Information Operations",
+    "Insider risk",
+    "Financial crime",
+    "Hacktivism"
+   ],
+   "answer": 2,
+   "topic": "actors",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-18",
+   "num": 18,
+   "question": "According to Lockheed Martin's Cyber Kill Chain model what is an example of a computed indicator?",
+   "options": [
+    "IP address",
+    "IDS rule",
+    "Domain",
+    "Email address"
+   ],
+   "answer": 1,
+   "topic": "indicators",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-19",
+   "num": 19,
+   "question": "What is the difference between Threat Hunting and traditional SOC analyst workflows?",
+   "options": [
+    "Threat Hunting uses a linear working methodology while traditional SOC analysts uses an iterative working methodology",
+    "Threat Hunting deals heavily with false positives while traditional SOC analysts deal with high fidelity alerts",
+    "Threat hunting operates on existing knowledge while traditional SOC analysts operates on new knowledge",
+    "Traditional SOC analysts have an adversary perspective while Threat Hunting has a defenders perspective"
+   ],
+   "answer": 1,
+   "topic": "hunting",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-20",
+   "num": 20,
+   "question": "What would a CVSS score of 1.0 indicate?",
+   "options": [
+    "This is a very common software security weakness",
+    "This is a zero-day vulnerability",
+    "This is a very critical vulnerability",
+    "This is a vulnerability of minor severity"
+   ],
+   "answer": 3,
+   "topic": "cvss",
+   "twin": "Mirror questions: CVSS 10.0 (2024) vs 1.0 (2025).",
+   "twins": [
+    "H24-6"
+   ],
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-21",
+   "num": 21,
+   "question": "What is the purpose of the CISA KEV (Known Exploited Vulnerabilities) Catalogue?",
+   "options": [
+    "To be used as a baseline for weakness identification",
+    "To serve as a common language and measuring stick for software security tools",
+    "To be used as a standardised description of each vulnerability or exposure",
+    "To be used as input to vulnerability management prioritisation"
+   ],
+   "answer": 3,
+   "topic": "vuln_cat",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-22",
+   "num": 22,
+   "question": "What is the purpose of performing a Post Incident Review (PIR)?",
+   "options": [
+    "To identify improvement proposals",
+    "To identify a ransom payment strategy",
+    "To make a plan to recover control of the affected systems",
+    "To perform attacker attribution"
+   ],
+   "answer": 0,
+   "topic": "soc",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-23",
+   "num": 23,
+   "question": "Which of these is an example of an incident containment action?",
+   "options": [
+    "Identify missing safeguards",
+    "Disabling compromised user accounts",
+    "IDS event analysis",
+    "Categorising and prioritising the incident"
+   ],
+   "answer": 1,
+   "topic": "containment",
+   "twin": "Mirror questions: \"not a containment step\" (2023) vs \"a containment action\" (2025).",
+   "twins": [
+    "H23-2"
+   ],
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-24",
+   "num": 24,
+   "question": "Which of these metrics would be the most relevant to report to upper management after a cyber incident?",
+   "options": [
+    "Number of IDS alerts related to the incident",
+    "Number of false positives diverting SOC personell from the incident",
+    "Cost associated with reproducing lost data",
+    "Cost associated with spending already purchased IR retainer hours"
+   ],
+   "answer": 2,
+   "topic": "metrics",
+   "twin": "Same stem in 2024 and 2025, with a different correct answer. Read the options.",
+   "twins": [
+    "H24-3"
+   ],
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "H25-25",
+   "num": 25,
+   "question": "What is the difference between an IRP (Incident Response Plan) and a Playbook?",
+   "options": [
+    "The IRP contains steps for how to analyse and triage an alert while the Playbook describes how to prioritise the alert",
+    "The IRP is different for different types of scenarios while the Playbook is an over arching document for all scenarios",
+    "The IRP contains high level incident handling processes while the Playbook specify how a specific attack scenario should be reacted to",
+    "The IRP contains the IR policy while the Playbook describes IR metrics"
+   ],
+   "answer": 2,
+   "topic": "ir_docs",
+   "set": "official",
+   "group": "H25",
+   "kind": "official"
+  },
+  {
+   "id": "K-1",
+   "num": 1,
+   "topic": "containment",
+   "question": "Which of these actions is NOT a containment, eradication or recovery action?",
+   "options": [
+    "Reporting the incident",
+    "Removing malware",
+    "Identify vulnerabilities that were exploited",
+    "Confirm that the affected systems are functioning normally"
+   ],
+   "answer": 0,
+   "why": "Reporting belongs to detection and notification. Removing malware and finding the exploited vulnerability are eradication. Confirming normal operation is recovery.",
+   "kind": "kahoot",
+   "seen": "2019 Q10, 2021 Q18",
+   "source": "Lecturer's wrap-up Kahoot, Q1 (lecturer-marked answer); also asked in 2019 Q10, 2021 Q18",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-2",
+   "num": 2,
+   "topic": "services",
+   "question": "Which of these CSIRT services is a proactive service?",
+   "options": [
+    "Vulnerability handling",
+    "Technology watch",
+    "Alerts and warnings",
+    "Artifact analysis"
+   ],
+   "answer": 1,
+   "why": "Technology watch is proactive. Vulnerability handling, alerts and warnings, and artifact analysis are reactive services (Lecture 6).",
+   "kind": "kahoot",
+   "seen": "2018 Q6, 2019 Q6, 2021 Q6",
+   "source": "Lecturer's wrap-up Kahoot, Q2 (lecturer-marked answer); also asked in 2018 Q6, 2019 Q6, 2021 Q6",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-3",
+   "num": 3,
+   "topic": "indicators",
+   "question": "What is an example of an atomic indicator?",
+   "options": [
+    "IP address",
+    "Hash value",
+    "IDS rule",
+    "Regular expression"
+   ],
+   "answer": 0,
+   "why": "Atomic indicators cannot be broken down further (IP, email address, domain). Hashes, IDS rules and regular expressions are computed indicators.",
+   "kind": "kahoot",
+   "seen": "2018 Q14, 2019 Q15, 2023 Q30, 2024 Q5",
+   "source": "Lecturer's wrap-up Kahoot, Q3 (lecturer-marked answer); also asked in 2018 Q14, 2019 Q15, 2023 Q30, 2024 Q5",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-4",
+   "num": 4,
+   "topic": "kc_phase",
+   "question": "In what phase in the intrusion kill chain model is antivirus a useful course of action?",
+   "options": [
+    "Reconnaissance",
+    "Exploitation",
+    "Installation",
+    "Command and control"
+   ],
+   "answer": 2,
+   "why": "In the Courses of Action matrix, AV is the Disrupt action in the Installation phase. In-line AV is the Disrupt action in Delivery.",
+   "kind": "kahoot",
+   "seen": "2021 Q14",
+   "source": "Lecturer's wrap-up Kahoot, Q4 (lecturer-marked answer); also asked in 2021 Q14",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-5",
+   "num": 5,
+   "topic": "definite",
+   "question": "Which of these incident indicators is an example of a definite indicator of an incident?",
+   "options": [
+    "Attack reported by a user",
+    "Notification from IDPS",
+    "Use of dormant accounts",
+    "Unusual system crashes"
+   ],
+   "answer": 2,
+   "why": "Definite: use of dormant accounts, changes to logs, hacker tools, tip-off from a partner or peer, notification by the hacker. Reported attacks and IDS/SIEM notifications are only probable. Unusual crashes are possible (Lecture 6, slides 22–24).",
+   "kind": "kahoot",
+   "seen": "2018 Q9, 2019 Q9, 2021 Q10, 2023 Q8",
+   "source": "Lecturer's wrap-up Kahoot, Q5 (lecturer-marked answer); also asked in 2018 Q9, 2019 Q9, 2021 Q10, 2023 Q8",
+   "twin": "Both \"use of dormant accounts\" (Kahoot) and \"notification by partner or peer\" (2023) are definite indicators. \"Attack reported by a user\" and \"notification from IDS\" are only probable.",
+   "twins": [
+    "H23-8"
+   ],
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-6",
+   "num": 6,
+   "topic": "hunting",
+   "question": "What is a good strategy for detecting that your network is compromised?",
+   "options": [
+    "Threat hunting",
+    "IDPS inside network",
+    "Canary files",
+    "Log analysis"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "why": "All four options were marked correct in the lecturer’s Kahoot. It is a warm-up question, not exam style.",
+   "kind": "kahoot",
+   "seen": null,
+   "source": "Lecturer's wrap-up Kahoot, Q6 (lecturer-marked answer); new question",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-7",
+   "num": 7,
+   "topic": "ti",
+   "question": "Which of these threat intelligence categories is more detailed and most useful in the short term?",
+   "options": [
+    "Strategic",
+    "Operational",
+    "Tactical",
+    "Technical"
+   ],
+   "answer": 3,
+   "why": "Short term + more detailed = Technical (IOCs, for SOC/IR staff). Short term + less detailed = Operational (attacks in progress, for defenders). Long term: Strategic (board) and Tactical (TTPs, for architects).",
+   "kind": "kahoot",
+   "seen": null,
+   "source": "Lecturer's wrap-up Kahoot, Q7 (lecturer-marked answer); new question",
+   "twin": "Same grid, two questions: more detailed + short term = Technical (SOC/IR staff, IOCs). Tactical (TTPs) goes to sysadmins and architects.",
+   "twins": [
+    "H23-10"
+   ],
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-8",
+   "num": 8,
+   "topic": "actors",
+   "question": "Which of these threat actors has the highest sophistication and resource level?",
+   "options": [
+    "Hacktivist",
+    "Crime syndicate",
+    "Nation State",
+    "Insider"
+   ],
+   "answer": 2,
+   "why": "Nation states top the threat-actor chart for sophistication, resources and commitment (Lecture 13, slide 3).",
+   "kind": "kahoot",
+   "seen": "2021 Q1, 2023 Q26",
+   "source": "Lecturer's wrap-up Kahoot, Q8 (lecturer-marked answer); also asked in 2021 Q1, 2023 Q26",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-9",
+   "num": 9,
+   "topic": "apt1",
+   "question": "Which command and control channel was most commonly used by APT1?",
+   "options": [
+    "Encoded HTML comments",
+    "Watering hole attacks",
+    "Trojanized software downloads",
+    "Steganography"
+   ],
+   "answer": 0,
+   "why": "From the APT1 case study in Lecture 11: encoded HTML comments were used as the command channel. Watering holes and trojanised downloads are delivery methods, not C2 channels.",
+   "kind": "kahoot",
+   "seen": null,
+   "source": "Lecturer's wrap-up Kahoot, Q9 (lecturer-marked answer); new question",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-10",
+   "num": 10,
+   "topic": "pyramid",
+   "question": "Which of these indicators of compromise will cause the attacker most pain when you respond to it?",
+   "options": [
+    "TTPs",
+    "Tools",
+    "Domain names",
+    "IP addresses"
+   ],
+   "answer": 0,
+   "why": "TTPs are at the top of the Pyramid of Pain (\"Tough!\"). Tools are \"Challenging\", domains \"Simple\", IP addresses \"Easy\".",
+   "kind": "kahoot",
+   "seen": "2019 Q18, 2023 Q25, 2024 Q9, 2025 Q8",
+   "source": "Lecturer's wrap-up Kahoot, Q10 (lecturer-marked answer); also asked in 2019 Q18, 2023 Q25, 2024 Q9, 2025 Q8",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-11",
+   "num": 11,
+   "topic": "lifecycle",
+   "question": "What comes first of these actions in the incident response life cycle?",
+   "options": [
+    "Preparation",
+    "Detection & Analysis",
+    "Containment, Eradication & Recovery",
+    "Post-Incident Activity"
+   ],
+   "answer": 0,
+   "why": "NIST SP 800-61 Rev. 2: Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-Incident Activity.",
+   "kind": "kahoot",
+   "seen": "2018 Q1, 2019 Q1, 2020 Q2",
+   "source": "Lecturer's wrap-up Kahoot, Q11 (lecturer-marked answer); also asked in 2018 Q1, 2019 Q1, 2020 Q2",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-12",
+   "num": 12,
+   "topic": "orgmodel",
+   "question": "Which CSIRT organizational model describes a team that serves a constituency belonging to other organizations?",
+   "options": [
+    "Internal distributed CSIRT",
+    "Internal centralized CSIRT",
+    "Internal combined distributed and centralized CSIRT",
+    "Coordinating CSIRT"
+   ],
+   "answer": 3,
+   "why": "A coordinating CSIRT serves other organisations. The three \"internal\" models serve their own organisation.",
+   "kind": "kahoot",
+   "seen": "2019 Q5",
+   "source": "Lecturer's wrap-up Kahoot, Q12 (lecturer-marked answer); also asked in 2019 Q5",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-13",
+   "num": 13,
+   "topic": "vuln_cat",
+   "question": "What list maintained by MITRE describes common software security weakness types?",
+   "options": [
+    "CWE",
+    "CVSS",
+    "CVS",
+    "CVE"
+   ],
+   "answer": 0,
+   "why": "CWE = weakness *types*. CVE = specific vulnerabilities (also MITRE). CVSS = severity scoring (FIRST).",
+   "kind": "kahoot",
+   "seen": "2019 Q7",
+   "source": "Lecturer's wrap-up Kahoot, Q13 (lecturer-marked answer); also asked in 2019 Q7",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-14",
+   "num": 14,
+   "topic": "idps",
+   "question": "Which tool is used for monitoring files for unauthorized access?",
+   "options": [
+    "Signature-based NIDPS",
+    "Anomaly-based NIDPS",
+    "Honeytokens",
+    "Network-based IDPS"
+   ],
+   "answer": 2,
+   "why": "Unauthorised ACCESS → honeytokens: decoy files nobody should touch, so any access raises an alarm. Contrast 2023 Q9: unexpected CHANGES to files → HIDPS (file-integrity monitoring).",
+   "kind": "kahoot",
+   "seen": "2019 Q11",
+   "source": "Lecturer's wrap-up Kahoot, Q14 (lecturer-marked answer); also asked in 2019 Q11",
+   "twin": "Trap pair: files ACCESSED without authorisation → honeytokens (Kahoot Q14, 2019 Q11); files or directories CHANGED unexpectedly → HIDPS (2023 Q9).",
+   "twins": [
+    "H23-9"
+   ],
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-15",
+   "num": 15,
+   "topic": "hierarchy",
+   "question": "What is at the base of the hierarchy of needs for IR?",
+   "options": [
+    "Inventory",
+    "Telemetry",
+    "Detection",
+    "Triage"
+   ],
+   "answer": 0,
+   "why": "Inventory (\"Can you name the assets you are defending?\") is the base. Then Telemetry, Detection, Triage, and so on upwards.",
+   "kind": "kahoot",
+   "seen": "2024 Q15, 2025 Q10",
+   "source": "Lecturer's wrap-up Kahoot, Q15 (lecturer-marked answer); also asked in 2024 Q15, 2025 Q10",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-16",
+   "num": 16,
+   "topic": "ransom_prep",
+   "question": "What is the most important step you can do to prepare to respond to a ransomware incident?",
+   "options": [
+    "Coordinating with Internet Service Provider",
+    "User awareness programs",
+    "Use antivirus software",
+    "Maintain functional backups"
+   ],
+   "answer": 3,
+   "why": "Functional (tested) backups. Coordinating with the ISP is the DDoS answer.",
+   "kind": "kahoot",
+   "seen": "2019 Q13, 2020 Q5, 2023 Q36",
+   "source": "Lecturer's wrap-up Kahoot, Q16 (lecturer-marked answer); also asked in 2019 Q13, 2020 Q5, 2023 Q36",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-17",
+   "num": 17,
+   "topic": "pdns",
+   "question": "How can passive DNS be used in incident response?",
+   "options": [
+    "Discover associations among threat actors, track and block their activity",
+    "For sharing of indicators between CSIRTs to implement better IDS signatures",
+    "Anonymizing of IP addresses before uploading samples to Virus Total",
+    "As a sandbox for dynamic malware analysis"
+   ],
+   "answer": 0,
+   "why": "Passive DNS reveals infrastructure relationships, such as domains sharing name servers or IPs, so you can link and track actors. Sharing indicators is MISP.",
+   "kind": "kahoot",
+   "seen": "2019 Q14, 2020 Q6, 2021 Q12, 2023 Q22",
+   "source": "Lecturer's wrap-up Kahoot, Q17 (lecturer-marked answer); also asked in 2019 Q14, 2020 Q6, 2021 Q12, 2023 Q22",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-18",
+   "num": 18,
+   "topic": "kc_analysis",
+   "question": "What is the goal for the defender when using the cyber kill chain model?",
+   "options": [
+    "Stop the intrusion further down the kill chain",
+    "Implement courses of action right of hack",
+    "Move the detection and analysis up the kill chain",
+    "Stop the intrusion left of hack"
+   ],
+   "answer": 2,
+   "why": "The paper’s wording: move detection and analysis UP the kill chain (earlier). Note \"stop the intrusion left of hack\" is marked wrong: the key uses the paper’s own phrasing.",
+   "kind": "kahoot",
+   "seen": "2019 Q20",
+   "source": "Lecturer's wrap-up Kahoot, Q18 (lecturer-marked answer); also asked in 2019 Q20",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-19",
+   "num": 19,
+   "topic": "attack",
+   "question": "What is the distinction between an ATT&CK technique and an IOC?",
+   "options": [
+    "Many ATT&CK techniques are legitimate system functions, while IOCs are not",
+    "ATT&CK techniques cannot be used as input to intrusion detection signatures",
+    "IOCs have less utility for defenders",
+    "IOCs are less dependent on specific malware or hacker tools"
+   ],
+   "answer": 0,
+   "why": "Many techniques abuse legitimate functions (e.g. PowerShell), so they are behaviours rather than artefacts. IOCs are specific artefacts.",
+   "kind": "kahoot",
+   "seen": "2020 Q9, 2024 Q12",
+   "source": "Lecturer's wrap-up Kahoot, Q19 (lecturer-marked answer); also asked in 2020 Q9, 2024 Q12",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "K-20",
+   "num": 20,
+   "topic": "dettect",
+   "question": "What is DETT&CT?",
+   "options": [
+    "An update to ATT&CK, developed by MITRE",
+    "A framework assisting blue teams to map their detection coverage to ATT&CK",
+    "A scoring system for implementation of ATT&CK IDS signatures",
+    "The red team version of ATT&CK"
+   ],
+   "answer": 1,
+   "why": "DETT&CT helps blue teams map and score their data sources and detection coverage against ATT&CK.",
+   "kind": "kahoot",
+   "seen": "2020 Q10, 2021 Q40, 2023 Q1",
+   "source": "Lecturer's wrap-up Kahoot, Q20 (lecturer-marked answer); also asked in 2020 Q10, 2021 Q40, 2023 Q1",
+   "set": "kahoot",
+   "group": "K"
+  },
+  {
+   "id": "O18-6",
+   "num": 6,
+   "year": 2018,
+   "topic": "services",
+   "question": "Which of these CSIRT services is a proactive service?",
+   "options": [
+    "Technology watch",
+    "Vulnerability handling",
+    "Artifact handling",
+    "Incident handling"
+   ],
+   "answer": 0,
+   "kind": "older",
+   "source": "2018 exam Q6. Answer confirmed by the identical question in the Kahoot Q2",
+   "why": "Technology watch is proactive. Vulnerability handling, alerts and warnings, and artifact analysis are reactive services (Lecture 6).",
+   "conf": "kahoot",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O19-6",
+   "num": 6,
+   "year": 2019,
+   "topic": "services",
+   "question": "Which of these CSIRT services is a proactive service?",
+   "options": [
+    "Incident handling",
+    "Vulnerability handling",
+    "Technology watch",
+    "Artifact handling"
+   ],
+   "answer": 2,
+   "kind": "older",
+   "source": "2019 exam Q6. Answer confirmed by the identical question in the Kahoot Q2",
+   "why": "Technology watch is proactive. Vulnerability handling, alerts and warnings, and artifact analysis are reactive services (Lecture 6).",
+   "conf": "kahoot",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O19-9",
+   "num": 9,
+   "year": 2019,
+   "topic": "definite",
+   "question": "Which of these incident indicators is an example of a definite indicator of an actual incident?",
+   "options": [
+    "Notification from IDS",
+    "Presence of unfamiliar files",
+    "Unusual system crashes",
+    "Use of dormant accounts"
+   ],
+   "answer": 3,
+   "kind": "older",
+   "source": "2019 exam Q9. Answer confirmed by the identical question in the Kahoot Q5",
+   "why": "Definite: use of dormant accounts, changes to logs, hacker tools, tip-off from a partner or peer, notification by the hacker. Reported attacks and IDS/SIEM notifications are only probable. Unusual crashes are possible (Lecture 6, slides 22–24).",
+   "conf": "kahoot",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O19-14",
+   "num": 14,
+   "year": 2019,
+   "topic": "pdns",
+   "question": "How can passive DNS be used in incident response?",
+   "options": [
+    "Discover associations among threat actors and track and block their activity",
+    "For sharing of indicators between CSIRTs to implement better IDS signatures",
+    "Anonymizing of IP addresses before uploading samples to Virus Total",
+    "As a sandbox for dynamic malware analysis"
+   ],
+   "answer": 0,
+   "kind": "older",
+   "source": "2019 exam Q14. Answer confirmed by the identical question in the Kahoot Q17",
+   "why": "Passive DNS reveals infrastructure relationships, such as domains sharing name servers or IPs, so you can link and track actors. Sharing indicators is MISP.",
+   "conf": "kahoot",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O20-5",
+   "num": 5,
+   "year": 2020,
+   "topic": "ransom_prep",
+   "question": "What is the most important step you can do to prepare to respond to a ransomware incident?",
+   "options": [
+    "Coordinating with Internet Service Provider",
+    "User awareness programs",
+    "Maintain functional offline backups",
+    "Use antivirus software"
+   ],
+   "answer": 2,
+   "kind": "older",
+   "source": "2020 exam Q5. Answer confirmed by the identical question in the Kahoot Q16",
+   "why": "Functional (tested) backups. Coordinating with the ISP is the DDoS answer.",
+   "conf": "kahoot",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O20-9",
+   "num": 9,
+   "year": 2020,
+   "topic": "attack",
+   "question": "What is the distinction between an ATT&CK technique and an IOC?",
+   "options": [
+    "Many of the ATT&CK techniques described are legitimate system functions, while IOCs are typically associated with adversary actions",
+    "ATT&CK techniques cannot be used as input to intrusion detection signatures",
+    "IOCs have less utility for defenders",
+    "IOCs are less dependent on specific malware or hacker tools"
+   ],
+   "answer": 0,
+   "kind": "older",
+   "source": "2020 exam Q9. Answer confirmed by the identical question in the Kahoot Q19",
+   "why": "Many techniques abuse legitimate functions (e.g. PowerShell), so they are behaviours rather than artefacts. IOCs are specific artefacts.",
+   "conf": "kahoot",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O20-10",
+   "num": 10,
+   "year": 2020,
+   "topic": "dettect",
+   "question": "What is DETT&CT?",
+   "options": [
+    "An update to ATT&CK, developed by MITRE",
+    "A framework assisting blue teams to map their detection coverage to ATT&CK techniques and tactics",
+    "A scoring system for implementation of ATT&CK IDS signatures",
+    "The red team version of ATT&CK"
+   ],
+   "answer": 1,
+   "kind": "older",
+   "source": "2020 exam Q10. Answer confirmed by the identical question in the Kahoot Q20",
+   "why": "DETT&CT helps blue teams map and score their data sources and detection coverage against ATT&CK.",
+   "conf": "kahoot",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O21-23",
+   "num": 23,
+   "year": 2021,
+   "topic": "ddos",
+   "question": "Who should be on top of the list of who to communicate with in a DDoS incident?",
+   "options": [
+    "Internet Service Provider",
+    "Other incident response teams",
+    "Law enforcement agencies",
+    "Customers, constituents and media"
+   ],
+   "answer": 0,
+   "kind": "older",
+   "source": "2021 exam Q23. Answer confirmed by the identical question in the official 2023 exam Q4",
+   "why": null,
+   "conf": "official",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O21-32",
+   "num": 32,
+   "year": 2021,
+   "topic": "dwell",
+   "question": "What does “dwell time” refer to?",
+   "options": [
+    "The average amount of time it takes for an incident handler to resolve an incident",
+    "The average amount of time an attacker spends in the reconnaissance phase before getting initial access to a system",
+    "The average amount of time an IoT device is part of a DDoS botnet before it gets cleaned up",
+    "The average amount of time an APT threat actor spends inside a system before they get detected by incident responders"
+   ],
+   "answer": 3,
+   "kind": "older",
+   "source": "2021 exam Q32. Answer confirmed by the identical question in the official 2023 exam Q14",
+   "why": null,
+   "conf": "official",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O18-9",
+   "num": 9,
+   "year": 2018,
+   "topic": "definite",
+   "question": "Which of these incident indicators is an example of a definite indicator of an actual incident?",
+   "options": [
+    "Notification from IDS",
+    "Presence of unfamiliar files",
+    "Unusual system crashes",
+    "Notification by partner or peer"
+   ],
+   "answer": 3,
+   "kind": "older",
+   "source": "2018 exam Q9. Answer from the slides: Lecture 6 slide 24 lists \"notification by partner or peer\" as a definite indicator; the other options are probable or possible (slides 22–23)",
+   "why": null,
+   "conf": "slide",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O21-10",
+   "num": 10,
+   "year": 2021,
+   "topic": "definite",
+   "question": "Which of these incident indicators is an example of a definite indicator of an actual incident?",
+   "options": [
+    "Notification from IDS",
+    "Presence of unfamiliar files",
+    "Unusual system crashes",
+    "Presence of hacker tools"
+   ],
+   "answer": 3,
+   "kind": "older",
+   "source": "2021 exam Q10. Answer from the slides: Lecture 6 slide 24 lists \"presence of hacker tools\" as a definite indicator; the other options are probable or possible (slides 22–23)",
+   "why": null,
+   "conf": "slide",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O21-6",
+   "num": 6,
+   "year": 2021,
+   "topic": "services",
+   "question": "Which of these CSIRT services is a proactive service?",
+   "options": [
+    "Incident handling",
+    "Vulnerability handling",
+    "Intrusion detection",
+    "Artifact handling"
+   ],
+   "answer": 2,
+   "kind": "older",
+   "source": "2021 exam Q6. Answer from the slides: Lecture 6 slide 16 lists Intrusion Detection Services under CSIRT proactive services; incident, vulnerability and artifact handling are reactive",
+   "why": null,
+   "conf": "slide",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "id": "O18-14",
+   "num": 14,
+   "year": 2018,
+   "topic": "indicators",
+   "question": "What is an example of an atomic indicator?",
+   "options": [
+    "Hash value",
+    "IDS rule",
+    "Regular expression",
+    "Domain name"
+   ],
+   "answer": 3,
+   "kind": "older",
+   "source": "2018 exam Q14. Answer from the slides: Lecture 9 slide 17: atomic indicators are IP addresses, email addresses, domains; hashes, regexes and IDS rules are computed",
+   "why": null,
+   "conf": "slide",
+   "set": "older",
+   "group": "O"
+  },
+  {
+   "ref": "H25-1",
+   "kind": "repeat",
+   "source": "Official answer key, 2025 exam Q1",
+   "id": "P26-1",
+   "num": 1,
+   "topic": "lifecycle",
+   "question": "What comes second of these actions in the NIST incident response lifecycle",
+   "options": [
+    "Preparation",
+    "Detection and analysis",
+    "Containment, eradication and recovery",
+    "Post-incident activity"
+   ],
+   "answer": 1,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "variant",
+   "topic": "tlp",
+   "question": "Which TLP label should be used for information that carries minimal or no foreseeable risk of misuse and may be shared without restriction?",
+   "options": [
+    "TLP:WHITE",
+    "TLP:GREEN",
+    "TLP:CLEAR",
+    "TLP:AMBER"
+   ],
+   "answer": 2,
+   "source": "Lecture 8, slide 35–36 (TLP 2.0 table, FIRST)",
+   "why": "TLP 2.0 (authoritative since August 2022) replaced TLP:WHITE with TLP:CLEAR. TLP:GREEN is limited to the community and not for publicly accessible channels.",
+   "id": "P26-2",
+   "num": 2,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H24-2",
+   "kind": "repeat",
+   "source": "Official answer key, 2024 exam Q2",
+   "id": "P26-3",
+   "num": 3,
+   "topic": "csirt_setup",
+   "question": "What is the first and most important step that CERT/CC recommends when starting the process of implementing a CSIRT?",
+   "options": [
+    "Determine the CSIRT strategic plan",
+    "Design the CSIRT vision",
+    "Gather relevant information",
+    "Obtain management support and buy-in"
+   ],
+   "answer": 3,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "variant",
+   "topic": "mandiant",
+   "question": "Which stage comes directly after \"Initial Compromise\" in the Mandiant cyber attack life cycle?",
+   "options": [
+    "Escalate Privileges",
+    "Establish Foothold",
+    "Internal Reconnaissance",
+    "Move Laterally"
+   ],
+   "answer": 1,
+   "source": "Lecture 9, slide 11 (The Cyber Attack Life Cycle)",
+   "why": "Order: Initial Recon, Initial Compromise, Establish Foothold, then the loop of Escalate Privileges, Internal Reconnaissance, Move Laterally and Maintain Presence, and finally Complete Mission.",
+   "id": "P26-4",
+   "num": 4,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H24-5",
+   "kind": "repeat",
+   "source": "Official answer key, 2024 exam Q5",
+   "id": "P26-5",
+   "num": 5,
+   "topic": "indicators",
+   "question": "What is an example of an atomic indicator?",
+   "options": [
+    "File hash",
+    "IP address",
+    "Regular expression",
+    "IDS rule"
+   ],
+   "answer": 1,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "id": "P26-6b",
+   "num": 6,
+   "kind": "new",
+   "topic": "ioc_sharing",
+   "question": "What is OpenIOC?",
+   "options": [
+    "A malware information sharing platform developed by the Belgian Defence",
+    "An extensible XML schema developed by Mandiant for describing indicators of compromise",
+    "A transport standard for indicator exchange developed by US-CERT and MITRE",
+    "A scoring system for vulnerability severity maintained by FIRST"
+   ],
+   "answer": 1,
+   "source": "Lecture 13, slide 48; Lecture 10, slide 15 (Sharing indicators of compromise)",
+   "why": "OpenIOC = Mandiant’s extensible XML schema. MISP = Belgian Defence (used by NATO NCIRC). STIX/TAXII = US-CERT and MITRE. CVSS = FIRST. The 2024 Q14 distractor \"an extensible XML schema developed by Mandiant\" describes OpenIOC.",
+   "ref": null,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H25-20",
+   "kind": "repeat",
+   "source": "Official answer key, 2025 exam Q20",
+   "id": "P26-7",
+   "num": 7,
+   "topic": "cvss",
+   "question": "What would a CVSS score of 1.0 indicate?",
+   "options": [
+    "This is a very common software security weakness",
+    "This is a zero-day vulnerability",
+    "This is a very critical vulnerability",
+    "This is a vulnerability of minor severity"
+   ],
+   "answer": 3,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "variant",
+   "topic": "kc_phase",
+   "question": "In the Courses of Action matrix of the intrusion kill chain, which is an example of a \"Deny\" action in the Delivery phase?",
+   "options": [
+    "Patch",
+    "Proxy filter",
+    "Tarpit",
+    "DNS redirect"
+   ],
+   "answer": 1,
+   "source": "Lecture 9, slide 16 (Courses of Action Examples, Hutchins et al.)",
+   "why": "Delivery row: Detect = vigilant user, Deny = proxy filter, Disrupt = in-line AV, Degrade = queuing. Patch denies Exploitation; tarpit (Degrade) and DNS redirect (Deceive) belong to C2.",
+   "id": "P26-8",
+   "num": 8,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H25-8",
+   "kind": "repeat",
+   "source": "Official answer key, 2025 exam Q8",
+   "id": "P26-9",
+   "num": 9,
+   "topic": "pyramid",
+   "question": "According to the Pyramid of Pain model, which type of indicator is the hardest for an adversary to change, meaning that defences focused here provide the highest resistance?",
+   "options": [
+    "IP addresses",
+    "Hash values",
+    "Tactics, Techniques, and Procedures (TTPs)",
+    "Tools"
+   ],
+   "answer": 2,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "variant",
+   "topic": "ti",
+   "question": "Who are the main consumers of strategic threat intelligence?",
+   "options": [
+    "SOC/IR staff",
+    "Defenders",
+    "Sysadmins and architects",
+    "Management and the board"
+   ],
+   "answer": 3,
+   "source": "Lecture 9, slide 6 (Threat Intelligence Categories)",
+   "why": "Strategic: high-level, long-term, for management and the board. Tactical (TTPs): sysadmins and architects. Operational (ongoing attacks): defenders. Technical (IOCs): SOC/IR staff.",
+   "id": "P26-10",
+   "num": 10,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H25-10",
+   "kind": "repeat",
+   "source": "Official answer key, 2025 exam Q10",
+   "id": "P26-11",
+   "num": 11,
+   "topic": "hierarchy",
+   "question": "According to the Hierarchy of Needs for IR capabilities, what forms the fundamental base (lowest level) of the pyramid?",
+   "options": [
+    "Detection",
+    "Telemetry",
+    "Triage",
+    "Inventory"
+   ],
+   "answer": 3,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "id": "P26-12b",
+   "num": 12,
+   "kind": "new",
+   "topic": "ir_planning",
+   "question": "When planning an IR exercise, which phase does the course say the organisation must set aside enough time and resources for, even if the planning is outsourced?",
+   "options": [
+    "Preparation",
+    "Implementation",
+    "Evaluation",
+    "Hotwash"
+   ],
+   "answer": 0,
+   "source": "Lecture 13, slide 9 (How to plan an IR Exercise)",
+   "why": "The exercise cycle is Preparation → Implementation → Evaluation. Planning is like managing a small project, and exercise objectives should reflect genuine, existing needs.",
+   "ref": null,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H25-12",
+   "kind": "repeat",
+   "source": "Official answer key, 2025 exam Q12",
+   "id": "P26-13",
+   "num": 13,
+   "topic": "tools",
+   "question": "What term refers to systems that autonomously react to incidents based on preconfigured options, allowing for actions such as analysing phishing emails and blocklisting IP addresses?",
+   "options": [
+    "UEBA (User Entity Behaviour Analytics)",
+    "SOAR (Security Orchestration, Automation and Response)",
+    "EDR (Endpoint Detection and Response)",
+    "SIEM (Security Information and Event Management)"
+   ],
+   "answer": 1,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "variant",
+   "topic": "indicators",
+   "question": "According to Hutchins et al., what is a behavioral indicator?",
+   "options": [
+    "An indicator that cannot be broken down into smaller parts and retain its meaning",
+    "A value derived from incident data, such as a hash value or regular expression",
+    "A collection of computed and atomic indicators",
+    "An anomaly score produced by a UEBA system"
+   ],
+   "answer": 2,
+   "source": "Lecture 9, slide 17 (Indicators)",
+   "why": "Atomic = cannot be broken down (IP, email address, domain). Computed = derived from incident data (hash, regex, IDS rule). Behavioral = collections of computed and atomic indicators.",
+   "id": "P26-14",
+   "num": 14,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H25-23",
+   "kind": "repeat",
+   "source": "Official answer key, 2025 exam Q23",
+   "id": "P26-15",
+   "num": 15,
+   "topic": "containment",
+   "question": "Which of these is an example of an incident containment action?",
+   "options": [
+    "Identify missing safeguards",
+    "Disabling compromised user accounts",
+    "IDS event analysis",
+    "Categorising and prioritising the incident"
+   ],
+   "answer": 1,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "new",
+   "topic": "mtrends26",
+   "question": "How did the global median dwell time change from 2024 to 2025, according to M-Trends 2026?",
+   "options": [
+    "It decreased from 14 to 11 days",
+    "It stayed at 11 days",
+    "It increased from 11 to 14 days",
+    "It fell below 7 days for the first time"
+   ],
+   "answer": 2,
+   "source": "Lecture 1, slide 14; M-Trends 2026 report",
+   "why": "Median dwell time rose to 14 days from 11, driven largely by long-term espionage and DPRK IT worker operations. Internally detected incidents stayed at 9 days.",
+   "id": "P26-16",
+   "num": 16,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "variant",
+   "topic": "hunting",
+   "question": "Which mindset is a foundation of threat hunting?",
+   "options": [
+    "Assume breach: adversaries have (or had) access that is previously unknown",
+    "Wait for high-fidelity alerts before starting an investigation",
+    "Only search for known IOCs from threat intelligence feeds",
+    "Trust security controls unless they raise an alert"
+   ],
+   "answer": 0,
+   "source": "Lecture 10, slide 23 (Threat Hunting Foundations)",
+   "why": "The mindset is assume breach, look for unknowns, and deductive reasoning. The method is to follow a process, be proactive and work methodically.",
+   "id": "P26-17",
+   "num": 17,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H24-14",
+   "kind": "repeat",
+   "source": "Official answer key, 2024 exam Q14",
+   "id": "P26-18",
+   "num": 18,
+   "topic": "ioc_sharing",
+   "question": "What is STIX/TAXII?",
+   "options": [
+    "A malware sharing platform",
+    "A tool to perform campaign analysis using the cyber kill chain model",
+    "An extensible XML schema developed by Mandiant",
+    "An industry standard for sharing IOCs"
+   ],
+   "answer": 3,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "new",
+   "topic": "case26",
+   "question": "In the December 2025 cyber operations against Polish energy infrastructure, CERT Polska found that the attack infrastructure overlapped with which publicly known activity cluster?",
+   "options": [
+    "Sandworm",
+    "APT1 (Comment Crew)",
+    "Berserk Bear / Dragonfly (\"Static Tundra\")",
+    "Lazarus Group"
+   ],
+   "answer": 2,
+   "source": "Lecture 11, slides 28–29 (CERT.PL energy sector incident report)",
+   "why": "CERT.PL found a high degree of overlap with the cluster known as Static Tundra (Cisco), Berserk Bear (CrowdStrike), Ghost Blizzard (Microsoft) and Dragonfly (Symantec).",
+   "id": "P26-19",
+   "num": 19,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "repeat",
+   "topic": "services",
+   "question": "Which of these is a CSIRT proactive service?",
+   "options": [
+    "Incident handling",
+    "Vulnerability handling",
+    "Technology watch",
+    "Artifact handling"
+   ],
+   "answer": 2,
+   "source": "Same question as the lecturer's Kahoot Q2 and the 2018/2019 exams (answer confirmed by the Kahoot); distractors written by Claude",
+   "why": "Technology watch, announcements and intrusion detection services are proactive. Incident, vulnerability and artifact handling are reactive.",
+   "id": "P26-20",
+   "num": 20,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H24-23",
+   "kind": "repeat",
+   "source": "Official answer key, 2024 exam Q23",
+   "id": "P26-21",
+   "num": 21,
+   "topic": "ti",
+   "question": "What is the most important step in the threat intelligence cycle?",
+   "options": [
+    "Collection",
+    "Analysis and production",
+    "Dissemination",
+    "Planning and direction"
+   ],
+   "answer": 3,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "id": "P26-22b",
+   "num": 22,
+   "kind": "variant",
+   "topic": "definite",
+   "question": "Which of these is a probable (not a definite) indicator of an incident?",
+   "options": [
+    "Use of dormant accounts",
+    "Notification from IDS or SIEM",
+    "Changes to logs",
+    "Presence of unfamiliar files"
+   ],
+   "answer": 1,
+   "source": "Lecture 6, slides 22–24 (possible / probable / definite indicators); Lecture 13, slide 23",
+   "why": "Probable: activity at unexpected times, unexpected new accounts, reported attacks, IDS/SIEM notifications. Definite: dormant accounts used, logs changed, hacker tools, partner/peer tip-off, notice from the attacker. Possible: unfamiliar files, unknown programs, unusual resource use, unusual crashes.",
+   "ref": null,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "id": "P26-23b",
+   "num": 23,
+   "kind": "new",
+   "topic": "tools",
+   "question": "According to 11 Strategies of a World-Class Cybersecurity Operations Center, UEBA can be defined by its attributes in three pillars. Which?",
+   "options": [
+    "Users, entities and behaviours",
+    "Use cases, data sources and analytics",
+    "Detection, triage and response",
+    "Collection, correlation and alerting"
+   ],
+   "answer": 1,
+   "source": "Lecture 13, slide 29 (UEBA; 11 Strategies, Strategy 8, p. 263)",
+   "why": "The three pillars are use cases, data sources and analytics. Compared with a traditional SIEM, UEBA focuses more on internal users and threats. Use cases include insiders, data loss, alert prioritisation, peer grouping and spotting lateral movement.",
+   "ref": null,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "id": "P26-24b",
+   "num": 24,
+   "kind": "repeat",
+   "topic": "idps",
+   "question": "Which tool is used for monitoring files for unauthorized access?",
+   "options": [
+    "Signature-based NIDPS",
+    "Anomaly-based NIDPS",
+    "Honeytokens",
+    "Network-based IDPS"
+   ],
+   "answer": 2,
+   "source": "Lecturer's wrap-up Kahoot Q14 and 2019 exam Q11 (lecturer-marked answer)",
+   "why": "Unauthorised ACCESS → honeytokens: decoy files nobody should touch, so any access raises an alarm. Contrast 2023 Q9: unexpected CHANGES to files → HIDPS (file-integrity monitoring).",
+   "twin": "Trap pair: files accessed without authorisation → honeytokens (this question); files or directories CHANGED unexpectedly → HIDPS (2023 Q9).",
+   "twins": [
+    "H23-9"
+   ],
+   "ref": null,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "ref": "H24-17",
+   "kind": "repeat",
+   "source": "Official answer key, 2024 exam Q17",
+   "id": "P26-25",
+   "num": 25,
+   "topic": "anomaly",
+   "question": "What type of IDPS is most likely to detect malware containing a zero-day exploit?",
+   "options": [
+    "Automated response IDPS",
+    "Signature-based IDPS",
+    "Network-based IDPS",
+    "Anomaly-based IDPS"
+   ],
+   "answer": 3,
+   "set": "predicted",
+   "group": "P26"
+  }
+ ],
+ "retired": [
+  {
+   "kind": "new",
+   "topic": "mtrends26",
+   "question": "According to Mandiant M-Trends 2026, what was the most common initial infection vector in 2025 investigations?",
+   "options": [
+    "Email phishing",
+    "Stolen credentials",
+    "Exploits",
+    "Voice phishing"
+   ],
+   "answer": 2,
+   "source": "Lecture 1, slide 11; M-Trends 2026 report",
+   "why": "Exploits were 32% of identified initial infection vectors, the most common vector for a sixth consecutive year.",
+   "id": "P26-6",
+   "num": 6,
+   "retired": true,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "new",
+   "topic": "mtrends26",
+   "question": "According to M-Trends 2026, which initial infection vector became more common than email phishing in 2025?",
+   "options": [
+    "Voice phishing",
+    "Third-party compromise",
+    "Removable media",
+    "None. Email phishing was still the second most common vector"
+   ],
+   "answer": 0,
+   "source": "Lecture 1, slides 11–12; M-Trends 2026 report",
+   "why": "Voice phishing rose to second place at 11%, while email phishing fell to 6% (from 22% in 2022, 17% in 2023 and 14% in 2024). Third-party compromise was 5%.",
+   "id": "P26-12",
+   "num": 12,
+   "retired": true,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "variant",
+   "topic": "tools",
+   "question": "What does the acronym XDR stand for?",
+   "options": [
+    "Extended Detection and Response",
+    "External Detection and Remediation",
+    "Cross-Domain Recovery",
+    "Extended Data Retention"
+   ],
+   "answer": 0,
+   "source": "Lecture 6, slide 17 (Detection & Response acronyms)",
+   "why": "XDR is Extended Detection and Response, and MXDR is managed XDR. Related terms are EDR (endpoint), NDR (network) and MDR (managed).",
+   "id": "P26-22",
+   "num": 22,
+   "retired": true,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "new",
+   "topic": "attack",
+   "question": "What are MITRE ATT&CK \"Detection Strategies\"?",
+   "options": [
+    "Lists of IOCs associated with each threat group",
+    "High-level approaches for detecting specific adversary techniques that organise platform-specific analytics",
+    "Adversary emulation plans for red teams",
+    "Mappings from CVEs to the mitigations that patch them"
+   ],
+   "answer": 1,
+   "source": "Lecture 11, slide 31 (MITRE ATT&CK Detection Strategies)",
+   "why": "Introduced in ATT&CK v18 (October 2025), Detection Strategies replaced the old free-text detection notes. Each one groups platform-specific Analytics into a method for detecting a technique.",
+   "id": "P26-23",
+   "num": 23,
+   "retired": true,
+   "set": "predicted",
+   "group": "P26"
+  },
+  {
+   "kind": "variant",
+   "topic": "containment",
+   "question": "After evicting an APT that had compromised the entire domain, what does the course stress as essential?",
+   "options": [
+    "Paying the ransom to receive the decryption key",
+    "Visibility: monitor the environment and look for signs of re-compromise",
+    "Publishing the attribution before the rebuild is complete",
+    "Restoring the original environment exactly as it was"
+   ],
+   "answer": 1,
+   "source": "Lecture 11, slide 32 (Eradication and Recovery: APT eviction)",
+   "why": "Rebuild the environment to be more defendable (PAM, WAF, endpoint detection), and keep visibility to catch re-compromise. Technical debt raises the risk of an unsuccessful eviction.",
+   "id": "P26-24",
+   "num": 24,
+   "retired": true,
+   "set": "predicted",
+   "group": "P26"
+  }
+ ]
+}

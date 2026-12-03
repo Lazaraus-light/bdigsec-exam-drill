@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IIKG3020 Exam Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, exact, quick to scan
+   IDEA an exam answer sheet laid over an atlas plate of how topics recur year to year
+   PICTURE the live question card (quiz view) and the topic x year recurrence grid (repeat map)
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff for "likely", signal pink #ff5c8a for "very likely", white ink
+   TYPE Hanken Grotesk 300 large titles + Hanken Grotesk text
+   LAYOUT laptop: card left, score + navigator right; phone: title, card, navigator stacked */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f3054;--panel2:#143a63;--line:#24507e;--ink:#ffffff;--muted:#b7c8dc;--sky:#8fd3ff;--pink:#ff5c8a;--good:#5fe0a8;--bad:#ff8a8a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:70ch}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--line);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;padding:12px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button{font-family:inherit}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.setup{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>span{font-size:13px;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:40px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--sky);color:#06203a;border-color:var(--sky);font-weight:600}
+.chip.hotc[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#2a0612}
+.go{background:var(--pink);color:#2a0612;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:16px;cursor:pointer;min-height:44px;margin-left:auto}
+.poolinfo{font-size:14px;color:var(--muted);width:100%;margin:0}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card.hot{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+.card.likely{border-color:var(--sky)}
+.cardtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.card.hot .cardtop{background:color-mix(in srgb,var(--pink) 18%,var(--panel2))}
+.card.likely .cardtop{background:color-mix(in srgb,var(--sky) 12%,var(--panel2))}
+.qnum{font-weight:700;margin-right:auto;white-space:nowrap}
+.badge{font-size:13px;border-radius:999px;padding:4px 10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.b-hot{background:var(--pink);color:#2a0612;border-color:var(--pink);font-weight:700}
+.b-likely{background:var(--sky);color:#06203a;border-color:var(--sky);font-weight:700}
+.b-reuse{border-color:var(--pink);color:var(--pink);font-weight:600}
+.b-l13{border-color:var(--sky);color:var(--sky)}
+.cardbody{padding:20px}
+.topic{font-size:14px;color:var(--muted);margin:0 0 6px}
+.qtext{font-size:clamp(19px,2.2vw,23px);line-height:1.35;margin:0 0 18px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:16px;cursor:pointer;min-height:52px}
+.opt:hover:not([disabled]){border-color:var(--sky)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--muted);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.sel{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--bg))}
+.opt.sel .k{background:var(--sky);color:#06203a;border-color:var(--sky)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--bg))}
+.opt.right .k{background:var(--good);color:#04281a;border-color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--bg))}
+.opt.wrong .k{background:var(--bad);color:#2a0606;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--panel2);display:none}
+.fb.show{display:block}
+.fb strong.ok{color:var(--good)}.fb strong.no{color:var(--bad)}
+.fb p{margin:6px 0 0}
+.twin{margin-top:10px;font-size:15px;color:var(--muted)}
+.twin b{color:var(--ink)}
+.navrow{display:flex;gap:10px;justify-content:space-between;padding:0 20px 20px;flex-wrap:wrap}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btn[disabled]{opacity:.4;cursor:default}
+.side{display:grid;gap:16px;position:sticky;top:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.panel h2{font-size:15px;font-weight:600;margin:0 0 10px;color:var(--muted)}
+.score{font-weight:300;font-size:44px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.score small{font-size:16px;color:var(--muted);letter-spacing:0}
+.bar{height:8px;background:var(--bg);border-radius:4px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.cell{position:relative;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:13px;cursor:pointer;padding:0}
+.cell.cur{border-color:var(--ink);color:var(--ink);font-weight:700}
+.cell.ok{background:color-mix(in srgb,var(--good) 30%,var(--bg));color:var(--ink)}
+.cell.no{background:color-mix(in srgb,var(--bad) 30%,var(--bg));color:var(--ink)}
+.cell.ans{background:color-mix(in srgb,var(--sky) 25%,var(--bg));color:var(--ink)}
+.cell.hot::after,.cell.likely::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.cell.likely::after{background:var(--sky)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.results{display:none}
+.results.show{display:block}
+.rlist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.rlist li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.rlist button{background:none;border:0;color:var(--sky);cursor:pointer;font-size:15px;padding:0;text-align:left}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:12px}
+.split div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.split b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.split span{font-size:13px;color:var(--muted)}
+.empty{padding:28px 20px;color:var(--muted)}
+/* repeat map */
+.mapintro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:18px}
+.mapintro p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stats b{display:block;font-size:30px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;background:var(--panel2)}
+td.tl,th.tl{text-align:left}
+td.tl{min-width:15em}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--bg);border:1px solid var(--line);vertical-align:middle}
+.dot.on{background:var(--muted);border-color:var(--muted)}
+.dot.rec{background:var(--sky);border-color:var(--sky)}
+tr.hot .dot.rec{background:var(--pink);border-color:var(--pink)}
+.dot.l13{background:transparent;border:2px solid var(--sky)}
+td.yr{width:44px}
+.drill{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap;min-height:36px}
+.drill:hover{border-color:var(--sky)}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0;max-width:90ch}
+.view[hidden]{display:none}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.mapintro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.go{margin-left:0;width:100%}.cardbody{padding:16px}.cardtop{padding:12px 16px}.navrow{padding:0 16px 16px}table{font-size:13px}th,td{padding:7px 5px}td.tl{min-width:11em}td.yr{width:28px}.dot{width:14px;height:14px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .25s}.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>IIKG3020 exam drill</h1>
+    <p class="sub">95 multiple-choice questions from the 2023, 2024 and 2025 exams, with the official answer keys. Questions on topics that keep coming back are highlighted.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-quiz" aria-selected="true">Quiz</button>
+      <button class="tab" role="tab" id="tab-repeats" aria-selected="false">Repeat map</button>
+    </div>
+  </div>
+</header>
+
+<section class="band view" id="view-quiz" style="padding-top:8px">
+  <div class="wrap">
+    <div class="setup">
+      <div class="grp"><span>Exams</span><div class="seg" id="src"></div></div>
+      <div class="grp"><span>Focus</span><div class="seg" id="focus"></div></div>
+      <div class="grp"><span>Mode</span><div class="seg" id="mode"></div></div>
+      <div class="grp"><span>Order</span><div class="seg"><button class="chip" id="shuf" aria-pressed="true">Shuffle</button></div></div>
+      <button class="go" id="start">Start new round</button>
+      <p class="poolinfo" id="poolinfo"></p>
+    </div>
+
+    <div class="main">
+      <div>
+        <article class="card" id="card"></article>
+        <div class="card results" id="results" style="margin-top:20px"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2 id="scorelabel">Score</h2>
+          <div class="score" id="score">0<small> / 0</small></div>
+          <div class="bar"><i id="scorebar" style="width:0%"></i></div>
+        </div>
+        <div class="panel">
+          <h2>Questions in this round</h2>
+          <div class="grid" id="nav"></div>
+          <div class="legend"><span><i style="background:var(--pink)"></i>Very likely</span><span><i style="background:var(--sky)"></i>Likely</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band view" id="view-repeats" hidden style="padding-top:8px">
+  <div class="wrap">
+    <div class="mapintro">
+      <div>
+        <h2 style="font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em">Most of each exam is built from the same core topics</h2>
+        <p id="mapfinding"></p>
+      </div>
+      <div class="stats" id="mapstats"></div>
+    </div>
+    <div class="scroll">
+      <table id="maptable"></table>
+    </div>
+    <p class="note">How the flags are set: <b style="color:var(--pink)">Very likely</b> means the topic appeared in all three recent exams (2023–2025), or in at least 5 of the 7 exams with 2 of them recent. <b style="color:var(--sky)">Likely</b> means the topic appeared in at least 3 exams, or in 2 of the 3 recent ones. <b>Reused</b> marks a question that appears almost word for word in another of the 2023–2025 exams. The outlined square shows the topic is on the slides of the 19 Nov 2026 wrap-up lecture (Lecture 13). These flags are a prediction from past patterns, not information about this year's exam. There is no 2022 exam in the course folder, and the 2018–2021 exams only count towards topic frequency because they have no official answers.</p>
+  </div>
+</section>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const Q = D.questions, T = {};
+D.topics.forEach(t => T[t.key] = t);
+const byId = {}; Q.forEach(q => byId[q.id] = q);
+const YEARS = [2018, 2019, 2020, 2021, 2023, 2024, 2025];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tierOf = q => T[q.topic].tier;
+const L = 'ABCD';
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('iikg3020.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('iikg3020.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const S = Object.assign({ src: ['H23', 'H24', 'H25'], focus: 'all', mode: 'practice', shuffle: true }, store.get('settings', {}));
+S.topic = null;
+let R = null; // current round
+
+const FOCUS = [['all', 'All questions'], ['likely', 'Very likely + likely'], ['hot', 'Very likely only'], ['reused', 'Reused questions']];
+const MODES = [['practice', 'Practice (instant feedback)'], ['exam', 'Exam (25 questions, graded at end)']];
+
+function pool() {
+  return Q.filter(q => S.src.includes(q.exam)).filter(q => {
+    if (S.topic) return q.topic === S.topic;
+    const t = tierOf(q);
+    if (S.focus === 'hot') return t === 'hot';
+    if (S.focus === 'likely') return t === 'hot' || t === 'likely';
+    if (S.focus === 'reused') return !!q.twins;
+    return true;
+  });
+}
+function shuffled(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function renderSetup() {
+  document.getElementById('src').innerHTML = ['H23', 'H24', 'H25'].map(s => `<button class="chip" data-src="${s}" aria-pressed="${S.src.includes(s)}">${'20' + s.slice(1)}</button>`).join('');
+  document.getElementById('focus').innerHTML = FOCUS.map(([k, l]) => `<button class="chip${k === 'hot' || k === 'reused' ? ' hotc' : ''}" data-focus="${k}" aria-pressed="${!S.topic && S.focus === k}">${l}</button>`).join('');
+  document.getElementById('mode').innerHTML = MODES.map(([k, l]) => `<button class="chip" data-mode="${k}" aria-pressed="${S.mode === k}">${l}</button>`).join('');
+  document.getElementById('shuf').setAttribute('aria-pressed', S.shuffle);
+  const n = pool().length;
+  const take = S.mode === 'exam' ? Math.min(25, n) : n;
+  document.getElementById('poolinfo').textContent = (S.topic ? `Topic: ${T[S.topic].label}. ` : '') + `${n} question${n === 1 ? '' : 's'} match these settings` + (S.mode === 'exam' && n > 25 ? `; an exam round draws 25 at random.` : `; this round will have ${take}.`);
+  store.set('settings', { src: S.src, focus: S.focus, mode: S.mode, shuffle: S.shuffle });
+}
+
+function start() {
+  let ids = pool().map(q => q.id);
+  if (S.shuffle || S.mode === 'exam') ids = shuffled(ids);
+  if (S.mode === 'exam') ids = ids.slice(0, 25);
+  R = { ids, mode: S.mode, idx: 0, ans: {}, done: false, perm: {} };
+  ids.forEach(id => R.perm[id] = S.shuffle ? shuffled([0, 1, 2, 3]) : [0, 1, 2, 3]);
+  document.getElementById('results').className = 'card results';
+  render();
+}
+
+function badges(q) {
+  const t = T[q.topic], n = t.years.length, out = [];
+  if (t.tier === 'hot') out.push(`<span class="badge b-hot">Very likely · topic in ${n} of 7 exams</span>`);
+  else if (t.tier === 'likely') out.push(`<span class="badge b-likely">Likely · topic in ${n} of 7 exams</span>`);
+  if (q.twins) out.push(`<span class="badge b-reuse">Reused question</span>`);
+  if (t.l13) out.push(`<span class="badge b-l13">In 2026 wrap-up lecture</span>`);
+  return out.join('');
+}
+
+function render() {
+  const card = document.getElementById('card');
+  if (!R || !R.ids.length) {
+    card.className = 'card';
+    card.innerHTML = `<div class="empty">No questions match these settings. Select at least one exam, or widen the focus.</div>`;
+    renderSide(); return;
+  }
+  const id = R.ids[R.idx], q = byId[id], t = T[q.topic];
+  const chosen = R.ans[id];
+  const reveal = (R.mode === 'practice' && chosen !== undefined) || R.done;
+  card.className = 'card ' + t.tier;
+  const opts = R.perm[id].map((oi, pos) => {
+    let cls = 'opt';
+    if (reveal) { if (oi === q.answer) cls += ' right'; else if (oi === chosen) cls += ' wrong'; }
+    else if (oi === chosen) cls += ' sel';
+    return `<button class="${cls}" data-oi="${oi}" ${reveal ? 'disabled' : ''}><span class="k">${L[pos]}</span><span>${esc(q.options[oi])}</span></button>`;
+  }).join('');
+  let fb = '';
+  if (reveal) {
+    const ok = chosen === q.answer;
+    const correctPos = L[R.perm[id].indexOf(q.answer)];
+    fb = `<div class="fb show">${chosen === undefined ? '<strong class="no">Not answered.</strong>' : ok ? '<strong class="ok">Correct.</strong>' : '<strong class="no">Wrong.</strong>'} The official answer is ${correctPos}: ${esc(q.options[q.answer])}.`;
+    if (q.twins) {
+      fb += `<p class="twin"><b>${esc(q.twin)}</b></p>` + q.twins.map(x => { const z = byId[x]; return `<p class="twin">${esc(z.exam.replace('H', '20'))} Q${z.num}: ${esc(z.question)} <b>Answer: ${esc(z.options[z.answer])}</b></p>`; }).join('');
+    }
+    fb += `</div>`;
+  }
+  const last = R.idx === R.ids.length - 1;
+  card.innerHTML = `<div class="cardtop"><span class="qnum">Question ${R.idx + 1} of ${R.ids.length} · ${esc(q.exam.replace('H', '20'))} Q${q.num}</span>${badges(q)}</div>
+    <div class="cardbody"><p class="topic">${esc(t.label)}</p><p class="qtext">${esc(q.question)}</p><div class="opts">${opts}</div>${fb}</div>
+    <div class="navrow"><button class="btn" id="prev" ${R.idx === 0 ? 'disabled' : ''}>Previous</button>
+    ${R.mode === 'exam' && !R.done ? `<button class="btn" id="submit">Submit exam</button>` : ''}
+    <button class="btn pri" id="next">${last ? (R.mode === 'exam' && !R.done ? 'Submit exam' : 'See results') : 'Next'}</button></div>`;
+  renderSide();
+}
+
+function tally() {
+  let ok = 0, answered = 0;
+  R.ids.forEach(id => { if (R.ans[id] !== undefined) { answered++; if (R.ans[id] === byId[id].answer) ok++; } });
+  return { ok, answered };
+}
+
+function renderSide() {
+  const nav = document.getElementById('nav'), sc = document.getElementById('score'), bar = document.getElementById('scorebar'), lab = document.getElementById('scorelabel');
+  if (!R) { nav.innerHTML = ''; return; }
+  const showRes = R.mode === 'practice' || R.done;
+  nav.innerHTML = R.ids.map((id, i) => {
+    const a = R.ans[id]; let c = 'cell ' + tierOf(byId[id]);
+    if (i === R.idx) c += ' cur';
+    if (a !== undefined) c += showRes ? (a === byId[id].answer ? ' ok' : ' no') : ' ans';
+    return `<button class="${c}" data-go="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join('');
+  const { ok, answered } = tally();
+  if (showRes) {
+    lab.textContent = R.done && R.mode === 'exam' ? 'Exam score' : 'Correct so far';
+    const den = R.done ? R.ids.length : answered;
+    sc.innerHTML = `${ok}<small> / ${den}</small>`;
+    bar.style.width = (den ? ok / den * 100 : 0) + '%';
+  } else {
+    lab.textContent = 'Answered';
+    sc.innerHTML = `${answered}<small> / ${R.ids.length}</small>`;
+    bar.style.width = (answered / R.ids.length * 100) + '%';
+  }
+}
+
+function finish() {
+  R.done = true;
+  const { ok } = tally(), n = R.ids.length;
+  const part = tier => { const ids = R.ids.filter(id => tierOf(byId[id]) === tier); const k = ids.filter(id => R.ans[id] === byId[id].answer).length; return ids.length ? `${k} / ${ids.length}` : '–'; };
+  const wrong = R.ids.map((id, i) => [id, i]).filter(([id]) => R.ans[id] !== byId[id].answer);
+  const missed = store.get('missed', []);
+  const set = new Set(missed); R.ids.forEach(id => { if (R.ans[id] === byId[id].answer) set.delete(id); else set.add(id); });
+  store.set('missed', [...set]);
+  const el = document.getElementById('results');
+  el.className = 'card results show';
+  el.innerHTML = `<div class="cardbody"><p class="topic">Round finished</p><p class="qtext" style="margin-bottom:4px">${ok} of ${n} correct (${Math.round(ok / n * 100)}%)</p>
+    <div class="split"><div><b>${part('hot')}</b><span>Very likely topics</span></div><div><b>${part('likely')}</b><span>Likely topics</span></div><div><b>${part('')}</b><span>Other topics</span></div></div>
+    ${wrong.length ? `<ul class="rlist">${wrong.map(([id, i]) => `<li><button data-go="${i}">Q${i + 1} · ${esc(byId[id].question)}</button></li>`).join('')}</ul>` : '<p>No mistakes in this round.</p>'}
+    <div class="navrow" style="padding:16px 0 0;justify-content:flex-start">${wrong.length ? `<button class="btn pri" id="retry">Retry the ${wrong.length} missed</button>` : ''}<button class="btn" id="again">New round</button></div></div>`;
+  render();
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function retryMissed() {
+  const ids = R.ids.filter(id => R.ans[id] !== byId[id].answer);
+  R = { ids: S.shuffle ? shuffled(ids) : ids, mode: 'practice', idx: 0, ans: {}, done: false, perm: {} };
+  R.ids.forEach(id => R.perm[id] = S.shuffle ? shuffled([0, 1, 2, 3]) : [0, 1, 2, 3]);
+  document.getElementById('results').className = 'card results';
+  render();
+  document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function answer(oi) {
+  const id = R.ids[R.idx];
+  if (R.done || (R.mode === 'practice' && R.ans[id] !== undefined)) return;
+  R.ans[id] = oi;
+  render();
+}
+function go(i) { if (!R) return; R.idx = Math.max(0, Math.min(R.ids.length - 1, i)); render(); }
+function next() {
+  if (!R || !R.ids.length) return;
+  if (R.idx < R.ids.length - 1) return go(R.idx + 1);
+  if (!R.done && R.mode === 'exam') { const left = R.ids.length - tally().answered; if (left && !document.getElementById('submit').dataset.confirm) { const b = document.getElementById('next'); b.textContent = `${left} unanswered. Submit anyway?`; document.getElementById('submit').dataset.confirm = '1'; return; } }
+  finish();
+}
+
+// repeat map
+function renderMap() {
+  const topics = D.topics;
+  const hot = topics.filter(t => t.tier === 'hot'), likely = topics.filter(t => t.tier === 'likely');
+  const qHot = Q.filter(q => tierOf(q) === 'hot').length, qLikely = Q.filter(q => tierOf(q) === 'likely').length;
+  const reused = Q.filter(q => q.twins).length;
+  document.getElementById('mapfinding').textContent = `${hot.length} topics either appeared in all three recent exams or in at least five of the seven since 2018. They cover ${qHot} of the 95 questions with official answers, and ${likely.length} more topics cover another ${qLikely}. ${reused} questions were reused almost word for word between the 2023, 2024 and 2025 exams.`;
+  document.getElementById('mapstats').innerHTML = [[qHot, 'questions on very likely topics'], [qLikely, 'on likely topics'], [reused, 'reused questions']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const head = `<thead><tr><th class="tl">Topic</th>${YEARS.map(y => `<th>${y}</th>`).join('')}<th>2026 L13</th><th>Questions</th><th></th></tr></thead>`;
+  const rows = topics.map(t => `<tr class="${t.tier}"><td class="tl">${t.tier === 'hot' ? '<span class="badge b-hot" style="margin-right:6px">Very likely</span>' : t.tier === 'likely' ? '<span class="badge b-likely" style="margin-right:6px">Likely</span>' : ''}${esc(t.label)}</td>${YEARS.map(y => `<td class="yr"><span class="dot ${t.years.includes(y) ? (y >= 2023 ? 'on rec' : 'on') : ''}" title="${y}"></span></td>`).join('')}<td class="yr">${t.l13 ? '<span class="dot l13" title="On wrap-up lecture slides"></span>' : ''}</td><td>${t.count}</td><td><button class="drill" data-topic="${esc(t.key)}">Drill</button></td></tr>`).join('');
+  document.getElementById('maptable').innerHTML = head + `<tbody>${rows}</tbody>`;
+}
+
+function showView(v) {
+  const isMap = v === 'repeats';
+  document.getElementById('view-quiz').hidden = isMap;
+  document.getElementById('view-repeats').hidden = !isMap;
+  document.getElementById('tab-quiz').setAttribute('aria-selected', !isMap);
+  document.getElementById('tab-repeats').setAttribute('aria-selected', isMap);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.src) { const s = b.dataset.src; S.src = S.src.includes(s) ? S.src.filter(x => x !== s) : [...S.src, s]; renderSetup(); return; }
+  if (b.dataset.focus) { S.focus = b.dataset.focus; S.topic = null; renderSetup(); return; }
+  if (b.dataset.mode) { S.mode = b.dataset.mode; renderSetup(); return; }
+  if (b.dataset.topic) { S.topic = b.dataset.topic; S.mode = 'practice'; renderSetup(); start(); location.hash = 'quiz'; return; }
+  if (b.dataset.go !== undefined) { go(+b.dataset.go); document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  if (b.dataset.oi !== undefined) { answer(+b.dataset.oi); return; }
+  switch (b.id) {
+    case 'shuf': S.shuffle = !S.shuffle; renderSetup(); break;
+    case 'start': start(); break;
+    case 'prev': go(R.idx - 1); break;
+    case 'next': next(); break;
+    case 'submit': if (b.dataset.confirm) finish(); else { const left = R.ids.length - tally().answered; if (left) { b.textContent = `${left} unanswered. Click again to submit`; b.dataset.confirm = '1'; } else finish(); } break;
+    case 'retry': retryMissed(); break;
+    case 'again': start(); document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
+    case 'tab-quiz': location.hash = 'quiz'; break;
+    case 'tab-repeats': location.hash = 'repeats'; break;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!R || document.getElementById('view-quiz').hidden || e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toUpperCase(), map = { '1': 0, '2': 1, '3': 2, '4': 3, A: 0, B: 1, C: 2, D: 3 };
+  if (k in map && R.ids.length) { answer(R.perm[R.ids[R.idx]][map[k]]); e.preventDefault(); }
+  else if (e.key === 'ArrowRight' || e.key === 'Enter') { if (e.target.closest('button') && e.key === 'Enter') return; next(); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { go(R.idx - 1); e.preventDefault(); }
+});
+const route = () => showView(location.hash === '#repeats' ? 'repeats' : 'quiz');
+window.addEventListener('hashchange', route);
+
+renderSetup();
+renderMap();
+start();
+route();
+}
+</script>
+</body>
+</html>

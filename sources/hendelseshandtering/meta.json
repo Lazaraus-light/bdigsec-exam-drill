@@ -1,0 +1,91 @@
+{
+  "subject": {
+    "slug": "hendelseshandtering",
+    "name": "Hendelseshåndtering",
+    "code": "IIKG3020",
+    "intro": "95 questions from the 2023–2025 exams with the official answer keys, the lecturer’s wrap-up Kahoot, 13 confirmed questions from 2018–2021, and a predicted 2026 exam. Recurring topics are highlighted, and every answer is logged so your weak spots show up in History.",
+    "examSize": 25,
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2023,
+      2024,
+      2025
+    ],
+    "recentYears": [
+      2023,
+      2024,
+      2025
+    ],
+    "flagLabel": "In 2026 wrap-up lecture",
+    "flagShort": "2026 L13",
+    "mapTitle": "Most of each exam is built from the same core topics",
+    "mapNote": "How the flags are set: Very likely means the topic appeared in all three recent exams (2023–2025), or in at least 5 of the 7 exams with 2 of them recent. Likely means the topic appeared in at least 3 exams, or in 2 of the 3 recent ones. Reused marks a question that appears almost word for word in another of the 2023–2025 exams. The outlined square shows the topic is on the slides of the 19 Nov 2026 wrap-up lecture (Lecture 13). These flags are a prediction from past patterns, not information about this year's exam. There is no 2022 exam in the course folder, and the 2018–2021 exams only count towards topic frequency because they have no official answers.",
+    "updated": "2026-12-03",
+    "kindLabels": {
+      "official": "Past exam 2023–25",
+      "kahoot": "Lecturer’s Kahoot",
+      "older": "Confirmed 2018–21"
+    }
+  },
+  "sets": [
+    {
+      "key": "official",
+      "label": "Past exams 2023–25",
+      "kind": "official",
+      "answerLabel": "The official answer",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "H23",
+          "label": "2023"
+        },
+        {
+          "key": "H24",
+          "label": "2024"
+        },
+        {
+          "key": "H25",
+          "label": "2025"
+        }
+      ]
+    },
+    {
+      "key": "kahoot",
+      "label": "Lecturer’s Kahoot",
+      "short": "Kahoot",
+      "kind": "kahoot",
+      "answerLabel": "The lecturer’s answer",
+      "defaultMode": "practice",
+      "info": "The lecturer’s own wrap-up Kahoot (linked on Lecture 13, slide 61), with the answers she marked. 17 of the 20 questions appeared on earlier exams; Q6, Q7 and Q9 are new. In Q6 every option is marked correct."
+    },
+    {
+      "key": "older",
+      "label": "Confirmed 2018–21",
+      "kind": "older",
+      "answerLabel": "The confirmed answer",
+      "defaultMode": "practice",
+      "info": "Questions from the 2018–2021 exams (no official keys) whose answer is confirmed by the identical question in the Kahoot, by an identical later official question, or explicitly by a slide. Exact duplicates of Kahoot questions are left out."
+    },
+    {
+      "key": "predicted",
+      "label": "Predicted 2026 exam",
+      "short": "Predicted 2026",
+      "kind": "predicted",
+      "answerLabel": "The answer",
+      "defaultMode": "exam",
+      "highlight": true,
+      "info": "A prediction, not the real exam. Revised after the wrap-up lecture and the Kahoot: questions that past exams or the lecturer’s Kahoot confirm, new questions on recurring topics, and questions on material that is in the slides but has not been examined yet (OpenIOC, UEBA, exercise planning, the 2026 dwell-time figures, the Polish energy case). Claude wrote the new questions and checked each answer against the slide or report named under it."
+    }
+  ],
+  "legacyMap": {
+    "questions": "official",
+    "kahoot": "kahoot",
+    "older": "older",
+    "predicted": "predicted",
+    "retired": "predicted"
+  }
+}

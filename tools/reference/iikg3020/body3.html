@@ -1,0 +1,522 @@
+.grp.off{opacity:.4;pointer-events:none}
+.pinfo{display:none;margin-top:16px;background:var(--panel);border:1px solid var(--pink);border-radius:14px;padding:14px 18px;font-size:15px}
+.pinfo.show{display:block}
+.pinfo p{margin:0}
+.pinfo .mix{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b-off{border-color:var(--good);color:var(--good);font-weight:600}
+.b-var{background:var(--sky);color:#06203a;border-color:var(--sky);font-weight:700}
+.b-new{background:var(--pink);color:#2a0612;border-color:var(--pink);font-weight:700}
+.src{font-size:14px;color:var(--muted);margin-top:10px}
+.hstatus{font-size:14px;color:var(--muted);margin:0 0 16px;max-width:90ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 7em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.trow:last-child{border-bottom:0}
+.trow .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.meter{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good)}
+.meter i.lo{background:var(--bad)}.meter i.mid{background:#ffd27a}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.copied{font-size:14px;color:var(--good);align-self:center}
+.empty2{color:var(--muted);font-size:15px;margin:0}
+textarea.dump{width:100%;min-height:140px;margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.4 ui-monospace,monospace;display:none}
+textarea.dump.show{display:block}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr) 4.5em 4.5em}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>IIKG3020 exam drill</h1>
+    <p class="sub">95 questions from the 2023–2025 exams with the official answer keys, the lecturer’s wrap-up Kahoot, 13 confirmed questions from 2018–2021, and a predicted 2026 exam. Recurring topics are highlighted, and every answer is logged so your weak spots can be analysed.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-quiz" aria-selected="true">Quiz</button>
+      <button class="tab" role="tab" id="tab-repeats" aria-selected="false">Repeat map</button>
+      <button class="tab" role="tab" id="tab-history" aria-selected="false">History</button>
+    </div>
+  </div>
+</header>
+
+<section class="band view" id="view-quiz" style="padding-top:8px">
+  <div class="wrap">
+    <div class="setup">
+      <div class="grp"><span>Question set</span><div class="seg" id="set"></div></div>
+      <div class="grp" id="grp-src"><span>Exams</span><div class="seg" id="src"></div></div>
+      <div class="grp" id="grp-focus"><span>Focus</span><div class="seg" id="focus"></div></div>
+      <div class="grp"><span>Mode</span><div class="seg" id="mode"></div></div>
+      <div class="grp"><span>Order</span><div class="seg"><button class="chip" id="shuf" aria-pressed="true">Shuffle</button></div></div>
+      <button class="go" id="start">Start new round</button>
+      <p class="poolinfo" id="poolinfo"></p>
+    </div>
+    <div class="pinfo" id="pinfo">
+      <p id="pinfotext"></p>
+      <div class="mix" id="pmix"><span class="badge b-off">13 confirmed repeats</span><span class="badge b-var">7 new on recurring topics</span><span class="badge b-new">5 on not-yet-examined material</span></div>
+    </div>
+
+    <div class="main">
+      <div>
+        <article class="card" id="card"></article>
+        <div class="card results" id="results" style="margin-top:20px"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2 id="scorelabel">Score</h2>
+          <div class="score" id="score">0<small> / 0</small></div>
+          <div class="bar"><i id="scorebar" style="width:0%"></i></div>
+        </div>
+        <div class="panel">
+          <h2>Questions in this round</h2>
+          <div class="grid" id="nav"></div>
+          <div class="legend"><span><i style="background:var(--pink)"></i>Very likely</span><span><i style="background:var(--sky)"></i>Likely</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band view" id="view-repeats" hidden style="padding-top:8px">
+  <div class="wrap">
+    <div class="mapintro">
+      <div>
+        <h2 style="font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em">Most of each exam is built from the same core topics</h2>
+        <p id="mapfinding"></p>
+      </div>
+      <div class="stats" id="mapstats"></div>
+    </div>
+    <div class="scroll">
+      <table id="maptable"></table>
+    </div>
+    <p class="note">How the flags are set: <b style="color:var(--pink)">Very likely</b> means the topic appeared in all three recent exams (2023–2025), or in at least 5 of the 7 exams with 2 of them recent. <b style="color:var(--sky)">Likely</b> means the topic appeared in at least 3 exams, or in 2 of the 3 recent ones. <b>Reused</b> marks a question that appears almost word for word in another of the 2023–2025 exams. The outlined square shows the topic is on the slides of the 19 Nov 2026 wrap-up lecture (Lecture 13). These flags are a prediction from past patterns, not information about this year's exam. There is no 2022 exam in the course folder, and the 2018–2021 exams only count towards topic frequency because they have no official answers.</p>
+  </div>
+</section>
+
+<section class="band view" id="view-history" hidden style="padding-top:8px">
+  <div class="wrap">
+    <h2 style="font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em" id="htitle">Your answer history</h2>
+    <p class="hstatus" id="hstatus">Loading history…</p>
+    <div class="stats" id="hstats"></div>
+    <div class="hgrid">
+      <div class="panel">
+        <h2>Accuracy by topic, weakest first</h2>
+        <div id="htopics"></div>
+      </div>
+      <div style="display:grid;gap:20px">
+        <div class="panel">
+          <h2>By question type</h2>
+          <div id="hkinds"></div>
+        </div>
+        <div class="panel">
+          <h2>Missed more than once</h2>
+          <div id="hmissed"></div>
+        </div>
+        <div class="panel">
+          <h2>Recent rounds</h2>
+          <div id="hrounds"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hbtns">
+      <button class="btn pri" id="drillweak">Drill my 3 weakest topics</button>
+      <button class="btn" id="copylog">Copy summary for Claude</button>
+      <button class="btn" id="clearlog">Clear history</button>
+      <span class="copied" id="copied"></span>
+    </div>
+    <textarea class="dump" id="dump" readonly aria-label="History summary"></textarea>
+  </div>
+</section>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const Q = D.questions, P = D.predicted, K = D.kahoot, OL = D.older, T = {};
+D.topics.forEach(t => T[t.key] = t);
+const byId = {}; [Q, P, K, OL, D.retired].forEach(a => a.forEach(q => byId[q.id] = q));
+const isOk = (q, c) => Array.isArray(q.answer) ? q.answer.includes(c) : c === q.answer;
+const ansText = q => Array.isArray(q.answer) ? 'any of the options' : q.options[q.answer];
+const YEARS = [2018, 2019, 2020, 2021, 2023, 2024, 2025];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tierOf = q => (T[q.topic] || {}).tier || '';
+const topicLabel = k => T[k] ? T[k].label : String(k);
+const examLabel = q => q.exam === 'P26' ? 'Predicted 2026' : q.exam === 'K' ? 'Kahoot' : q.exam === 'O' ? String(q.year) : q.exam.replace('H', '20');
+const L = 'ABCD';
+const KIND = { official: 'Past exam 2023–25', kahoot: 'Lecturer\u2019s Kahoot', older: 'Confirmed 2018–21', repeat: 'Predicted: confirmed repeat', variant: 'Predicted: new on recurring topic', new: 'Predicted: new material' };
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('iikg3020.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('iikg3020.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const S = Object.assign({ set: 'official', src: ['H23', 'H24', 'H25'], focus: 'all', mode: 'practice', shuffle: true }, store.get('settings', {}));
+S.topic = null;
+let R = null;
+
+const SETS = [['official', 'Past exams 2023–25'], ['kahoot', 'Lecturer\u2019s Kahoot (20)'], ['older', 'Confirmed 2018–21 (13)'], ['predicted', 'Predicted 2026 exam']];
+const SETINFO = {
+  predicted: 'A prediction, not the real exam. Revised after the wrap-up lecture and the Kahoot: 13 questions that past exams or the lecturer\u2019s Kahoot confirm (official or lecturer answers), 7 new questions on recurring topics, and 5 on material that is in the slides but has not been examined yet (OpenIOC, UEBA, exercise planning, the 2026 dwell-time figures, the Polish energy case). Claude wrote the new questions and checked each answer against the slide or report named under it.',
+  kahoot: 'The lecturer\u2019s own wrap-up Kahoot (linked on Lecture 13, slide 61), with the answers she marked. 17 of the 20 questions appeared on earlier exams; Q6, Q7 and Q9 are new. In Q6 every option is marked correct.',
+  older: 'Questions from the 2018–2021 exams (no official keys) whose answer is confirmed by the identical question in the Kahoot, by an identical later official question, or explicitly by a slide. Exact duplicates of Kahoot questions are left out.'
+};
+const FOCUS = [['all', 'All questions'], ['likely', 'Very likely + likely'], ['hot', 'Very likely only'], ['reused', 'Reused questions']];
+const MODES = [['practice', 'Practice (instant feedback)'], ['exam', 'Exam (25 questions, graded at end)']];
+
+function pool() {
+  if (S.set === 'predicted') return P.slice();
+  if (S.set === 'kahoot') return K.slice();
+  if (S.set === 'older') return OL.slice();
+  return Q.filter(q => S.src.includes(q.exam)).filter(q => {
+    if (S.topic) return q.topic === S.topic;
+    const t = tierOf(q);
+    if (S.focus === 'hot') return t === 'hot';
+    if (S.focus === 'likely') return t === 'hot' || t === 'likely';
+    if (S.focus === 'reused') return !!q.twins;
+    return true;
+  });
+}
+function shuffled(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function renderSetup() {
+  const pred = S.set !== 'official';
+  document.getElementById('set').innerHTML = SETS.map(([k, l]) => `<button class="chip${k === 'predicted' ? ' hotc' : ''}" data-set="${k}" aria-pressed="${S.set === k}">${l}</button>`).join('');
+  document.getElementById('src').innerHTML = ['H23', 'H24', 'H25'].map(s => `<button class="chip" data-src="${s}" aria-pressed="${S.src.includes(s)}">${'20' + s.slice(1)}</button>`).join('');
+  document.getElementById('focus').innerHTML = FOCUS.map(([k, l]) => `<button class="chip${k === 'hot' || k === 'reused' ? ' hotc' : ''}" data-focus="${k}" aria-pressed="${!S.topic && S.focus === k}">${l}</button>`).join('');
+  document.getElementById('mode').innerHTML = MODES.map(([k, l]) => `<button class="chip" data-mode="${k}" aria-pressed="${S.mode === k}">${l}</button>`).join('');
+  document.getElementById('shuf').setAttribute('aria-pressed', S.shuffle);
+  document.getElementById('grp-src').classList.toggle('off', pred);
+  document.getElementById('grp-focus').classList.toggle('off', pred);
+  const pi = document.getElementById('pinfo'); pi.classList.toggle('show', pred);
+  document.getElementById('pinfotext').textContent = SETINFO[S.set] || '';
+  document.getElementById('pmix').style.display = S.set === 'predicted' ? '' : 'none';
+  const n = pool().length;
+  const take = S.mode === 'exam' ? Math.min(25, n) : n;
+  document.getElementById('poolinfo').textContent = pred ? `${SETS.find(x => x[0] === S.set)[1].replace(/ \(\d+\)/, '')}: ${n} questions${S.shuffle ? ' in shuffled order' : ' in original order'}.` :
+    (S.topic ? `Topic: ${topicLabel(S.topic)}. ` : '') + `${n} question${n === 1 ? '' : 's'} match these settings` + (S.mode === 'exam' && n > 25 ? `; an exam round draws 25 at random.` : `; this round will have ${take}.`);
+  store.set('settings', { set: S.set, src: S.src, focus: S.focus, mode: S.mode, shuffle: S.shuffle });
+}
+
+function newRound(ids, mode, label) {
+  R = { id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ids, mode, idx: 0, ans: {}, done: false, perm: {}, shown: {}, ms: {}, at: {},
+        set: label || S.set, startedAt: new Date().toISOString(), filter: S.set !== 'official' ? S.set : (S.topic ? 'topic:' + S.topic : S.focus + ':' + S.src.join('+')) };
+  ids.forEach(id => R.perm[id] = S.shuffle ? shuffled([0, 1, 2, 3]) : [0, 1, 2, 3]);
+  document.getElementById('results').className = 'card results';
+  render();
+}
+function start() {
+  let ids = pool().map(q => q.id);
+  if (S.shuffle || (S.mode === 'exam' && S.set === 'official')) ids = shuffled(ids);
+  if (S.mode === 'exam') ids = ids.slice(0, 25);
+  newRound(ids, S.mode);
+}
+
+function kindOf(q) { return q.exam === 'P26' ? q.kind : q.exam === 'K' ? 'kahoot' : q.exam === 'O' ? 'older' : 'official'; }
+function badges(q) {
+  const t = T[q.topic] || { years: [], tier: '' }, n = t.years.length, out = [];
+  if (q.exam === 'P26') {
+    if (q.kind === 'repeat') out.push(`<span class="badge b-off">Confirmed question, reused</span>`);
+    if (q.kind === 'variant') out.push(`<span class="badge b-var">New question, recurring topic</span>`);
+    if (q.kind === 'new') out.push(`<span class="badge b-new">New 2026 material</span>`);
+  }
+  if (q.exam === 'K') out.push(q.seen ? `<span class="badge b-off">Lecturer\u2019s Kahoot · also on ${esc(q.seen)}</span>` : `<span class="badge b-new">Lecturer\u2019s Kahoot · new question</span>`);
+  if (q.exam === 'O') out.push(`<span class="badge b-off">Answer confirmed by ${q.conf === 'kahoot' ? 'the Kahoot' : q.conf === 'official' ? 'an official key' : 'the slides'}</span>`);
+  if (t.tier === 'hot') out.push(`<span class="badge b-hot">Very likely · topic in ${n} of 7 exams</span>`);
+  else if (t.tier === 'likely') out.push(`<span class="badge b-likely">Likely · topic in ${n} of 7 exams</span>`);
+  if (q.exam === 'H23' || q.exam === 'H24' || q.exam === 'H25') if (q.twins) out.push(`<span class="badge b-reuse">Reused question</span>`);
+  if (t.l13) out.push(`<span class="badge b-l13">In 2026 wrap-up lecture</span>`);
+  return out.join('');
+}
+
+function render() {
+  const card = document.getElementById('card');
+  if (!R || !R.ids.length) {
+    card.className = 'card';
+    card.innerHTML = `<div class="empty">No questions match these settings. Select at least one exam, or widen the focus.</div>`;
+    renderSide(); return;
+  }
+  const id = R.ids[R.idx], q = byId[id];
+  if (!R.shown[id]) R.shown[id] = Date.now();
+  const chosen = R.ans[id];
+  const reveal = (R.mode === 'practice' && chosen !== undefined) || R.done;
+  card.className = 'card ' + tierOf(q);
+  const opts = R.perm[id].map((oi, pos) => {
+    let cls = 'opt';
+    if (reveal) { if (isOk(q, oi)) cls += ' right'; else if (oi === chosen) cls += ' wrong'; }
+    else if (oi === chosen) cls += ' sel';
+    return `<button class="${cls}" data-oi="${oi}" ${reveal ? 'disabled' : ''}><span class="k">${L[pos]}</span><span>${esc(q.options[oi])}</span></button>`;
+  }).join('');
+  let fb = '';
+  if (reveal) {
+    const ok = isOk(q, chosen);
+    const what = q.exam === 'P26' && q.kind !== 'repeat' ? 'The answer' : q.exam === 'K' ? 'The lecturer\u2019s answer' : q.exam === 'O' ? 'The confirmed answer' : 'The official answer';
+    const ansStr = Array.isArray(q.answer) ? 'Every option counts as correct' : `${what} is ${L[R.perm[id].indexOf(q.answer)]}: ${esc(q.options[q.answer])}`;
+    fb = `<div class="fb show">${chosen === undefined ? '<strong class="no">Not answered.</strong>' : ok ? '<strong class="ok">Correct.</strong>' : '<strong class="no">Wrong.</strong>'} ${ansStr}.`;
+    if (q.why) fb += `<p>${esc(q.why)}</p>`;
+    const base = q.exam === 'P26' && q.ref ? byId[q.ref] : q;
+    if (base.twins) {
+      fb += `<p class="twin"><b>${esc(base.twin)}</b></p>` + base.twins.map(x => { const z = byId[x]; return z ? `<p class="twin">${esc(examLabel(z))} Q${z.num}: ${esc(z.question)} <b>Answer: ${esc(ansText(z))}</b></p>` : ''; }).join('');
+    }
+    if (q.source) fb += `<p class="src">Source: ${esc(q.source)}</p>`;
+    fb += `</div>`;
+  }
+  const last = R.idx === R.ids.length - 1;
+  card.innerHTML = `<div class="cardtop"><span class="qnum">Question ${R.idx + 1} of ${R.ids.length} · ${esc(examLabel(q))} Q${q.num}</span>${badges(q)}</div>
+    <div class="cardbody"><p class="topic">${esc(topicLabel(q.topic))}</p><p class="qtext">${esc(q.question)}</p><div class="opts">${opts}</div>${fb}</div>
+    <div class="navrow"><button class="btn" id="prev" ${R.idx === 0 ? 'disabled' : ''}>Previous</button>
+    ${R.mode === 'exam' && !R.done ? `<button class="btn" id="submit">Submit exam</button>` : ''}
+    <button class="btn pri" id="next">${last ? (R.mode === 'exam' && !R.done ? 'Submit exam' : 'See results') : 'Next'}</button></div>`;
+  renderSide();
+}
+
+function tally() {
+  let ok = 0, answered = 0;
+  R.ids.forEach(id => { if (R.ans[id] !== undefined) { answered++; if (isOk(byId[id], R.ans[id])) ok++; } });
+  return { ok, answered };
+}
+
+function renderSide() {
+  const nav = document.getElementById('nav'), sc = document.getElementById('score'), bar = document.getElementById('scorebar'), lab = document.getElementById('scorelabel');
+  if (!R) { nav.innerHTML = ''; return; }
+  const showRes = R.mode === 'practice' || R.done;
+  nav.innerHTML = R.ids.map((id, i) => {
+    const a = R.ans[id]; let c = 'cell ' + tierOf(byId[id]);
+    if (i === R.idx) c += ' cur';
+    if (a !== undefined) c += showRes ? (isOk(byId[id], a) ? ' ok' : ' no') : ' ans';
+    return `<button class="${c}" data-go="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join('');
+  const { ok, answered } = tally();
+  if (showRes) {
+    lab.textContent = R.done && R.mode === 'exam' ? 'Exam score' : 'Correct so far';
+    const den = R.done ? R.ids.length : answered;
+    sc.innerHTML = `${ok}<small> / ${den}</small>`;
+    bar.style.width = (den ? ok / den * 100 : 0) + '%';
+  } else {
+    lab.textContent = 'Answered';
+    sc.innerHTML = `${answered}<small> / ${R.ids.length}</small>`;
+    bar.style.width = (answered / R.ids.length * 100) + '%';
+  }
+}
+
+function finish() {
+  R.done = true;
+  const { ok } = tally(), n = R.ids.length;
+  const part = f => { const ids = R.ids.filter(f); const k = ids.filter(id => isOk(byId[id], R.ans[id])).length; return ids.length ? `${k} / ${ids.length}` : '–'; };
+  const wrong = R.ids.map((id, i) => [id, i]).filter(([id]) => !isOk(byId[id], R.ans[id]));
+  const split = R.set === 'predicted'
+    ? `<div><b>${part(id => byId[id].kind === 'repeat')}</b><span>Confirmed repeats</span></div><div><b>${part(id => byId[id].kind === 'variant')}</b><span>New on recurring topics</span></div><div><b>${part(id => byId[id].kind === 'new')}</b><span>New 2026 material</span></div>`
+    : `<div><b>${part(id => tierOf(byId[id]) === 'hot')}</b><span>Very likely topics</span></div><div><b>${part(id => tierOf(byId[id]) === 'likely')}</b><span>Likely topics</span></div><div><b>${part(id => !tierOf(byId[id]))}</b><span>Other topics</span></div>`;
+  const el = document.getElementById('results');
+  el.className = 'card results show';
+  el.innerHTML = `<div class="cardbody"><p class="topic">Round finished and saved to your history</p><p class="qtext" style="margin-bottom:4px">${ok} of ${n} correct (${Math.round(ok / n * 100)}%)</p>
+    <div class="split">${split}</div>
+    ${wrong.length ? `<ul class="rlist">${wrong.map(([id, i]) => `<li><button data-go="${i}">Q${i + 1} · ${esc(byId[id].question)}</button></li>`).join('')}</ul>` : '<p>No mistakes in this round.</p>'}
+    <div class="navrow" style="padding:16px 0 0;justify-content:flex-start">${wrong.length ? `<button class="btn pri" id="retry">Retry the ${wrong.length} missed</button>` : ''}<button class="btn" id="again">New round</button></div></div>`;
+  logRound(true);
+  render();
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function retryMissed() {
+  const ids = R.ids.filter(id => !isOk(byId[id], R.ans[id]));
+  newRound(S.shuffle ? shuffled(ids) : ids, 'practice', R.set + '-retry');
+  document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function answer(oi) {
+  const id = R.ids[R.idx];
+  if (R.done || (R.mode === 'practice' && R.ans[id] !== undefined)) return;
+  R.ans[id] = oi;
+  R.ms[id] = Date.now() - (R.shown[id] || Date.now());
+  R.at[id] = new Date().toISOString();
+  logRound(false);
+  render();
+}
+function go(i) { if (!R) return; R.idx = Math.max(0, Math.min(R.ids.length - 1, i)); render(); }
+function next() {
+  if (!R || !R.ids.length) return;
+  if (R.idx < R.ids.length - 1) return go(R.idx + 1);
+  if (!R.done && R.mode === 'exam') { const left = R.ids.length - tally().answered; if (left && !document.getElementById('submit').dataset.confirm) { const b = document.getElementById('next'); b.textContent = `${left} unanswered. Submit anyway?`; document.getElementById('submit').dataset.confirm = '1'; return; } }
+  finish();
+}
+
+/* ---------- history log ---------- */
+const LOG = { db: null, uid: null, state: 'local', rounds: store.get('rounds', {}), chain: Promise.resolve() };
+function roundDoc() {
+  const { ok, answered } = tally();
+  return { v: 1, id: R.id, set: R.set, mode: R.mode, filter: R.filter, n: R.ids.length, answered, correct: ok,
+    startedAt: R.startedAt, updatedAt: new Date().toISOString(), finishedAt: R.done ? new Date().toISOString() : null,
+    events: R.ids.filter(id => R.ans[id] !== undefined || R.done).map(id => {
+      const q = byId[id];
+      return { q: id, t: q.topic, k: kindOf(q), c: R.ans[id] === undefined ? null : R.ans[id], a: q.answer, ok: isOk(q, R.ans[id]) ? 1 : 0, ms: R.ms[id] || null, at: R.at[id] || null };
+    }) };
+}
+function logRound(final) {
+  if (!R) return;
+  const doc = roundDoc();
+  LOG.rounds[doc.id] = doc;
+  const ids = Object.keys(LOG.rounds).sort((a, b) => (LOG.rounds[a].startedAt || '').localeCompare(LOG.rounds[b].startedAt || ''));
+  while (ids.length > 300) delete LOG.rounds[ids.shift()];
+  store.set('rounds', LOG.rounds);
+  if (LOG.db) {
+    const body = JSON.parse(JSON.stringify(doc));
+    LOG.chain = LOG.chain.then(() => LOG.db.doc(`logs/${LOG.uid}/rounds/${body.id}`).set(body))
+      .then(() => final ? LOG.db.doc(`logs/${LOG.uid}`).set({ updatedAt: body.updatedAt, lastRound: body.id }) : null)
+      .catch(e => { if (e && (e.code === 'quota_exceeded' || e.code === 'invalid_argument' || e.code === 'revoked')) { LOG.state = 'error'; } });
+  }
+  if (!document.getElementById('view-history').hidden) renderHistory();
+}
+async function initLog() {
+  try {
+    const c = window.claude;
+    if (!c || !c.use) { LOG.state = 'local'; renderHistory(); return; }
+    const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
+    const uid = user ? await user.id() : null;
+    if (!db || !uid) { LOG.state = 'local'; renderHistory(); return; }
+    let timer = setTimeout(() => { LOG.state = 'slow'; renderHistory(); }, 10000);
+    const snap = await db.collection(`logs/${uid}/rounds`).get();
+    clearTimeout(timer);
+    LOG.db = db; LOG.uid = uid; LOG.state = 'db';
+    const remote = {};
+    snap.docs.forEach(d => { if (d.exists) remote[d.id] = d.data(); });
+    // upload rounds kept only in this browser
+    Object.keys(LOG.rounds).forEach(k => { if (!remote[k]) { const body = JSON.parse(JSON.stringify(LOG.rounds[k])); LOG.chain = LOG.chain.then(() => db.doc(`logs/${uid}/rounds/${k}`).set(body)).catch(() => {}); } });
+    LOG.chain = LOG.chain.then(() => db.doc(`logs/${uid}`).set({ updatedAt: new Date().toISOString(), lastRound: null })).catch(() => {});
+    Object.keys(remote).forEach(k => { if (!LOG.rounds[k] || (remote[k].updatedAt || '') > (LOG.rounds[k].updatedAt || '')) LOG.rounds[k] = remote[k]; });
+    store.set('rounds', LOG.rounds);
+  } catch (e) { LOG.state = 'local'; }
+  renderHistory();
+}
+
+function stats() {
+  const rounds = Object.values(LOG.rounds).filter(r => r && Array.isArray(r.events));
+  const ev = []; rounds.forEach(r => r.events.forEach(e => { if (e && e.c !== null && e.c !== undefined) ev.push(e); }));
+  const byT = {}, byK = {}, byQ = {};
+  ev.forEach(e => {
+    const t = byT[e.t] = byT[e.t] || { n: 0, ok: 0 }; t.n++; t.ok += e.ok ? 1 : 0;
+    const k = byK[e.k] = byK[e.k] || { n: 0, ok: 0 }; k.n++; k.ok += e.ok ? 1 : 0;
+    const q = byQ[e.q] = byQ[e.q] || { n: 0, miss: 0 }; q.n++; q.miss += e.ok ? 0 : 1;
+  });
+  const topics = Object.entries(byT).map(([k, v]) => ({ k, ...v, p: v.ok / v.n })).sort((a, b) => a.p - b.p || b.n - a.n);
+  const missed = Object.entries(byQ).filter(([, v]) => v.miss >= 2).sort((a, b) => b[1].miss - a[1].miss);
+  const ok = ev.filter(e => e.ok).length;
+  rounds.sort((a, b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
+  const predBest = rounds.filter(r => r.set === 'predicted' && r.finishedAt).reduce((m, r) => Math.max(m, r.correct || 0), -1);
+  return { rounds, ev, topics, byK, missed, ok, predBest };
+}
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+function renderHistory() {
+  const s = stats();
+  const st = document.getElementById('hstatus');
+  st.textContent = LOG.state === 'db' ? 'Saved to this artifact’s database. Claude can read it directly: ask Claude to analyse your quiz history.'
+    : LOG.state === 'slow' ? 'The database has not answered yet, so this view shows the history kept in this browser.'
+    : LOG.state === 'error' ? 'The database refused a write, so new answers are only kept in this browser. Use "Copy summary for Claude" to share them.'
+    : 'History is kept in this browser only (the artifact database is unavailable in this view). Use "Copy summary for Claude" to share it.';
+  document.getElementById('hstats').innerHTML = [[s.rounds.length, 'rounds'], [s.ev.length, 'answers logged'], [s.ev.length ? pct(s.ok, s.ev.length) + '%' : '–', 'correct overall'], [s.predBest >= 0 ? s.predBest + ' / 25' : '–', 'best predicted-exam score']]
+    .map(([b, l]) => `<div><b>${esc(b)}</b><span>${l}</span></div>`).join('');
+  const meter = p => `<div class="meter"><i class="${p < .6 ? 'lo' : p < .8 ? 'mid' : ''}" style="width:${Math.round(p * 100)}%"></i></div>`;
+  document.getElementById('htopics').innerHTML = s.topics.length ? s.topics.map(t => `<div class="trow"><span>${esc(topicLabel(t.k))}</span><span class="num">${t.ok}/${t.n} · ${pct(t.ok, t.n)}%</span>${meter(t.p)}</div>`).join('') : '<p class="empty2">No answers yet. Finish a few questions in the Quiz tab.</p>';
+  document.getElementById('hkinds').innerHTML = Object.keys(KIND).filter(k => s.byK[k]).map(k => `<div class="trow"><span>${KIND[k]}</span><span class="num">${s.byK[k].ok}/${s.byK[k].n} · ${pct(s.byK[k].ok, s.byK[k].n)}%</span>${meter(s.byK[k].ok / s.byK[k].n)}</div>`).join('') || '<p class="empty2">Nothing yet.</p>';
+  document.getElementById('hmissed').innerHTML = s.missed.length ? `<ul class="rlist">${s.missed.slice(0, 10).map(([id, v]) => `<li>${esc(byId[id] ? byId[id].question : id)} <span style="color:var(--bad)">· missed ${v.miss}×</span></li>`).join('')}</ul>` : '<p class="empty2">No question missed twice yet.</p>';
+  document.getElementById('hrounds').innerHTML = s.rounds.length ? s.rounds.slice(0, 8).map(r => `<div class="trow"><span>${esc(new Date(r.startedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))} · ${esc(({ predicted: 'Predicted 2026', kahoot: 'Kahoot', older: 'Confirmed 2018–21', official: 'Past exams' })[r.set] || String(r.set))} · ${esc(r.mode)}${r.finishedAt ? '' : ' (unfinished)'}</span><span class="num">${esc(r.correct)}/${esc(r.answered)}</span>${meter(r.answered ? r.correct / r.answered : 0)}</div>`).join('') : '<p class="empty2">No rounds yet.</p>';
+}
+function summaryText() {
+  const s = stats();
+  const lines = [`IIKG3020 drill history, exported ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`,
+    `${s.rounds.length} rounds, ${s.ev.length} answers, ${pct(s.ok, s.ev.length)}% correct. Best predicted-2026 score: ${s.predBest >= 0 ? s.predBest + '/25' : 'none'}.`, '', 'By topic (weakest first):'];
+  s.topics.forEach(t => lines.push(`- ${topicLabel(t.k)}: ${t.ok}/${t.n} (${pct(t.ok, t.n)}%)`));
+  lines.push('', 'By question type:');
+  Object.keys(KIND).forEach(k => { if (s.byK[k]) lines.push(`- ${KIND[k]}: ${s.byK[k].ok}/${s.byK[k].n} (${pct(s.byK[k].ok, s.byK[k].n)}%)`); });
+  lines.push('', 'Wrong answers (question id | topic | picked -> correct):');
+  const seen = new Set();
+  s.rounds.forEach(r => r.events.forEach(e => { if (!e.ok && e.c !== null && byId[e.q]) { const key = e.q + ':' + e.c; if (seen.has(key)) return; seen.add(key); const q = byId[e.q]; lines.push(`- ${e.q} | ${topicLabel(e.t)} | ${q.question.slice(0, 90)} | picked "${q.options[e.c]}" -> "${ansText(q)}"`); } }));
+  lines.push('', 'Recent rounds:');
+  s.rounds.slice(0, 10).forEach(r => lines.push(`- ${r.startedAt} ${r.set} ${r.mode}: ${r.correct}/${r.answered}${r.finishedAt ? '' : ' (unfinished)'}`));
+  return lines.join('\n');
+}
+async function clearLog() {
+  const ids = Object.keys(LOG.rounds);
+  LOG.rounds = {}; store.set('rounds', {});
+  if (LOG.db) for (const k of ids) { try { await LOG.db.doc(`logs/${LOG.uid}/rounds/${k}`).delete(); } catch (e) {} }
+  renderHistory();
+}
+function drillWeak() {
+  const s = stats();
+  const weak = s.topics.filter(t => t.n >= 2 && t.p < 1).slice(0, 3).map(t => t.k);
+  const keys = weak.length ? weak : s.topics.slice(0, 3).map(t => t.k);
+  if (!keys.length) { document.getElementById('copied').textContent = 'Answer some questions first.'; return; }
+  const ids = Q.concat(P.filter(p => p.kind !== 'repeat'), K, OL).filter(q => keys.includes(q.topic)).map(q => q.id);
+  location.hash = 'quiz';
+  newRound(shuffled(ids), 'practice', 'weak-topics');
+  document.getElementById('poolinfo').textContent = `Drilling your weakest topics: ${keys.map(topicLabel).join(', ')} (${ids.length} questions).`;
+}
+
+/* ---------- repeat map ---------- */
+function renderMap() {
+  const topics = D.topics.filter(t => t.years.length);
+  const hot = topics.filter(t => t.tier === 'hot'), likely = topics.filter(t => t.tier === 'likely');
+  const qHot = Q.filter(q => tierOf(q) === 'hot').length, qLikely = Q.filter(q => tierOf(q) === 'likely').length;
+  const reused = Q.filter(q => q.twins).length;
+  document.getElementById('mapfinding').textContent = `${hot.length} topics either appeared in all three recent exams or in at least five of the seven since 2018. They cover ${qHot} of the 95 questions with official answers, and ${likely.length} more topics cover another ${qLikely}. ${reused} questions were reused almost word for word between the 2023, 2024 and 2025 exams.`;
+  document.getElementById('mapstats').innerHTML = [[qHot, 'questions on very likely topics'], [qLikely, 'on likely topics'], [reused, 'reused questions']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const head = `<thead><tr><th class="tl">Topic</th>${YEARS.map(y => `<th>${y}</th>`).join('')}<th>2026 L13</th><th>Questions</th><th></th></tr></thead>`;
+  const rows = topics.map(t => `<tr class="${t.tier}"><td class="tl">${t.tier === 'hot' ? '<span class="badge b-hot" style="margin-right:6px">Very likely</span>' : t.tier === 'likely' ? '<span class="badge b-likely" style="margin-right:6px">Likely</span>' : ''}${esc(t.label)}</td>${YEARS.map(y => `<td class="yr"><span class="dot ${t.years.includes(y) ? (y >= 2023 ? 'on rec' : 'on') : ''}" title="${y}"></span></td>`).join('')}<td class="yr">${t.l13 ? '<span class="dot l13" title="On wrap-up lecture slides"></span>' : ''}</td><td>${t.count}</td><td><button class="drill" data-topic="${esc(t.key)}">Drill</button></td></tr>`).join('');
+  document.getElementById('maptable').innerHTML = head + `<tbody>${rows}</tbody>`;
+}
+
+const VIEWS = ['quiz', 'repeats', 'history'];
+function showView(v) {
+  VIEWS.forEach(x => { document.getElementById('view-' + x).hidden = x !== v; document.getElementById('tab-' + x).setAttribute('aria-selected', x === v); });
+  if (v === 'history') renderHistory();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.set) { S.set = b.dataset.set; S.topic = null; if (S.set === 'predicted') S.mode = 'exam'; if (S.set === 'kahoot' || S.set === 'older') S.mode = 'practice'; renderSetup(); return; }
+  if (b.dataset.src) { const s = b.dataset.src; S.src = S.src.includes(s) ? S.src.filter(x => x !== s) : [...S.src, s]; renderSetup(); return; }
+  if (b.dataset.focus) { S.focus = b.dataset.focus; S.topic = null; renderSetup(); return; }
+  if (b.dataset.mode) { S.mode = b.dataset.mode; renderSetup(); return; }
+  if (b.dataset.topic) { S.topic = b.dataset.topic; S.set = 'official'; S.mode = 'practice'; renderSetup(); start(); location.hash = 'quiz'; return; }
+  if (b.dataset.go !== undefined) { go(+b.dataset.go); document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  if (b.dataset.oi !== undefined) { answer(+b.dataset.oi); return; }
+  switch (b.id) {
+    case 'shuf': S.shuffle = !S.shuffle; renderSetup(); break;
+    case 'start': start(); break;
+    case 'prev': go(R.idx - 1); break;
+    case 'next': next(); break;
+    case 'submit': if (b.dataset.confirm) finish(); else { const left = R.ids.length - tally().answered; if (left) { b.textContent = `${left} unanswered. Click again to submit`; b.dataset.confirm = '1'; } else finish(); } break;
+    case 'retry': retryMissed(); break;
+    case 'again': start(); document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
+    case 'tab-quiz': location.hash = 'quiz'; break;
+    case 'tab-repeats': location.hash = 'repeats'; break;
+    case 'tab-history': location.hash = 'history'; break;
+    case 'drillweak': drillWeak(); break;
+    case 'copylog': {
+      const txt = summaryText(), dump = document.getElementById('dump'), note = document.getElementById('copied');
+      dump.value = txt; dump.classList.add('show');
+      const done = () => { note.textContent = 'Copied. Paste it into the chat with Claude.'; };
+      try { navigator.clipboard.writeText(txt).then(done, () => { dump.select(); note.textContent = 'Select the text below and copy it.'; }); } catch (err) { dump.select(); note.textContent = 'Select the text below and copy it.'; }
+      break;
+    }
+    case 'clearlog':
+      if (b.dataset.confirm) { delete b.dataset.confirm; b.textContent = 'Clear history'; clearLog(); document.getElementById('copied').textContent = 'History cleared.'; }
+      else { b.dataset.confirm = '1'; b.textContent = 'Click again to delete all history'; }
+      break;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!R || document.getElementById('view-quiz').hidden || e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toUpperCase(), map = { '1': 0, '2': 1, '3': 2, '4': 3, A: 0, B: 1, C: 2, D: 3 };
+  if (k in map && R.ids.length) { answer(R.perm[R.ids[R.idx]][map[k]]); e.preventDefault(); }
+  else if (e.key === 'ArrowRight' || e.key === 'Enter') { if (e.target.closest('button') && e.key === 'Enter') return; next(); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { go(R.idx - 1); e.preventDefault(); }
+});
+const route = () => { const h = location.hash.slice(1); showView(VIEWS.includes(h) ? h : 'quiz'); };
+window.addEventListener('hashchange', route);
+
+renderSetup();
+renderMap();
+start();
+route();
+initLog();
+}
+</script>
+</body>
+</html>

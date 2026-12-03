@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+<script src="assets/js/auth.js"></script>
+<script>Auth.require();</script>
+</head>
+<body>
+<nav class="topbar" id="topbar"></nav>
+<p class="loading" id="loading">Loading questions…</p>
+
+<div id="app" hidden>
+<header class="band">
+  <div class="wrap">
+    <a class="backlink" href="index.html">← All subjects</a>
+    <h1 id="title"></h1>
+    <p class="sub" id="intro"></p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-quiz" aria-selected="true">Quiz</button>
+      <button class="tab" role="tab" id="tab-repeats" aria-selected="false">Repeat map</button>
+      <button class="tab" role="tab" id="tab-history" aria-selected="false">History</button>
+    </div>
+  </div>
+</header>
+
+<section class="band view" id="view-quiz" style="padding-top:8px">
+  <div class="wrap">
+    <div class="setup">
+      <div class="grp" id="grp-set"><span>Question set</span><div class="seg" id="set"></div></div>
+      <div class="grp" id="grp-src"><span>Exams</span><div class="seg" id="src"></div></div>
+      <div class="grp" id="grp-focus"><span>Focus</span><div class="seg" id="focus"></div></div>
+      <div class="grp"><span>Mode</span><div class="seg" id="mode"></div></div>
+      <div class="grp"><span>Order</span><div class="seg"><button class="chip" id="shuf" aria-pressed="true">Shuffle</button></div></div>
+      <button class="go" id="start">Start new round</button>
+      <p class="poolinfo" id="poolinfo"></p>
+    </div>
+    <div class="pinfo" id="pinfo">
+      <p id="pinfotext"></p>
+      <div class="mix" id="pmix"></div>
+    </div>
+
+    <div class="main">
+      <div>
+        <article class="card" id="card"></article>
+        <div class="card results" id="results" style="margin-top:20px"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2 id="scorelabel">Score</h2>
+          <div class="score" id="score">0<small> / 0</small></div>
+          <div class="bar"><i id="scorebar" style="width:0%"></i></div>
+        </div>
+        <div class="panel">
+          <h2>Questions in this round</h2>
+          <div class="grid" id="nav"></div>
+          <div class="legend"><span><i style="background:var(--pink)"></i>Very likely</span><span><i style="background:var(--sky)"></i>Likely</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band view" id="view-repeats" hidden style="padding-top:8px">
+  <div class="wrap">
+    <div class="mapintro">
+      <div>
+        <h2 style="font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em" id="maptitle"></h2>
+        <p id="mapfinding"></p>
+      </div>
+      <div class="stats" id="mapstats"></div>
+    </div>
+    <div class="scroll"><table id="maptable"></table></div>
+    <p class="note" id="mapnote"></p>
+  </div>
+</section>
+
+<section class="band view" id="view-history" hidden style="padding-top:8px">
+  <div class="wrap">
+    <h2 style="font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em">Your answer history</h2>
+    <p class="hstatus" id="hstatus"></p>
+    <div class="stats" id="hstats"></div>
+    <div class="hgrid">
+      <div class="panel"><h2>Accuracy by topic, weakest first</h2><div id="htopics"></div></div>
+      <div style="display:grid;gap:20px">
+        <div class="panel"><h2>By question type</h2><div id="hkinds"></div></div>
+        <div class="panel"><h2>Missed more than once</h2><div id="hmissed"></div></div>
+        <div class="panel"><h2>Recent rounds</h2><div id="hrounds"></div></div>
+      </div>
+    </div>
+    <div class="hbtns">
+      <button class="btn pri" id="drillweak">Drill my 3 weakest topics</button>
+      <button class="btn" id="copylog">Copy summary for Claude</button>
+      <button class="btn" id="clearlog">Clear history</button>
+      <span class="copied" id="copied"></span>
+    </div>
+    <textarea class="dump" id="dump" readonly aria-label="History summary"></textarea>
+  </div>
+</section>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/quiz.js"></script>
+</body>
+</html>

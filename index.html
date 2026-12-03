@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDIGSEC exam drill</title>
+<meta name="description" content="Multiple-choice exam drills for the BDIGSEC bachelor at NTNU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+<nav class="topbar" id="topbar"></nav>
+
+<!-- Logged out: login card -->
+<section class="band" id="view-login" hidden>
+  <div class="wrap">
+    <form class="login" id="loginform" autocomplete="off" novalidate>
+      <h2>Log in to practise</h2>
+      <p>Pick a name and a PIN. The first time you use a name on this device, a profile is created for it.</p>
+      <div class="known" id="known"></div>
+      <label class="field"><span>Name</span><input id="name" name="name" maxlength="32" required autocomplete="username"></label>
+      <label class="field"><span>PIN (4–8 digits)</span><input id="pin" name="pin" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" required autocomplete="current-password"></label>
+      <button class="go" type="submit" id="loginbtn">Log in</button>
+      <p class="err" id="loginerr" role="alert"></p>
+      <p class="fine">Profiles and answer history are stored only in this browser. The PIN keeps people who share a computer apart; it is not a password for your NTNU account, so do not reuse one.</p>
+    </form>
+  </div>
+</section>
+
+<!-- Logged in: subject selector -->
+<header class="band" id="view-home-head" hidden>
+  <div class="wrap">
+    <h1>Exam drill</h1>
+    <p class="sub">Practise past exam questions subject by subject. Pick a subject to start a round; your answers are logged so you can see which topics need more work.</p>
+  </div>
+</header>
+<section class="band" id="view-home" hidden style="padding-top:0">
+  <div class="wrap">
+    <div class="subjhead">
+      <div class="seg" id="filter" role="group" aria-label="Show"></div>
+      <input class="search" id="q" type="search" placeholder="Search subjects" aria-label="Search subjects">
+    </div>
+    <div id="sems"></div>
+    <p class="note" id="regnote"></p>
+  </div>
+</section>
+
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+{
+const { esc, loadJSON, progress, topbar } = Common;
+const params = new URLSearchParams(location.search);
+let REG = null, F = { show: 'all', q: '' };
+
+function showLogin() {
+  topbar(null);
+  document.getElementById('view-login').hidden = false;
+  ['view-home-head', 'view-home'].forEach(id => document.getElementById(id).hidden = true);
+  const known = Auth.profiles();
+  document.getElementById('known').innerHTML = known.length
+    ? known.map(p => `<button type="button" class="chip" data-name="${esc(p.name)}">${esc(p.name)}</button>`).join('') : '';
+  document.getElementById(known.length ? 'pin' : 'name').focus();
+}
+
+async function showHome(user) {
+  topbar(user);
+  document.getElementById('view-login').hidden = true;
+  ['view-home-head', 'view-home'].forEach(id => document.getElementById(id).hidden = false);
+  if (!REG) {
+    try { REG = await loadJSON('data/subjects.json'); }
+    catch (e) { document.getElementById('sems').innerHTML = `<p class="err">Could not load the subject list (${esc(e.message)}). If you opened the file directly, run a local server instead: <code>python3 -m http.server</code>.</p>`; return; }
+  }
+  renderHome(user);
+}
+
+function renderHome(user) {
+  const ready = REG.subjects.filter(s => s.file).length;
+  document.getElementById('filter').innerHTML = [['all', 'All subjects'], ['ready', `With questions (${ready})`]]
+    .map(([k, l]) => `<button class="chip" data-show="${k}" aria-pressed="${F.show === k}">${l}</button>`).join('');
+  const q = F.q.trim().toLocaleLowerCase('nb');
+  // Search matches the course code too, but the code is never shown.
+  const match = s => (F.show === 'all' || s.file) && (!q || s.name.toLocaleLowerCase('nb').includes(q) || s.code.toLowerCase().includes(q));
+  const html = REG.semesters.map(sem => {
+    const list = REG.subjects.filter(s => s.semester === sem.n && match(s));
+    if (!list.length) return '';
+    return `<div class="sem"><h2>${esc(sem.label)}</h2><div class="subjects">${list.map(s => card(s, user)).join('')}</div></div>`;
+  }).join('');
+  document.getElementById('sems').innerHTML = html || '<p class="empty2" style="margin-top:20px">No subjects match.</p>';
+  document.getElementById('regnote').textContent = `${REG.subjects.length} subjects, ${ready} with questions so far. Subjects without questions are placeholders until someone adds a question bank.`;
+}
+
+function card(s, user) {
+  if (!s.file) return `<div class="subj soon" aria-disabled="true"><span class="nm">${esc(s.name)}</span><span class="meta"><span class="badge">Coming soon</span></span></div>`;
+  const p = progress(user.id, s.slug);
+  const prog = p.answers ? `${p.correct}/${p.answers} correct across ${p.rounds} round${p.rounds === 1 ? '' : 's'}` : 'Not started yet';
+  return `<a class="subj ready" href="quiz.html?s=${encodeURIComponent(s.slug)}"><span class="nm">${esc(s.name)}</span>
+    <span class="prog">${esc(prog)}</span>
+    <span class="meta"><span class="badge b-off">${s.questions} questions</span></span></a>`;
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.name) { document.getElementById('name').value = b.dataset.name; document.getElementById('pin').focus(); }
+  if (b.dataset.show) { F.show = b.dataset.show; renderHome(Auth.current()); }
+});
+document.getElementById('q').addEventListener('input', e => { F.q = e.target.value; renderHome(Auth.current()); });
+document.getElementById('loginform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = document.getElementById('loginerr'), btn = document.getElementById('loginbtn');
+  err.textContent = ''; btn.disabled = true;
+  try {
+    const u = await Auth.login(document.getElementById('name').value, document.getElementById('pin').value);
+    document.getElementById('pin').value = '';
+    const next = Auth.safeNext(params.get('next'));
+    if (next) { location.href = next; return; }
+    history.replaceState(null, '', 'index.html');
+    showHome(u);
+  } catch (ex) { err.textContent = ex.user ? ex.message : 'Login failed: ' + ex.message; }
+  btn.disabled = false;
+});
+
+const user = Auth.current();
+if (user) showHome(user); else showLogin();
+}
+</script>
+</body>
+</html>
