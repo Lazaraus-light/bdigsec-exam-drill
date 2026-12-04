@@ -1,0 +1,105 @@
+{
+  "subject": {
+    "slug": "datakommunikasjon-og-nettverk",
+    "name": "Datakommunikasjon og nettverk",
+    "code": "DCST1006",
+    "intro": "{count} spørsmål: flervalgsoppgavene fra eksamenene i 2021, 2023 og 2024 med fasit, skriveoppgavene fra 2023 gjort om til flervalg ut fra sensorveiledningen, og øvingsspørsmål med regneeksempler fra CCNA 1 og CCNA 2 (subnetting, IPv6, TCP, VLAN, STP, EtherChannel, DHCP og svitsjsikkerhet). Spørsmål som gikk igjen på flere eksamener er koblet sammen.",
+    "examSize": 25,
+    "mapTitle": "DHCP, IPv6, VLAN og svitsjsikkerhet går igjen hvert år",
+    "mapNote": "Very likely betyr at temaet var med på alle tre eksamenene (2021, 2023 og 2024). Likely betyr to av tre. Øvingsspørsmålene fra CCNA teller ikke med i årstallene. Oppgaver som trenger en figur eller en kommandoutskrift som ikke finnes i teksten (STP-topologier, MAC-tabeller, rutingtabeller), er utelatt.",
+    "kindLabels": {
+      "official": "Eksamen, fasit",
+      "practice": "Øvingsspørsmål"
+    },
+    "updated": "2026-12-03"
+  },
+  "sets": [
+    {
+      "key": "bank",
+      "label": "Eksamener og CCNA-øving",
+      "kind": "official",
+      "answerLabel": "Svaret",
+      "filters": true,
+      "defaultMode": "practice",
+      "groups": [
+        {
+          "key": "V21",
+          "label": "2021",
+          "year": 2021
+        },
+        {
+          "key": "V23",
+          "label": "2023",
+          "year": 2023
+        },
+        {
+          "key": "V24",
+          "label": "2024",
+          "year": 2024
+        },
+        {
+          "key": "CCNA",
+          "label": "CCNA-øving"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "key": "modeller",
+      "label": "Lagmodeller og innkapsling"
+    },
+    {
+      "key": "fysisk",
+      "label": "Fysisk lag og kabler"
+    },
+    {
+      "key": "ethernet",
+      "label": "Ethernet, MAC og svitsjing"
+    },
+    {
+      "key": "ipv4",
+      "label": "IPv4-adressering og subnetting"
+    },
+    {
+      "key": "ipv6",
+      "label": "IPv6-adressering, SLAAC og NDP"
+    },
+    {
+      "key": "transport",
+      "label": "TCP og UDP"
+    },
+    {
+      "key": "app",
+      "label": "Applikasjonslaget (DNS, HTTP, e-post)"
+    },
+    {
+      "key": "dhcp",
+      "label": "DHCPv4 og DHCPv6"
+    },
+    {
+      "key": "ios",
+      "label": "Cisco IOS og grunnkonfigurasjon"
+    },
+    {
+      "key": "vlan",
+      "label": "VLAN, trunk og inter-VLAN-ruting"
+    },
+    {
+      "key": "stp",
+      "label": "STP og EtherChannel"
+    },
+    {
+      "key": "l2sec",
+      "label": "Svitsjsikkerhet (port security, snooping, DAI)"
+    },
+    {
+      "key": "ruting",
+      "label": "Ruting og FHRP"
+    },
+    {
+      "key": "nett",
+      "label": "Nettverk generelt (QoS, ICMP)"
+    }
+  ]
+}

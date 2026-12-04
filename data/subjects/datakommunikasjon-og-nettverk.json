@@ -1,0 +1,2451 @@
+{
+ "schema": 1,
+ "subject": {
+  "slug": "datakommunikasjon-og-nettverk",
+  "name": "Datakommunikasjon og nettverk",
+  "code": "DCST1006",
+  "intro": "118 spørsmål: flervalgsoppgavene fra eksamenene i 2021, 2023 og 2024 med fasit, skriveoppgavene fra 2023 gjort om til flervalg ut fra sensorveiledningen, og øvingsspørsmål med regneeksempler fra CCNA 1 og CCNA 2 (subnetting, IPv6, TCP, VLAN, STP, EtherChannel, DHCP og svitsjsikkerhet). Spørsmål som gikk igjen på flere eksamener er koblet sammen.",
+  "examSize": 25,
+  "mapTitle": "DHCP, IPv6, VLAN og svitsjsikkerhet går igjen hvert år",
+  "mapNote": "Very likely betyr at temaet var med på alle tre eksamenene (2021, 2023 og 2024). Likely betyr to av tre. Øvingsspørsmålene fra CCNA teller ikke med i årstallene. Oppgaver som trenger en figur eller en kommandoutskrift som ikke finnes i teksten (STP-topologier, MAC-tabeller, rutingtabeller), er utelatt.",
+  "kindLabels": {
+   "official": "Eksamen, fasit",
+   "practice": "Øvingsspørsmål"
+  },
+  "updated": "2026-12-03",
+  "years": [
+   2021,
+   2023,
+   2024
+  ],
+  "recentYears": [
+   2021,
+   2023,
+   2024
+  ]
+ },
+ "sets": [
+  {
+   "key": "bank",
+   "label": "Eksamener og CCNA-øving",
+   "kind": "official",
+   "answerLabel": "Svaret",
+   "filters": true,
+   "defaultMode": "practice",
+   "groups": [
+    {
+     "key": "V21",
+     "label": "2021",
+     "year": 2021
+    },
+    {
+     "key": "V23",
+     "label": "2023",
+     "year": 2023
+    },
+    {
+     "key": "V24",
+     "label": "2024",
+     "year": 2024
+    },
+    {
+     "key": "CCNA",
+     "label": "CCNA-øving"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "key": "modeller",
+   "label": "Lagmodeller og innkapsling",
+   "years": [
+    2021,
+    2024
+   ],
+   "tier": "likely",
+   "flag": false
+  },
+  {
+   "key": "fysisk",
+   "label": "Fysisk lag og kabler",
+   "years": [
+    2024
+   ],
+   "tier": "",
+   "flag": false
+  },
+  {
+   "key": "ethernet",
+   "label": "Ethernet, MAC og svitsjing",
+   "years": [
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "ipv4",
+   "label": "IPv4-adressering og subnetting",
+   "years": [
+    2021,
+    2023
+   ],
+   "tier": "likely",
+   "flag": false
+  },
+  {
+   "key": "ipv6",
+   "label": "IPv6-adressering, SLAAC og NDP",
+   "years": [
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "transport",
+   "label": "TCP og UDP",
+   "years": [
+    2023,
+    2024
+   ],
+   "tier": "likely",
+   "flag": false
+  },
+  {
+   "key": "app",
+   "label": "Applikasjonslaget (DNS, HTTP, e-post)",
+   "years": [
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "dhcp",
+   "label": "DHCPv4 og DHCPv6",
+   "years": [
+    2021,
+    2024
+   ],
+   "tier": "likely",
+   "flag": false
+  },
+  {
+   "key": "ios",
+   "label": "Cisco IOS og grunnkonfigurasjon",
+   "years": [
+    2024
+   ],
+   "tier": "",
+   "flag": false
+  },
+  {
+   "key": "vlan",
+   "label": "VLAN, trunk og inter-VLAN-ruting",
+   "years": [
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "stp",
+   "label": "STP og EtherChannel",
+   "years": [
+    2021,
+    2023,
+    2024
+   ],
+   "tier": "hot",
+   "flag": false
+  },
+  {
+   "key": "l2sec",
+   "label": "Svitsjsikkerhet (port security, snooping, DAI)",
+   "years": [
+    2021,
+    2024
+   ],
+   "tier": "likely",
+   "flag": false
+  },
+  {
+   "key": "ruting",
+   "label": "Ruting og FHRP",
+   "years": [
+    2021
+   ],
+   "tier": "",
+   "flag": false
+  },
+  {
+   "key": "nett",
+   "label": "Nettverk generelt (QoS, ICMP)",
+   "years": [
+    2024
+   ],
+   "tier": "",
+   "flag": false
+  }
+ ],
+ "questions": [
+  {
+   "id": "V24-2",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ethernet",
+   "question": "Hva er rett om adressering i et pakkesvitsjet nett?",
+   "options": [
+    "IPv4-adresser har 48 bit, f.eks. 158.38.50.20",
+    "Første halvdel av Ethernet-adressen angir produsenten av nettverkskortet",
+    "Nettverkskort behandler kun pakker som er unikt adressert til seg",
+    "En webtjener må alltid lytte på port 80"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "De første 24 bitene av MAC-adressen er OUI-en, som IEEE tildeler produsenten. IPv4-adresser har 32 bit, NIC-er tar også imot broadcast og multicast, og en webtjener kan lytte på hvilken som helst port.",
+   "source": "Eksamen vår 2024, oppgave 2; fasit i oppgavesettet med rett valg",
+   "num": 2
+  },
+  {
+   "id": "V24-3",
+   "set": "bank",
+   "group": "V24",
+   "topic": "transport",
+   "question": "Hvilket utsagn er rett for håndtering av data som har får feil sjekksummen?",
+   "options": [
+    "UDP er optimalisert for hurtighet og bruker ikke sjekksum",
+    "Dersom Ethernet mottar en ramme med feil sjekksum blir rammen forsøkt korrigert med CRC-algoritmen",
+    "Dersom TCP mottar et segment med feil sjekksum blir segmentet kastet uten å sende varsel",
+    "Dersom IPv4 mottar en pakke med feil sjekksum blir pakken kastet og avsender varslet med ICMP"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "TCP kaster segmenter med feil sjekksum stille; manglende kvittering fører til retransmisjon. UDP har sjekksum, Ethernet bare oppdager feil med CRC (retter ikke), og IPv4 sender ikke ICMP for sjekksumfeil.",
+   "source": "Eksamen vår 2024, oppgave 3; fasit i oppgavesettet med rett valg",
+   "num": 3
+  },
+  {
+   "id": "V24-4",
+   "set": "bank",
+   "group": "V24",
+   "topic": "app",
+   "question": "Hva betyr det når svaret på et DNS-navneoppslag inneholder typefelt = A?",
+   "options": [
+    "Svaret på navneoppslaget kommer fra en Autoritativ navnetjener",
+    "Svaret er Autentisert",
+    "Svaret inneholder en IPv4-adresse",
+    "Svaret inneholder et Alias for velkjente domenenavn",
+    "Svaret inneholder en IPv6-adresse"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "Typen A betyr at svaret er en IPv4-adresse. AAAA er IPv6, CNAME er alias.",
+   "source": "Eksamen vår 2024, oppgave 4; fasit i oppgavesettet med rett valg",
+   "num": 4,
+   "twins": [
+    "V21-2",
+    "V24-4"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V24-5",
+   "set": "bank",
+   "group": "V24",
+   "topic": "modeller",
+   "question": "En HTTP-melding har kommet frem til rett IP-adresse. Hvordan vet IP hvilken protokoll på laget over som pakken skal leveres til?",
+   "options": [
+    "Dette forhandles om under 3-way Handshake oppkopling",
+    "Dette er gitt av hvilken port som forbindelsen er koplet opp mot",
+    "IP har informasjon om dette i sin protokollheader",
+    "IP har alltid samme mottakerprotokoll for all trafikk"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "Protocol-feltet i IPv4 (Next Header i IPv6) forteller hvilken protokoll på laget over som skal ha nyttelasten, f.eks. 6 = TCP og 17 = UDP.",
+   "source": "Eksamen vår 2024, oppgave 5; fasit i oppgavesettet med rett valg",
+   "num": 5
+  },
+  {
+   "id": "V24-7",
+   "set": "bank",
+   "group": "V24",
+   "topic": "transport",
+   "question": "Hvordan oppnår TCP en pålitelig overføringstjeneste?",
+   "options": [
+    "Ved at mottaker sender kvitteringer til avsenderen for mottatte data",
+    "Ved å bruke en krypteringsprotokoll som sikrer at data ikke blir endret eller tuklet med under overføringen",
+    "Ved å nummerere hvert segment slik at segmentene kan sorteres i riktig rekkefølge hos mottaker",
+    "Med en flytkontrollmekanisme som justerer hastigheten på dataoverføringen basert på mottakerens evne til å håndtere dataene"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "Kvitteringer (ACK) med retransmisjon er det som gjør TCP pålitelig. Nummerering og flytkontroll hjelper, men uten kvitteringer vet ikke avsender hva som må sendes på nytt.",
+   "source": "Eksamen vår 2024, oppgave 7; fasit i oppgavesettet med rett valg",
+   "num": 7
+  },
+  {
+   "id": "V24-8",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ipv6",
+   "question": "Endenoder på et IPv6-nettverk benytter IPv6-adresser. Hvilket utsagn om adressering er korrekt?",
+   "options": [
+    "Må ha både en link-lokal- og en Global Unicast-adresse",
+    "Tilstrekkelig med en Global Unicast-adresse (GUA)",
+    "Tilstrekkelig med en Link-local-adresse (LLA)",
+    "Det er ingen spesiell type adresse endenoder må ha",
+    "Tilstrekkelig med en Unique Local-adresse (ULA)"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "En link-lokal adresse (fe80::/10) er nok til å kommunisere på eget nett; den lages automatisk. GUA trengs bare for å nå andre nett.",
+   "source": "Eksamen vår 2024, oppgave 8; fasit i oppgavesettet med rett valg",
+   "num": 8,
+   "twins": [
+    "V21-27",
+    "V24-8"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V24-9",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ipv6",
+   "question": "Hva er sammenhengen mellom IPv6 Network Prefix og Global Routing Prefix?",
+   "options": [
+    "Network Prefix og Global Routing Prefix er alltid det samme",
+    "Global Routing Prefix = Network Prefix + Interface ID",
+    "Global Routing Prefix = Network Prefix + Subnet ID",
+    "Subnet ID = Global Routing Prefix + Network Prefix",
+    "Network Prefix = Global Routing Prefix + Subnet ID"
+   ],
+   "answer": 4,
+   "kind": "official",
+   "why": "Network Prefix (typisk /64) = Global Routing Prefix fra leverandøren + Subnet ID som organisasjonen selv bestemmer.",
+   "source": "Eksamen vår 2024, oppgave 9; fasit i oppgavesettet med rett valg",
+   "num": 9,
+   "twins": [
+    "V21-23",
+    "V24-9"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V24-12",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ipv6",
+   "question": "Hvilket alternativ er en metode for dynamisk IP-adressekonfigurasjon som ikke bruker en sentral server?",
+   "options": [
+    "Stateless DHCPv6",
+    "EUI-64",
+    "Stateful DHCPv6",
+    "SLAAC",
+    "DHCPv4"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "SLAAC lar noden lage adressen selv ut fra prefikset i Router Advertisement, uten DHCP-server.",
+   "source": "Eksamen vår 2024, oppgave 12; fasit i oppgavesettet med rett valg",
+   "num": 12,
+   "twins": [
+    "V21-11",
+    "V24-12"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V24-13",
+   "set": "bank",
+   "group": "V24",
+   "topic": "dhcp",
+   "question": "DHCPv4 utveksler fire pakker ved vellykket dynamisk IPv4-konfigurasjon. Hva kalles den tredje pakken?",
+   "options": [
+    "Solicit",
+    "Request",
+    "Discover",
+    "Acknowledgment",
+    "Offer"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "DORA: Discover, Offer, Request, Acknowledgment. Den tredje er Request. Solicit hører til DHCPv6.",
+   "source": "Eksamen vår 2024, oppgave 13; fasit i oppgavesettet med rett valg",
+   "num": 13,
+   "twins": [
+    "V21-34",
+    "V24-13"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V24-16",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ethernet",
+   "question": "Hvilke av følgende adresser er gyldige som avsender-adresse for en ethernet-ramme?",
+   "options": [
+    "00:11:43:11:11:11:11",
+    "3c-6a-a7-98-da-d2",
+    "ffff.ffff.ffff",
+    "8c16.45f8.2691",
+    "ff011.34f29.22911",
+    "8c:92:5g:32:11:fc"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "kind": "official",
+   "why": "En MAC-adresse er 48 bit = 12 heksadesimale sifre, skrevet med bindestrek, kolon eller Cisco-punktum. ffff.ffff.ffff er broadcast og kan ikke være avsender; g er ikke et heksadesimalt siffer; de to andre har feil lengde.",
+   "source": "Eksamen vår 2024, oppgave 16; fasit i oppgavesettet med rett valg",
+   "num": 16
+  },
+  {
+   "id": "V24-17",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ethernet",
+   "question": "Hvilken informasjon inneholder MAC-adressetabell på en svitsj?",
+   "options": [
+    "MAC-adresser for tilkopling med SSH",
+    "MAC-adresser som er tillatt i nettet",
+    "MAC-adresser som er forbudt i nettet",
+    "MAC-adresser til noder assosiert med de forskjellige portene",
+    "MAC-adresser til kjente IP-adresser i nettet"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "MAC-adressetabellen kobler MAC-adresser til porten de ble sett på. Svitsjen lærer dem fra avsenderadressen i rammene.",
+   "source": "Eksamen vår 2024, oppgave 17; fasit i oppgavesettet med rett valg",
+   "num": 17,
+   "twins": [
+    "V21-21",
+    "V24-17"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V24-18",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ethernet",
+   "question": "Hvilket utsagn er rett for ARP-tabell på svitsj?",
+   "options": [
+    "ARP-tabellen brukes ved remote login",
+    "ARP-tabellen viser MAC-adresser for alle PC-er som er koplet til svitsjen",
+    "ARP-tabellen viser hvilke IP-adresser portene på svitsjen har",
+    "ARP-tabellen brukes for fast forwarding av pakker"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "Svitsjen videresender rammer etter MAC-tabellen, ikke ARP. ARP-tabellen gjelder bare svitsjens egen IP (administrasjons-SVI), som brukes når svitsjen selv snakker IP, f.eks. ved fjernpålogging med SSH eller Telnet.",
+   "source": "Eksamen vår 2024, oppgave 18; fasit i oppgavesettet med rett valg",
+   "num": 18
+  },
+  {
+   "id": "V24-22",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ethernet",
+   "question": "Når vi benytter IP over Ethernet brukes...",
+   "options": [
+    "kun MAC-adresser",
+    "enten IP-adresser eller MAC-adresser (valgfritt)",
+    "kun IP-adresser",
+    "ikke adresser (siden nettverket er et multiaksessnettverk)",
+    "både IP- og MAC-adresser"
+   ],
+   "answer": 4,
+   "kind": "official",
+   "why": "IP-adressen sier hvor pakken skal ende opp; MAC-adressen sier hvilken node på det lokale Ethernet-et rammen skal til. ARP kobler de to.",
+   "source": "Eksamen vår 2024, oppgave 22; fasit i oppgavesettet med rett valg",
+   "num": 22
+  },
+  {
+   "id": "V24-28",
+   "set": "bank",
+   "group": "V24",
+   "topic": "ios",
+   "question": "Hvilket operasjonsmodus gjengir dette promptet: Switch(config-if)#",
+   "options": [
+    "If-Else Configuration Mode",
+    "User EXEC mode",
+    "Line Configuration Mode",
+    "Interface Configuration Mode",
+    "Global Configuration Mode"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "(config-if)# er interface-konfigurasjonsmodus, som man kommer til fra global konfigurasjon med f.eks. interface g0/1.",
+   "source": "Eksamen vår 2024, oppgave 28; fasit i oppgavesettet med rett valg",
+   "num": 28
+  },
+  {
+   "id": "V24-30",
+   "set": "bank",
+   "group": "V24",
+   "topic": "nett",
+   "question": "Hvilken egenskap kjennetegner et nettverk som støtter ulike nivå av tjenestekvalitet (eng. Quality of Service)?",
+   "options": [
+    "Nettverket fortsetter å fungere korrekt selv om feil inntreffer",
+    "Nettverket kan enkelt og kostnadseffektivt utvides etter behov",
+    "Nettverket beskytter data som overføres mot både eksterne og interne trusler",
+    "Nettverket kan gi forskjellige typer trafikk ulik prioritet",
+    "Nettverket kobler sammen to eller flere autonome nettverk"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "QoS betyr at nettet kan prioritere trafikktyper ulikt, f.eks. tale foran e-post. De andre alternativene beskriver feiltoleranse, skalerbarhet og sikkerhet.",
+   "source": "Eksamen vår 2024, oppgave 30; fasit i oppgavesettet med rett valg",
+   "num": 30
+  },
+  {
+   "id": "V24-31",
+   "set": "bank",
+   "group": "V24",
+   "topic": "l2sec",
+   "question": "For hvilket av følgende formål brukes BPDU Guard-funksjonen?",
+   "options": [
+    "For å gardere mot overforbruk av IP-adresser",
+    "For å beskytte alternative sløyfer dersom en trunk faller ut",
+    "For å sperre svitjeporter for utgående BPDU",
+    "For å hindre innkommende BPDU fra upålitelige svitsjer",
+    "For å aktivere FastPort på aksessporter"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "BPDU Guard slår av (err-disable) en aksessport som mottar en BPDU, slik at en uautorisert svitsj ikke kan påvirke spenntreet. Brukes sammen med PortFast.",
+   "source": "Eksamen vår 2024, oppgave 31; fasit i oppgavesettet med rett valg",
+   "num": 31
+  },
+  {
+   "id": "V24-33",
+   "set": "bank",
+   "group": "V24",
+   "topic": "l2sec",
+   "question": "Hvilken av følgende sikkerhetsmekanismer på Lag 2 kan sikre forespørsler om dynamisk IP- konfigurasjon ved å filtrere vekk svar fra ikke-klarerte kilder?",
+   "options": [
+    "IPsec",
+    "IP Source Guard",
+    "DHCP snooping",
+    "DHCP spoofing",
+    "Dynamic ARP inspection",
+    "Port Security"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "DHCP snooping lar bare klarerte porter (mot den ekte DHCP-tjeneren) sende DHCP Offer/Ack og stopper falske DHCP-tjenere.",
+   "source": "Eksamen vår 2024, oppgave 33; fasit i oppgavesettet med rett valg",
+   "num": 33,
+   "twins": [
+    "V21-37",
+    "V24-33"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V24-34",
+   "set": "bank",
+   "group": "V24",
+   "topic": "l2sec",
+   "question": "Velg bare de sanne påstandene: Dynamisk ARP-inspeksjon (DAI) krever DHCP-snoooping og bidrar til å forhindre ARP-angrep ved å:",
+   "options": [
+    "Videresende ugyldige ARP-requests til andre porter i samme VLAN.",
+    "Logge og videresende ARP-requests som kommer fra ugyldige kilder for å forhindre ARP- poisoning.",
+    "Avskjære alle ARP-requests og replies på uklarerte porter.",
+    "Aktivere grensesnittet hvis det konfigurerte DAI-antallet av ARP-pakker overskrides.",
+    "Inspisere ethernet-rammer for ugyldige TCP-payloads som kommer fra ondsinnede brukere.",
+    "Verifisere hver avskjærte pakke for en gyldig IP-til-MAC-binding."
+   ],
+   "answer": [
+    2,
+    5
+   ],
+   "kind": "official",
+   "why": "DAI fanger ARP-meldinger på uklarerte porter og sjekker IP–MAC-paret mot bindingstabellen fra DHCP snooping. Ugyldige pakker forkastes, ikke videresendes.",
+   "source": "Eksamen vår 2024, oppgave 34; fasit i oppgavesettet med rett valg",
+   "num": 34
+  },
+  {
+   "id": "V24-37",
+   "set": "bank",
+   "group": "V24",
+   "topic": "vlan",
+   "question": "Hva er sant for native VLAN i et nettverk med Cisco-svitsjer?",
+   "options": [
+    "Høyt prioritert trafikk som tale bruker det native VLAN.",
+    "Native VLAN fører administrasjon og kontroll trafikk mellom nettverksenheter.",
+    "Lav prioritet trafikk som e-post eller web trafikk føres gjennom det native VLAN.",
+    "Den native VLAN-trafikken vil være umerket over trunklinken.",
+    "Den er designet for å bære brukergenererte data, og den er også kjent som default VLAN."
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "Trafikk i native VLAN sendes umerket (uten 802.1Q-tag) over trunken. Det er ikke spesielt for prioritert eller administrativ trafikk.",
+   "source": "Eksamen vår 2024, oppgave 37; fasit i oppgavesettet med rett valg",
+   "num": 37
+  },
+  {
+   "id": "V24-38",
+   "set": "bank",
+   "group": "V24",
+   "topic": "stp",
+   "question": "Hva er sant om Spanning Tree Protocol (STP)?",
+   "options": [
+    "STP blokkerer redundante veier som kan forårsake en nettverkssløyfe.",
+    "Hvis en svitsjport ikke er en designated port, bør den være en alternate port (dvs. blokkering).",
+    "Alle portene til en root bridge er satt til designated porter.",
+    "STP brukes av rutere for å finne den korte veien til en destinasjon.",
+    "Svitjen med den korteste veien til root bridge har portene satt til root porter."
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "kind": "official",
+   "why": "STP blokkerer redundante porter for å hindre sløyfer, og alle portene på root bridge er designated. En port som ikke er designated, kan også være root port; STP brukes av svitsjer, ikke rutere.",
+   "source": "Eksamen vår 2024, oppgave 38; fasit i oppgavesettet med rett valg",
+   "num": 38
+  },
+  {
+   "id": "V24-6a",
+   "set": "bank",
+   "group": "V24",
+   "topic": "transport",
+   "question": "En klient sender sitt tredje TCP-segment til en webtjener. Det har ikke vært pakketap. Segmentet har sekvensnummer 101 og 619 byte nyttelast. Svaret fra webtjeneren har sekvensnummer 317 og 17 byte nyttelast. Hva er kvitteringsnummeret i svaret fra webtjeneren?",
+   "options": [
+    "720",
+    "620",
+    "619",
+    "101"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "Kvitteringsnummeret er neste byte tjeneren venter: 101 + 619 = 720.",
+   "source": "Eksamen vår 2024, oppgave 6; fasit i oppgavesettet med rett valg",
+   "num": 6,
+   "badge": "Deloppgave"
+  },
+  {
+   "id": "V24-6b",
+   "set": "bank",
+   "group": "V24",
+   "topic": "transport",
+   "question": "Samme situasjon: klientens tredje segment har sekvensnummer 101, 619 byte nyttelast og kvitteringsnummer X. Tjenerens svar har sekvensnummer 317. Hva er X?",
+   "options": [
+    "317",
+    "316",
+    "101",
+    "300"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "Uten pakketap kvitterer klienten for neste byte fra tjeneren, og det er nettopp sekvensnummeret i tjenerens neste segment: 317.",
+   "source": "Eksamen vår 2024, oppgave 6; fasit i oppgavesettet med rett valg",
+   "num": 6,
+   "badge": "Deloppgave"
+  },
+  {
+   "id": "V24-25a",
+   "set": "bank",
+   "group": "V24",
+   "topic": "fysisk",
+   "question": "Sant eller usant: Det fysiske laget omhandler blant annet koding (encoding) og signalering.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "Det fysiske laget gjør bits om til signaler (elektriske, lys, radio) og bestemmer kodingen.",
+   "source": "Eksamen vår 2024, oppgave 25; fasit i oppgavesettet med rett valg",
+   "num": 25,
+   "badge": "Sant/usant"
+  },
+  {
+   "id": "V24-25b",
+   "set": "bank",
+   "group": "V24",
+   "topic": "fysisk",
+   "question": "Sant eller usant: Kobberkabler er immune mot elektromagnetisk interferens.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "Kobber er utsatt for EMI og RFI; det er fiber som er immun. Tvinning (TP) og skjerming reduserer problemet.",
+   "source": "Eksamen vår 2024, oppgave 25; fasit i oppgavesettet med rett valg",
+   "num": 25,
+   "badge": "Sant/usant"
+  },
+  {
+   "id": "V24-25c",
+   "set": "bank",
+   "group": "V24",
+   "topic": "fysisk",
+   "question": "Sant eller usant: Koaksialkabler kategoriseres blant annet i cat3, cat5 og cat6.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "Kategoriene cat3/5/6 gjelder tvunnet par (UTP), ikke koaks.",
+   "source": "Eksamen vår 2024, oppgave 25; fasit i oppgavesettet med rett valg",
+   "num": 25,
+   "badge": "Sant/usant"
+  },
+  {
+   "id": "V24-25d",
+   "set": "bank",
+   "group": "V24",
+   "topic": "fysisk",
+   "question": "Sant eller usant: En TP-kabel termineres med en plugg av typen RJ-45.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "RJ-45 (8P8C) er standardpluggen for tvunnet par i Ethernet.",
+   "source": "Eksamen vår 2024, oppgave 25; fasit i oppgavesettet med rett valg",
+   "num": 25,
+   "badge": "Sant/usant"
+  },
+  {
+   "id": "V24-25e",
+   "set": "bank",
+   "group": "V24",
+   "topic": "fysisk",
+   "question": "Sant eller usant: En multimode-fiber har en tykkere indre kjerne og kan derfor overføre høyere datarate over lengre avstander enn en singlemode-fiber.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "Multimode har tykkere kjerne, men lyset tar flere veier (modal dispersjon), så rekkevidden blir kortere. Singlemode når lengst.",
+   "source": "Eksamen vår 2024, oppgave 25; fasit i oppgavesettet med rett valg",
+   "num": 25,
+   "badge": "Sant/usant"
+  },
+  {
+   "id": "V24-25f",
+   "set": "bank",
+   "group": "V24",
+   "topic": "fysisk",
+   "question": "Sant eller usant: Fiberoptiske kabler benyttes kun over avstander lengre enn ca. 100 meter.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "Fiber brukes også på korte strekk, f.eks. i datasentre og mellom svitsjer der man trenger høy kapasitet eller immunitet mot EMI.",
+   "source": "Eksamen vår 2024, oppgave 25; fasit i oppgavesettet med rett valg",
+   "num": 25,
+   "badge": "Sant/usant"
+  },
+  {
+   "id": "V23-5",
+   "set": "bank",
+   "group": "V23",
+   "topic": "app",
+   "question": "En PC gjør et oppslag på en ny webadresse. Hvilke protokoller benyttes da på transport- og applikasjonslaget?",
+   "options": [
+    "ARP",
+    "ICMP",
+    "UDP",
+    "HTTP",
+    "DNS",
+    "TCP"
+   ],
+   "answer": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "kind": "official",
+   "why": "Navneoppslaget går med DNS over UDP, og selve websiden hentes med HTTP over TCP. ARP og ICMP ligger ikke på transport- eller applikasjonslaget. (Eksamen hadde også IPv4/IPv6 og SMTP som gale alternativer; de er tatt bort fordi quizen viser maks seks.)",
+   "source": "Eksamen vår 2023, oppgave 5; fasit i sensorveiledningen",
+   "num": 5
+  },
+  {
+   "id": "V23-6",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ipv4",
+   "question": "Hvem administrerer og allokerer IP-adresser på toppnivå?",
+   "options": [
+    "Internet Society",
+    "IETF",
+    "ICANN/IANA",
+    "RIPE",
+    "ITU/TIA",
+    "IEEE"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "ICANN/IANA fordeler adresseblokker på toppnivå til de regionale registrene (RIR), f.eks. RIPE NCC i Europa.",
+   "source": "Eksamen vår 2023, oppgave 6; fasit i sensorveiledningen",
+   "num": 6
+  },
+  {
+   "id": "V23-7",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ethernet",
+   "question": "Hvordan får en PC tilkoblet Ethernet tak i datalinklagsadressen til mottaker koblet til samme IPv4- subnett?",
+   "options": [
+    "PC-en henter MAC-adressen fra en sentral server som administrerer IPv4-nettverket.",
+    "PC-en bruker Internet Control Message Protocol versjon 4 (ICMPv4) for å spørre etter MAC-adressen til mottaker ut fra oppgitt IPv4-adresse.",
+    "PC-en får tak i MAC-adressen til mottaker via DHCP-serveren.",
+    "PC-en benytter en DNS-tjener for å finne MAC-adressen til mottaker.",
+    "PC-en sender ut en broadcastmelding til alle enheter på nettverket og ber om å få vite MAC-adressen til mottaker ut fra oppgitt IPv4-adresse."
+   ],
+   "answer": 4,
+   "kind": "official",
+   "why": "ARP: PC-en sender en broadcast som spør hvem som har IPv4-adressen, og mottakeren svarer med sin MAC-adresse.",
+   "source": "Eksamen vår 2023, oppgave 7; fasit i sensorveiledningen",
+   "num": 7
+  },
+  {
+   "id": "V23-8",
+   "set": "bank",
+   "group": "V23",
+   "topic": "app",
+   "question": "Hvordan får en PC tak i nettverkslagsadressen til mottakeren www.ntnu.no, som befinner seg på et annet subnett?",
+   "options": [
+    "Adressen blir funnet ved hjelp av ICMP.",
+    "Adressen blir funnet ved hjelp av IP-rutingtabeller.",
+    "Adressen blir funnet ved hjelp av DNS.",
+    "Adressen blir funnet ved hjelp av ARP.",
+    "Adressen blir funnet ved hjelp av DHCP."
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "DNS slår opp IP-adressen til et navn. ARP brukes deretter bare for neste hopp på det lokale nettet.",
+   "source": "Eksamen vår 2023, oppgave 8; fasit i sensorveiledningen",
+   "num": 8
+  },
+  {
+   "id": "V23-12",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ipv4",
+   "question": "En /24 adresseblokk skal grupperes i tre IP-subnett slik at alle adresser benyttes. Hvilke prefikslengder vil disse få?",
+   "options": [
+    "/23, /22, /22",
+    "/25, /26, /27",
+    "/23, /22, /21",
+    "/24, /23, /22",
+    "/25, /26, /26",
+    "/24, /25, /26"
+   ],
+   "answer": 4,
+   "kind": "official",
+   "why": "/24 = 256 adresser. Halvparten blir /25 (128) og resten deles i to /26 (64 + 64).",
+   "source": "Eksamen vår 2023, oppgave 12; fasit i sensorveiledningen",
+   "num": 12
+  },
+  {
+   "id": "V23-17",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ethernet",
+   "question": "Hvilken eller hvilke oppgaver har LLC-laget (Logical Link Control) ansvar for?",
+   "options": [
+    "Skille TCP-trafikk fra UDP-trafikk",
+    "Kommunisere med transportlaget",
+    "Definere hvordan kommunikasjonsmediet skal aksesseres",
+    "Kontrollere nettverkskortet",
+    "Kommunisere med nettverkslaget",
+    "Sørge for at ulike protokoller fra laget over kan benytte datalinklaget samtidig"
+   ],
+   "answer": [
+    4,
+    5
+   ],
+   "kind": "official",
+   "why": "LLC er den øvre delen av datalinklaget: den snakker med nettverkslaget og lar flere protokoller (IPv4, IPv6) dele samme lenke. MAC-delaget styrer mediet og nettverkskortet.",
+   "source": "Eksamen vår 2023, oppgave 17; fasit i sensorveiledningen",
+   "num": 17
+  },
+  {
+   "id": "V23-22",
+   "set": "bank",
+   "group": "V23",
+   "topic": "stp",
+   "question": "Hvilken påstand er sann?",
+   "options": [
+    "PAgP må benyttes for statiske trunker",
+    "Etherchannels benytter STP for å etablere seg",
+    "PAgP kan benyttes mellom utstyr fra ulike leverandører",
+    "LACP fortsetter å virke selv om en av de aggregerte linkene går ned",
+    "LACP og PAgP kan kommunisere med hverandre"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "LACP (802.3ad) er en åpen standard og holder EtherChannel oppe på de gjenværende linkene hvis én går ned. PAgP er Cisco-proprietært, og LACP og PAgP kan ikke snakke sammen.",
+   "source": "Eksamen vår 2023, oppgave 22; fasit i sensorveiledningen",
+   "num": 22
+  },
+  {
+   "id": "V23-24",
+   "set": "bank",
+   "group": "V23",
+   "topic": "vlan",
+   "question": "Hvilket alternativ er en måte å realisere inter-VLAN-ruting på?",
+   "options": [
+    "Store-and-Forward",
+    "Process Switching",
+    "Two-Legged VLAN Bridging",
+    "Router-on-a-Stick",
+    "Cisco Express Forwarding",
+    "Open Shortest Path First Routing"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "Router-on-a-stick bruker én fysisk ruterport med ett sub-interface per VLAN (encapsulation dot1Q). Alternativet er en lag 3-svitsj med SVI-er.",
+   "source": "Eksamen vår 2023, oppgave 24; fasit i sensorveiledningen",
+   "num": 24
+  },
+  {
+   "id": "V23-28",
+   "set": "bank",
+   "group": "V23",
+   "topic": "transport",
+   "question": "Når sender TCP segmenter på nytt?",
+   "options": [
+    "Dersom mottaker oppdager feil i innholdet av et segment sendes forespørsel om retransmisjon",
+    "Dersom avsender mottar kvitteringer som har hoppet over et segment",
+    "Dersom avsender ikke mottar kvittering for et sendt segment innen en forventet tidsperiode",
+    "Dersom avsenders sendebuffer går fullt fordi mottaker ikke tar imot segmentene raskt nok",
+    "Dersom mottaker ikke får neste segment innen en gitt tidsperiode sendes forespørsel om retransmisjon"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "TCP retransmitterer når retransmission timeout går ut uten kvittering (og ved tre dupliserte ACK-er, fast retransmit). Mottakeren ber ikke om retransmisjon.",
+   "source": "Eksamen vår 2023, oppgave 28; fasit i sensorveiledningen",
+   "num": 28
+  },
+  {
+   "id": "V23-34",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ipv6",
+   "question": "Hvilket eller hvilke flagg settes til '1' i RA-meldingen (Router Advertisement) for å indikere at kun SLAAC skal benyttes (uten DHCP)?",
+   "options": [
+    "M",
+    "D",
+    "O",
+    "A"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "Bare SLAAC: A-flagget (Autonomous) i prefiksinformasjonen er 1, mens M (Managed) og O (Other config) er 0. O = 1 gir stateless DHCPv6, M = 1 stateful.",
+   "source": "Eksamen vår 2023, oppgave 34; fasit i sensorveiledningen",
+   "num": 34
+  },
+  {
+   "id": "V21-2",
+   "set": "bank",
+   "group": "V21",
+   "topic": "app",
+   "question": "Hva betyr det når svaret på et DNS-navneoppslag inneholder typefelt = A?",
+   "options": [
+    "Svaret inneholder en IPv4-adresse",
+    "Svaret på navneoppslaget kommer fra en Autoritativ navnetjener",
+    "Svaret er Autentisert",
+    "Svaret inneholder et Alias for velkjente domenenavn",
+    "Svaret inneholder en IPv6-adresse"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "Typen A betyr at svaret er en IPv4-adresse.",
+   "source": "Eksamen vår 2021, oppgave 2; fasit i oppgavesettet med korrekte svar",
+   "num": 2,
+   "twins": [
+    "V21-2",
+    "V24-4"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V21-3",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ethernet",
+   "question": "En PC koblet til et Ethernet skal sende en pakke til en webtjener som er på et annet nettverk. Hvilke IP- og MAC-mottageradresser bruker PC-en i pakken/rammen som sendes?",
+   "options": [
+    "IP-adressen til default gateway, sin egen MAC-adresse",
+    "IP-adressen til default gateway, MAC-adressen til webtjener",
+    "IP-adressen til default gateway, MAC-adressen til default gateway",
+    "IP-adressen til webtjener, MAC-adressen til default gateway",
+    "IP-adressen til webtjener, MAC-adressen til webtjener"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "Destinasjons-IP er alltid den endelige mottakeren. MAC-adressen er neste hopp, som for et annet nett er default gateway.",
+   "source": "Eksamen vår 2021, oppgave 3; fasit i oppgavesettet med korrekte svar",
+   "num": 3
+  },
+  {
+   "id": "V21-4",
+   "set": "bank",
+   "group": "V21",
+   "topic": "modeller",
+   "question": "På hvilket lag i TCP/IP-modellen ligger HTTP?",
+   "options": [
+    "Transportlaget",
+    "HTTP er en brukerapplikasjon utenfor TCP/IP-modellen",
+    "Applikasjonslaget",
+    "Tjenestelaget",
+    "Internettlaget"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "HTTP er en protokoll på applikasjonslaget og bruker TCP på transportlaget.",
+   "source": "Eksamen vår 2021, oppgave 4; fasit i oppgavesettet med korrekte svar",
+   "num": 4
+  },
+  {
+   "id": "V21-6",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ethernet",
+   "question": "Hvilken protokoll kan benyttes for å finne MAC-adressen til ønsket mottaker innenfor et LAN når man har IPv4- adressen?",
+   "options": [
+    "NDP - Neighbor Discovery Protocol",
+    "ARP - Address Resolution Protocol",
+    "DNS - Domain Name System",
+    "MDP - Mac Discovery Protocol",
+    "RARP - Revers ARP"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "ARP finner MAC-adressen ut fra IPv4-adressen. I IPv6 gjøres det samme med NDP (Neighbor Solicitation).",
+   "source": "Eksamen vår 2021, oppgave 6; fasit i oppgavesettet med korrekte svar",
+   "num": 6
+  },
+  {
+   "id": "V21-7",
+   "set": "bank",
+   "group": "V21",
+   "topic": "modeller",
+   "question": "Et felt i IP-pakkehodet heter «Protocol» i IPv4 og «Next Header» i IPv6. Hva er formålet med dette feltet?",
+   "options": [
+    "Feltet angir hvor mange rutere en pakke kan passere før den forkastes",
+    "Feltet angir pakkens QoS-nivå",
+    "Feltet angir protokoll for nyttelasten i IP-pakken.",
+    "Feltet angir hvilken vei pakken skal sendes videre gjennom rutere",
+    "Feltet angir om dette er en IPv4- eller IPv6-pakke"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "Protocol (IPv4) og Next Header (IPv6) forteller hvilken protokoll nyttelasten er, f.eks. TCP eller UDP.",
+   "source": "Eksamen vår 2021, oppgave 7; fasit i oppgavesettet med korrekte svar",
+   "num": 7
+  },
+  {
+   "id": "V21-8",
+   "set": "bank",
+   "group": "V21",
+   "topic": "app",
+   "question": "Hvilken protokoll bruker en klient for å sende epost?",
+   "options": [
+    "SSH",
+    "SMTP",
+    "FTP",
+    "POP3",
+    "IMAP"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "SMTP brukes for å sende e-post (port 25/587). POP3 og IMAP brukes for å hente den.",
+   "source": "Eksamen vår 2021, oppgave 8; fasit i oppgavesettet med korrekte svar",
+   "num": 8
+  },
+  {
+   "id": "V21-9",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ipv4",
+   "question": "Hva bruker en PC nettmasken til (en. subnet mask)?",
+   "options": [
+    "Avgjøre om mottaker av en pakke er på et annet subnett",
+    "Finne MAC-adressen til default gateway",
+    "Avgjøre hvor mange noder det er på eget subnett",
+    "Avgjøre om mottatt pakke er adressert til seg",
+    "Det er kun rutere som benytter nettmaske"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "PC-en ANDer sin egen og mottakerens adresse med nettmasken. Er nettdelen ulik, sendes pakken til default gateway.",
+   "source": "Eksamen vår 2021, oppgave 9; fasit i oppgavesettet med korrekte svar",
+   "num": 9
+  },
+  {
+   "id": "V21-11",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ipv6",
+   "question": "Hvilket alternativ er en metode for dynamisk IP-adressekonfigurasjon som ikke bruker en sentral server?",
+   "options": [
+    "EUI-64",
+    "SLAAC",
+    "DHCPv4",
+    "Stateful DHCPv6",
+    "Stateless DHCPv6"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "SLAAC trenger ingen sentral server; noden bygger adressen fra prefikset i Router Advertisement.",
+   "source": "Eksamen vår 2021, oppgave 11; fasit i oppgavesettet med korrekte svar",
+   "num": 11,
+   "twins": [
+    "V21-11",
+    "V24-12"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V21-12",
+   "set": "bank",
+   "group": "V21",
+   "topic": "l2sec",
+   "question": "Hva er effekten av et oversvømningsangrep (en. flooding attack) mot en MAC-adressetabell?",
+   "options": [
+    "Ruteren videresender pakker til alle VLAN, unntatt der pakken kom inn",
+    "Svitsjen mister kapasiteten til å videresende rammer",
+    "Ruteren mister kapasiteten til å videresende pakker",
+    "Endenoder får oppgitt feil MAC-adresse til mottaker",
+    "Svitsjen videresender rammer ut på alle porter, unntatt der rammen kom inn"
+   ],
+   "answer": 4,
+   "kind": "official",
+   "why": "Når MAC-tabellen er full, kan ikke svitsjen lære nye adresser og flommer rammene ut alle porter i VLAN-et (unntatt der de kom inn), slik at angriperen kan lytte.",
+   "source": "Eksamen vår 2021, oppgave 12; fasit i oppgavesettet med korrekte svar",
+   "num": 12
+  },
+  {
+   "id": "V21-13",
+   "set": "bank",
+   "group": "V21",
+   "topic": "vlan",
+   "question": "Interface fa0/1 er konfigurert som trunk. Hva gjør følgende kommandoer: S1(config)# interface fa0/1 S1(config-if)# no switchport trunk allowed vlan",
+   "options": [
+    "Fjerner alle tillatte VLAN, unntatt native VLAN, på port fa0/1",
+    "Fjerner alle tillatte VLAN, unntatt default VLAN, på port fa0/1",
+    "Fjerner alle tillatte VLAN, inklusive native VLAN, på port fa0/1",
+    "Tillater trafikk fra alle VLAN på port fa0/1",
+    "Skur av port fa0/1"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "Kommandoen nullstiller listen over tillatte VLAN til standard, som er alle VLAN (1–4094).",
+   "source": "Eksamen vår 2021, oppgave 13; fasit i oppgavesettet med korrekte svar",
+   "num": 13
+  },
+  {
+   "id": "V21-14",
+   "set": "bank",
+   "group": "V21",
+   "topic": "l2sec",
+   "question": "Hva er beste måten å forhindre et oversvømningsangrep (en. flooding attack) mot en MAC-adressetabell på?",
+   "options": [
+    "Konfigurere statiske ruter istedenfor dynamisk ruting",
+    "Konfigurere port-security",
+    "Skru av alle ubrukte porter",
+    "Konfigurere dynamic ARP inspection",
+    "Konfigurere aksesskontroll-lister"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "Port security begrenser hvor mange MAC-adresser en port kan lære, og stopper dermed MAC-flooding.",
+   "source": "Eksamen vår 2021, oppgave 14; fasit i oppgavesettet med korrekte svar",
+   "num": 14
+  },
+  {
+   "id": "V21-15",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ruting",
+   "question": "Hva er hovedhensikten med å konfigurere to eller flere statiske ruter med lik \"metric\"-verdi til ett og samme nettverk via forskjellige next-hop-rutere?",
+   "options": [
+    "For å lastbalansere trafikken",
+    "Det er ikke mulig å konfigurere flere statiske ruter til samme nettverk",
+    "For å tillate redundante default gateways på endenoder",
+    "Det har ingen spesiell hensikt",
+    "Gi tilgang til backup-ruter i tilfelle hovedruten er nede"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "To statiske ruter med samme metrikk og AD til samme nett via ulike next-hop gir lastdeling. En backup-rute ville hatt høyere AD (floating static).",
+   "source": "Eksamen vår 2021, oppgave 15; fasit i oppgavesettet med korrekte svar",
+   "num": 15
+  },
+  {
+   "id": "V21-18",
+   "set": "bank",
+   "group": "V21",
+   "topic": "dhcp",
+   "question": "Hvilket utsagn er korrekt for en DHCP-tjener?",
+   "options": [
+    "En DHCP-server kan konfigurere seg selv ved å lytte etter BPDU-meldinger fra svitsjer",
+    "En DHCP-server kan betjene ulike nettverk",
+    "En DHCP-server må ligge i samme VLAN som klientene",
+    "DHCP-servere kan bare betjene endenoder, ikke rutere og svitsjer",
+    "En DHCP-tjener kan kun betjene IPv4-nettverk"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "En DHCP-tjener kan betjene mange nett: med ip helper-address videresender ruteren DHCP-meldinger fra andre subnett til tjeneren.",
+   "source": "Eksamen vår 2021, oppgave 18; fasit i oppgavesettet med korrekte svar",
+   "num": 18
+  },
+  {
+   "id": "V21-19",
+   "set": "bank",
+   "group": "V21",
+   "topic": "stp",
+   "question": "Hva er et av formålene med STP (Spanning Tree Protocol)?",
+   "options": [
+    "Kunne kople flere svitsjer etter hverandre i samme VLAN",
+    "Tillate flere VLAN å benytte en felles link",
+    "Forhindre trafikklekkasje mellom ulike VLAN",
+    "Tillate kommunikasjon mellom ulike VLAN på samme svitsj",
+    "Forhindre broadcast-stormer mellom svitsjer"
+   ],
+   "answer": 4,
+   "kind": "official",
+   "why": "STP blokkerer redundante linker, så broadcast ikke sirkulerer i det uendelige (broadcast-storm) mellom svitsjene.",
+   "source": "Eksamen vår 2021, oppgave 19; fasit i oppgavesettet med korrekte svar",
+   "num": 19
+  },
+  {
+   "id": "V21-20",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ipv6",
+   "question": "Innenfor hvilket nettverk kan man ikke benytte SLAAC?",
+   "options": [
+    "2001:DB8:ACAD::/64",
+    "2001:DB8:ACAD::/32",
+    "2001:DB8:ACAD::/80",
+    "2001:DB8:ACAD::/48",
+    "2001:DB8:ACAD:11::24/64"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "SLAAC krever et /64-prefiks, fordi interface-ID-en er 64 bit. Med /80 er det bare 48 bit igjen.",
+   "source": "Eksamen vår 2021, oppgave 20; fasit i oppgavesettet med korrekte svar",
+   "num": 20
+  },
+  {
+   "id": "V21-21",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ethernet",
+   "question": "Hvilken informasjon inneholder MAC-adressetabell på en svitsj?",
+   "options": [
+    "MAC-adresser som er forbudt i nettet",
+    "MAC-adresser til kjente IP-adresser i nettet",
+    "MAC-adresser til noder assosiert med de forskjellige portene",
+    "MAC-adresser som er tillatt i nettet",
+    "MAC-adresser for tilkopling med SSH"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "MAC-adressetabellen kobler MAC-adresser til porten de ble sett på.",
+   "source": "Eksamen vår 2021, oppgave 21; fasit i oppgavesettet med korrekte svar",
+   "num": 21,
+   "twins": [
+    "V21-21",
+    "V24-17"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V21-22",
+   "set": "bank",
+   "group": "V21",
+   "topic": "l2sec",
+   "question": "Hvilken mekanisme kan brukes for å begrense antallet tillatte MAC-adresser på en svitsj-port?",
+   "options": [
+    "Dynamic ARP inspection",
+    "DHCP snooping",
+    "PortFast",
+    "Port security",
+    "BPDU guard"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "Port security med switchport port-security maximum n begrenser antall MAC-adresser per port.",
+   "source": "Eksamen vår 2021, oppgave 22; fasit i oppgavesettet med korrekte svar",
+   "num": 22
+  },
+  {
+   "id": "V21-23",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ipv6",
+   "question": "Hva er sammenhengen mellom IPv6 Network Prefix og Global Routing Prefix?",
+   "options": [
+    "Global Routing Prefix = Network Prefix + Subnet ID",
+    "Network Prefix og Global Routing Prefix er alltid det samme",
+    "Network Prefix = Global Routing Prefix + Subnet ID",
+    "Subnet ID = Global Routing Prefix + Network Prefix",
+    "Global Routing Prefix = Network Prefix + Interface ID"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "Network Prefix = Global Routing Prefix + Subnet ID.",
+   "source": "Eksamen vår 2021, oppgave 23; fasit i oppgavesettet med korrekte svar",
+   "num": 23,
+   "twins": [
+    "V21-23",
+    "V24-9"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V21-25",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ruting",
+   "question": "I et oppsett med HSRP, hvilken IP-adresse vil endenodene bruke som sin default gateway?",
+   "options": [
+    "IP-adressen til virtual router",
+    "Sin egen IP-adresse",
+    "Det avhenger av om alle rutere er operative",
+    "IP-adressen til forwarding router",
+    "IP-adressen til backup router"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "Endenodene bruker den virtuelle IP-adressen som default gateway, så de merker ikke når en annen ruter tar over.",
+   "source": "Eksamen vår 2021, oppgave 25; fasit i oppgavesettet med korrekte svar",
+   "num": 25
+  },
+  {
+   "id": "V21-27",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ipv6",
+   "question": "Endenoder på et IPv6-nettverk benytter IPv6-adresser. Hvilken type IPv6-adresser må de ha?",
+   "options": [
+    "Må ha både en link-lokal- og en Global Unicast-adresse",
+    "Tilstrekkelig med en Unique Local-adresse (ULA)",
+    "Det er ingen spesiell type adresse endenoder må ha",
+    "Tilstrekkelig med en Link-local-adresse (LLA)",
+    "Tilstrekkelig med en Global Unicast-adresse (GUA)"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "En link-lokal adresse er nok på eget nett og lages automatisk.",
+   "source": "Eksamen vår 2021, oppgave 27; fasit i oppgavesettet med korrekte svar",
+   "num": 27,
+   "twins": [
+    "V21-27",
+    "V24-8"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V21-28",
+   "set": "bank",
+   "group": "V21",
+   "topic": "vlan",
+   "question": "IEEE802.1Q-headeren brukes til VLAN-tagging. Hvilket av følgende felt er ikke inkludert i headeren?",
+   "options": [
+    "Time-to-live",
+    "User priority",
+    "Type",
+    "VLAN ID",
+    "Cannonical Format Identifier"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "802.1Q-taggen har TPID (type 0x8100), PCP (user priority), CFI/DEI og VLAN-ID. Time-to-live finnes i IP-headeren.",
+   "source": "Eksamen vår 2021, oppgave 28; fasit i oppgavesettet med korrekte svar",
+   "num": 28
+  },
+  {
+   "id": "V21-30",
+   "set": "bank",
+   "group": "V21",
+   "topic": "l2sec",
+   "question": "En nettverksadministrator ønsker å konfigurere dynamic ARP inspection (DAI) på en svitsj. Hva må administratoren konfigurere på svitsjen før han eller hun skrur på DAI?",
+   "options": [
+    "PortFast",
+    "Default gateway",
+    "Port-security",
+    "BDPU Guard",
+    "DHCP snooping"
+   ],
+   "answer": 4,
+   "kind": "official",
+   "why": "DAI sjekker ARP mot bindingstabellen som DHCP snooping bygger, så snooping må på først.",
+   "source": "Eksamen vår 2021, oppgave 30; fasit i oppgavesettet med korrekte svar",
+   "num": 30
+  },
+  {
+   "id": "V21-31",
+   "set": "bank",
+   "group": "V21",
+   "topic": "l2sec",
+   "question": "Hva omtales som best practice av Cisco for å beskytte porter på en svitsj som ikke er i bruk?",
+   "options": [
+    "Slå på port security",
+    "Skru av portene og plassere dem i et ubrukt VLAN",
+    "Skru av STP",
+    "Plassere portene i native VLAN",
+    "Plassere portene i default VLAN"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "Ubrukte porter bør slås av (shutdown) og legges i et ubrukt VLAN, så ingen kan koble seg til et produksjons-VLAN.",
+   "source": "Eksamen vår 2021, oppgave 31; fasit i oppgavesettet med korrekte svar",
+   "num": 31
+  },
+  {
+   "id": "V21-32",
+   "set": "bank",
+   "group": "V21",
+   "topic": "dhcp",
+   "question": "Hvilken eller hvilke tjenester vil en helper-address videresende UDP-meldinger på vegne av?",
+   "options": [
+    "TFTP",
+    "TACACS",
+    "Alle disse tjenestene nevnt her",
+    "DHCP",
+    "DNS"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "ip helper-address videresender som standard flere UDP-tjenester, blant annet DHCP/BOOTP, DNS, TFTP, TACACS, NetBIOS og Time.",
+   "source": "Eksamen vår 2021, oppgave 32; fasit i oppgavesettet med korrekte svar",
+   "num": 32
+  },
+  {
+   "id": "V21-34",
+   "set": "bank",
+   "group": "V21",
+   "topic": "dhcp",
+   "question": "DHCPv4 utveksler fire pakker ved vellykket dynamisk IPv4-konfigurasjon. Hva kalles den tredje pakken?",
+   "options": [
+    "Solicit",
+    "Request",
+    "Offer",
+    "Discover",
+    "Acknowledgment"
+   ],
+   "answer": 1,
+   "kind": "official",
+   "why": "DORA: Discover, Offer, Request, Acknowledgment.",
+   "source": "Eksamen vår 2021, oppgave 34; fasit i oppgavesettet med korrekte svar",
+   "num": 34,
+   "twins": [
+    "V21-34",
+    "V24-13"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V21-35",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ipv6",
+   "question": "Hvilket leveringsalternativ eksisterer i IPv6-baserte nettverk, men ikke i IPv4-nettverk?",
+   "options": [
+    "Somecast",
+    "Broadcast",
+    "Anycast",
+    "Multicast",
+    "Unicast"
+   ],
+   "answer": 2,
+   "kind": "official",
+   "why": "Anycast (samme adresse på flere noder, nærmeste svarer) er en egen adressetype i IPv6. IPv6 har ikke broadcast.",
+   "source": "Eksamen vår 2021, oppgave 35; fasit i oppgavesettet med korrekte svar",
+   "num": 35
+  },
+  {
+   "id": "V21-36",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ruting",
+   "question": "En ruter mottar en pakke med destinasjons-IP-adressen 142.156.72.222. Hvilken av følgende destinasjonsnettverk i rutingtabellen vil angi ruten ruteren vil benytte for å sende pakken videre?",
+   "options": [
+    "142.156.72.0/16",
+    "142.156.72.0/28",
+    "142.156.72.128/25",
+    "142.156.72.192/26",
+    "142.156.72.0/24"
+   ],
+   "answer": 3,
+   "kind": "official",
+   "why": "Ruteren velger lengste prefiks som passer. 222 ligger i 192–255, så 142.156.72.192/26 vinner over /25, /24 og /16. /28-nettet dekker bare .0–.15.",
+   "source": "Eksamen vår 2021, oppgave 36; fasit i oppgavesettet med korrekte svar",
+   "num": 36
+  },
+  {
+   "id": "V21-37",
+   "set": "bank",
+   "group": "V21",
+   "topic": "l2sec",
+   "question": "Hvilken av følgende sikkerhetsmekanismer på Lag 2 kan sikre forespørsler om dynamisk IP-konfigurasjon ved å filtrere vekk svar fra ikke-klarerte kilder?",
+   "options": [
+    "DHCP snooping",
+    "IP Source Guard",
+    "DHCP spoofing",
+    "Dynamic ARP inspection",
+    "Port Security",
+    "IPsec"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "DHCP snooping filtrerer bort DHCP-svar fra uklarerte porter.",
+   "source": "Eksamen vår 2021, oppgave 37; fasit i oppgavesettet med korrekte svar",
+   "num": 37,
+   "twins": [
+    "V21-37",
+    "V24-33"
+   ],
+   "twin": "Samme spørsmål i 2021 og 2024."
+  },
+  {
+   "id": "V21-38",
+   "set": "bank",
+   "group": "V21",
+   "topic": "stp",
+   "question": "Hvilken av følgende porttilstander er felles for både den vanlige og den raske versjonen av spenntreprotokollen (henholdsvis RSTP og STP)?",
+   "options": [
+    "Learning",
+    "Routing",
+    "Designated",
+    "Discarding",
+    "Listening",
+    "Blocking"
+   ],
+   "answer": 0,
+   "kind": "official",
+   "why": "Learning finnes i både STP (blocking, listening, learning, forwarding) og RSTP (discarding, learning, forwarding).",
+   "source": "Eksamen vår 2021, oppgave 38; fasit i oppgavesettet med korrekte svar",
+   "num": 38
+  },
+  {
+   "id": "V21-39",
+   "set": "bank",
+   "group": "V21",
+   "topic": "ruting",
+   "question": "Hvilket eller hvilke av følgende utsagn om HSRP er sanne?",
+   "options": [
+    "Standardprioriteten for HSRP er satt til 200.",
+    "Intervallet for HSRP-prioritet er fra 0 til 255.",
+    "Den aktive ruteren er den eneste ansvarlige for å overvåke HSRP-gruppens status.",
+    "En ny ruter som blir med i en HSRP-gruppe og har høyere prioritet enn den eksisterende aktive ruteren, tar automatisk over rollen som aktiv.",
+    "HSRPs standardverdier er 3 sekunder for Hello-intervallet og 10 sekunder for HoldTime (\"Timeout\"; tid før ruter antar at annen ruter ikke lenger er tilgjengelig).",
+    "Den virtuelle IP-adressen til HSRP må være den samme som en av de aktive ruternes grensesnitt."
+   ],
+   "answer": [
+    1,
+    4
+   ],
+   "kind": "official",
+   "why": "HSRP-prioritet går fra 0 til 255 (standard 100), og standard Hello/Hold er 3 og 10 sekunder. En ruter med høyere prioritet tar bare over med preempt, og den virtuelle IP-en er en egen adresse.",
+   "source": "Eksamen vår 2021, oppgave 39; fasit i oppgavesettet med korrekte svar",
+   "num": 39
+  },
+  {
+   "id": "V23-W1",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ipv4",
+   "question": "Hva er desimaltallet 10 på binær og heksadesimal form?",
+   "options": [
+    "0101 og 0x05",
+    "1010 og 0x0A",
+    "1100 og 0x0C",
+    "1010 og 0x10"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "10 = 8 + 2 = 1010₂, og 10 = A₁₆.",
+   "source": "Eksamen vår 2023, oppgave 9; sensorveiledningen",
+   "num": 9,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W2",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ipv4",
+   "question": "En PC har IP-adressen 129.240.200.13 og maske 255.255.240.0. Default gateway har den første brukbare adressen. Hva er nettadresse, broadcast og gateway?",
+   "options": [
+    "129.240.192.0, 129.240.207.255 og 129.240.192.1",
+    "129.240.192.0, 129.240.255.255 og 129.240.192.1",
+    "129.240.208.0, 129.240.223.255 og 129.240.208.1",
+    "129.240.200.0, 129.240.200.255 og 129.240.200.1"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Masken /20 gir blokker på 16 i tredje oktett: 200 ligger i 192–207. Nett 129.240.192.0, broadcast 129.240.207.255, første brukbare .192.1.",
+   "source": "Eksamen vår 2023, oppgave 10; sensorveiledningen",
+   "num": 10,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W3",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ipv4",
+   "question": "10.10.0.0/16 skal deles i tre subnett: halvparten av adressene i det første, og de to andre like store. Hvilken inndeling er riktig?",
+   "options": [
+    "10.10.0.0/17, 10.10.128.0/18 og 10.10.192.0/18",
+    "10.10.0.0/17, 10.10.128.0/17 og 10.10.192.0/18",
+    "10.10.0.0/17, 10.10.64.0/18 og 10.10.128.0/18",
+    "10.10.0.0/18, 10.10.64.0/18 og 10.10.128.0/17"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Halvparten er /17. Den andre halvdelen (10.10.128.0/17) deles i to /18. Alternativ 3 er gyldig adressemessig, men har det store subnettet sist og var ikke den ene løsningen sensorveiledningen godtok med «halvparten i første subnett».",
+   "source": "Eksamen vår 2023, oppgave 11; sensorveiledningen",
+   "num": 11,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W4",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ipv4",
+   "question": "Det største subnettet, 10.10.0.0/17, deles videre i 32 like store subnett. Hvor mange adresser kan tildeles endenoder i hvert av dem?",
+   "options": [
+    "1024",
+    "1022",
+    "2046",
+    "510"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "32 subnett = 5 nye bit, altså /22. 10 hostbit gir 1024 adresser, minus nett- og broadcastadresse = 1022.",
+   "source": "Eksamen vår 2023, oppgave 11; sensorveiledningen",
+   "num": 11,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W5",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ipv6",
+   "question": "Bedriften har fått 2001:db8:2023::/48 og vil bruke SLAAC i alle subnett. Hvor mange bit har du til subnetting?",
+   "options": [
+    "16",
+    "80",
+    "48",
+    "64"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "SLAAC krever /64. Fra /48 til /64 er 16 bit, altså 65 536 subnett.",
+   "source": "Eksamen vår 2023, oppgave 14; sensorveiledningen",
+   "num": 14,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W6",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ethernet",
+   "question": "En svitsjport er satt til halv dupleks. Brukes CSMA/CD på porten?",
+   "options": [
+    "Bare hvis porten er trunk",
+    "Ja; porten kan sende og motta, men ikke samtidig, så CSMA/CD må styre tilgangen og oppdage kollisjoner",
+    "Nei; CSMA/CD brukes bare på trådløse nett",
+    "Nei; svitsjer bruker aldri CSMA/CD"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Med full dupleks kan ikke kollisjoner oppstå, så CSMA/CD trengs ikke. Ved halv dupleks gjelder det fortsatt.",
+   "source": "Eksamen vår 2023, oppgave 16; sensorveiledningen",
+   "num": 16,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W7",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ethernet",
+   "question": "Hvor mange bit har en Ethernet MAC-adresse, og hvilke to deler består den av?",
+   "options": [
+    "64 bit: prefiks og interface-ID",
+    "48 bit: VLAN-ID og portnummer",
+    "48 bit: 24 bit OUI tildelt av IEEE og 24 bit som produsenten bestemmer",
+    "32 bit: nettdel og vertsdel"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Eksempler på skrivemåter: 32-60-2F-AA-BC-23, 32:60:2F:AA:BC:23 og 3260.2FAA.BC23.",
+   "source": "Eksamen vår 2023, oppgave 18; sensorveiledningen",
+   "num": 18,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W8",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ethernet",
+   "question": "Hvordan fylles MAC-adressetabellen på en svitsj?",
+   "options": [
+    "Administratoren må legge inn alle adresser",
+    "Svitsjen spør DHCP-tjeneren",
+    "Svitsjen leser destinasjonsadressen og lagrer den",
+    "Svitsjen lærer avsenderens MAC-adresse og porten rammen kom inn på, for hver ramme den mottar"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Ukjente destinasjoner flommes ut alle porter i VLAN-et til svitsjen har lært dem; oppføringer eldes ut (standard 300 s).",
+   "source": "Eksamen vår 2023, oppgave 20; sensorveiledningen",
+   "num": 20,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W9",
+   "set": "bank",
+   "group": "V23",
+   "topic": "ethernet",
+   "question": "Hvorfor står destinasjonsadressen først i Ethernet-headeren?",
+   "options": [
+    "Fordi destinasjonen er viktigere enn avsenderen",
+    "Så svitsjen kan velge utgangsport straks den har lest adressen og begynne å sende (cut-through)",
+    "For å gjøre CRC-beregningen raskere",
+    "Fordi IP krever det"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Store-and-forward leser hele rammen og sjekker CRC først. Cut-through starter etter destinasjonsadressen; fragment-free venter til de første 64 bytene er lest.",
+   "source": "Eksamen vår 2023, oppgave 21; sensorveiledningen",
+   "num": 21,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W10",
+   "set": "bank",
+   "group": "V23",
+   "topic": "vlan",
+   "question": "Hvorfor gir oppdeling i VLAN bedre ytelse?",
+   "options": [
+    "VLAN fjerner behovet for ruting",
+    "VLAN gjør linkene raskere",
+    "Broadcast-domenet blir mindre, så broadcast sendes over færre linker og færre noder må behandle den",
+    "VLAN komprimerer trafikken"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Sikkerhet: noder i ulike VLAN kan ikke snakke direkte, så trafikk mellom dem må via en ruter der man kan filtrere med ACL. Fleksibilitet: inndeling etter funksjon i stedet for fysisk plassering.",
+   "source": "Eksamen vår 2023, oppgave 23; sensorveiledningen",
+   "num": 23,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "V23-W11",
+   "set": "bank",
+   "group": "V23",
+   "topic": "vlan",
+   "question": "PC1 er i samme VLAN som en webtjener, men får ikke kontakt. PC1 har en adresse i 172.172.0.0/16 og tjeneren i 172.17.0.0/16. Hva er feilen?",
+   "options": [
+    "Webtjeneren må ha samme MAC-adresse",
+    "De ligger i ulike IP-nett, så de kan ikke snakke direkte selv om de er i samme VLAN",
+    "VLAN-et mangler trunk",
+    "PC1 må ha statisk ARP"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Noder i samme VLAN må også ha IP-konfigurasjon i samme subnett, eller ha en default gateway som ruter mellom nettene.",
+   "source": "Eksamen vår 2023, oppgave 25; sensorveiledningen",
+   "num": 25,
+   "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "CCNA-1",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "modeller",
+   "question": "Hva er riktig rekkefølge når data innkapsles på vei ned gjennom TCP/IP-modellen?",
+   "options": [
+    "Segment → data → ramme → pakke → bits",
+    "Data → ramme → pakke → segment → bits",
+    "Data → segment → pakke → ramme → bits",
+    "Data → pakke → segment → ramme → bits"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "PDU-navnene: segment (transport), pakke (nettverk), ramme (datalink), bits (fysisk).",
+   "source": "CCNA 1 (Introduction to Networks), modul 3"
+  },
+  {
+   "id": "CCNA-2",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ethernet",
+   "question": "Hva er minste og største lovlige størrelse på en Ethernet-ramme (uten 802.1Q-tag)?",
+   "options": [
+    "46 og 1500 byte",
+    "32 og 1024 byte",
+    "64 og 1518 byte",
+    "64 og 9000 byte"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Rammer under 64 byte er runts (typisk kollisjonsrester). Nyttelasten er 46–1500 byte (MTU 1500).",
+   "source": "CCNA 1 (Introduction to Networks), modul 7"
+  },
+  {
+   "id": "CCNA-3",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ethernet",
+   "question": "En IPv4-multicastpakke sendes på Ethernet. Hvordan begynner destinasjons-MAC-adressen?",
+   "options": [
+    "33-33",
+    "00-00-0C",
+    "FF-FF-FF",
+    "01-00-5E"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "IPv4-multicast bruker 01-00-5E; IPv6-multicast bruker 33-33; broadcast er FF-FF-FF-FF-FF-FF.",
+   "source": "CCNA 1 (Introduction to Networks), modul 7"
+  },
+  {
+   "id": "CCNA-4",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "transport",
+   "question": "Hvilke flagg er satt i det andre segmentet i TCPs treveis håndtrykk?",
+   "options": [
+    "SYN",
+    "FIN og ACK",
+    "ACK",
+    "SYN og ACK"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Klient: SYN; tjener: SYN-ACK; klient: ACK.",
+   "source": "CCNA 1 (Introduction to Networks), modul 14"
+  },
+  {
+   "id": "CCNA-5",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "transport",
+   "question": "Hva brukes vindusstørrelsen (window) i TCP-headeren til?",
+   "options": [
+    "Å nummerere segmentene",
+    "Å oppdage bitfeil",
+    "Flytkontroll: hvor mange byte mottakeren kan ta imot før avsenderen må vente på kvittering",
+    "Å velge port"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Mottakeren kan krympe vinduet når bufferet fylles.",
+   "source": "CCNA 1 (Introduction to Networks), modul 14"
+  },
+  {
+   "id": "CCNA-6",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "transport",
+   "question": "Hvilken av disse bruker normalt UDP?",
+   "options": [
+    "Fjernpålogging med SSH",
+    "IP-telefoni (VoIP)",
+    "Nettlesing med HTTPS over HTTP/1.1",
+    "Filoverføring med FTP"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Sanntidstrafikk tåler litt tap bedre enn forsinkelse fra retransmisjon. DNS-oppslag og DHCP bruker også UDP.",
+   "source": "CCNA 1 (Introduction to Networks), modul 14"
+  },
+  {
+   "id": "CCNA-7",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "transport",
+   "question": "Hvilken port bruker en DHCPv4-klient og hvilken bruker tjeneren?",
+   "options": [
+    "Klient UDP 547, tjener UDP 546",
+    "Klient UDP 68, tjener UDP 67",
+    "Klient UDP 53, tjener UDP 53",
+    "Klient TCP 67, tjener TCP 68"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "546/547 er DHCPv6 (klient/tjener). 53 er DNS.",
+   "source": "CCNA 1 (Introduction to Networks), modul 14–15"
+  },
+  {
+   "id": "CCNA-8",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ipv4",
+   "question": "Hva er nettadresse, broadcast og brukbare adresser for 192.168.10.77/27?",
+   "options": [
+    "Nett .64, broadcast .95, brukbare .65–.94",
+    "Nett .72, broadcast .79, brukbare .73–.78",
+    "Nett .0, broadcast .255, brukbare .1–.254",
+    "Nett .64, broadcast .127, brukbare .65–.126"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "/27 gir blokker på 32: 64–95. Første og siste er nett- og broadcastadresse.",
+   "source": "CCNA 1 (Introduction to Networks), modul 11"
+  },
+  {
+   "id": "CCNA-9",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ipv4",
+   "question": "Du låner 3 bit fra 192.168.1.0/24. Hvor mange subnett får du, og hvor mange verter i hvert?",
+   "options": [
+    "8 subnett med 32 verter",
+    "6 subnett med 30 verter",
+    "3 subnett med 62 verter",
+    "8 subnett med 30 verter"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "2³ = 8 subnett, /27 gir 2⁵ − 2 = 30 verter.",
+   "source": "CCNA 1 (Introduction to Networks), modul 11"
+  },
+  {
+   "id": "CCNA-10",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ipv4",
+   "question": "Et LAN trenger 60 verter og en punkt-til-punkt-link trenger 2. Hvilke prefikser gir minst sløsing (VLSM)?",
+   "options": [
+    "/26 og /30",
+    "/25 og /29",
+    "/24 og /30",
+    "/27 og /31"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "/26 gir 62 brukbare (/27 gir bare 30). /30 gir nøyaktig 2.",
+   "source": "CCNA 1 (Introduction to Networks), modul 11"
+  },
+  {
+   "id": "CCNA-11",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ipv4",
+   "question": "Hvilken adresse er en privat IPv4-adresse (RFC 1918)?",
+   "options": [
+    "192.169.0.10",
+    "11.0.0.1",
+    "172.20.5.4",
+    "172.32.1.1"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Private blokker: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) og 192.168.0.0/16.",
+   "source": "CCNA 1 (Introduction to Networks), modul 11"
+  },
+  {
+   "id": "CCNA-12",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ipv6",
+   "question": "Hva er den korteste riktige skrivemåten for 2001:0db8:0000:0000:00ab:0000:0000:0001?",
+   "options": [
+    "2001:db8::ab:0:0:1",
+    "2001:db8::ab:1",
+    "2001:db8::ab::1",
+    "2001:db8:0:0:ab::1"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Fjern ledende nuller i hver gruppe. :: kan bare brukes én gang; når to nullrekker er like lange, komprimeres den første.",
+   "source": "CCNA 1 (Introduction to Networks), modul 12"
+  },
+  {
+   "id": "CCNA-13",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ipv6",
+   "question": "MAC-adressen er 00:1A:2B:3C:4D:5E. Hva blir interface-ID-en med EUI-64?",
+   "options": [
+    "FE80:001A:2B3C:4D5E",
+    "001A:2BFF:FE3C:4D5E",
+    "021A:2B3C:4D5E:FFFE",
+    "021A:2BFF:FE3C:4D5E"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Sett inn FFFE i midten og snu den sjuende biten: 00 blir 02.",
+   "source": "CCNA 1 (Introduction to Networks), modul 12"
+  },
+  {
+   "id": "CCNA-14",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ipv6",
+   "question": "Hvilket prefiks hører til hvilken IPv6-adressetype?",
+   "options": [
+    "fe80::/10 link-lokal, ff00::/8 multicast, 2000::/3 global unicast",
+    "2000::/3 link-lokal, fe80::/10 global unicast, ff00::/8 anycast",
+    "fc00::/7 link-lokal, fe80::/10 unik lokal, ::1 multicast",
+    "fe80::/10 multicast, ff00::/8 link-lokal, 2000::/3 global unicast"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "fc00::/7 er Unique Local (ULA), og ::1 er loopback.",
+   "source": "CCNA 1 (Introduction to Networks), modul 12"
+  },
+  {
+   "id": "CCNA-15",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ipv6",
+   "question": "Hvilken ICMPv6-melding gjør samme jobb som en ARP-forespørsel i IPv4?",
+   "options": [
+    "Router Advertisement",
+    "Neighbor Solicitation",
+    "Echo Request",
+    "Router Solicitation"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Svaret er Neighbor Advertisement. NS brukes også til Duplicate Address Detection.",
+   "source": "CCNA 1 (Introduction to Networks), modul 13"
+  },
+  {
+   "id": "CCNA-16",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "nett",
+   "question": "Hva gjør traceroute for å finne hver ruter på veien?",
+   "options": [
+    "Leser rutingtabellen til default gateway",
+    "Sender pakker med TTL 1, 2, 3 … og ser hvem som svarer med ICMP Time Exceeded",
+    "Sender én ping og leser rutelisten i svaret",
+    "Spør DNS om ruterne"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Hver ruter teller TTL ned og sender Time Exceeded (type 11) når den når 0.",
+   "source": "CCNA 1 (Introduction to Networks), modul 13"
+  },
+  {
+   "id": "CCNA-17",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ios",
+   "question": "Hva er forskjellen mellom enable password og enable secret?",
+   "options": [
+    "enable secret gjelder bare konsollet",
+    "enable secret lagres som en sterk hash; enable password lagres i klartekst (eller svak type 7)",
+    "De er like",
+    "enable password har forrang"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Er begge satt, gjelder enable secret. service password-encryption gir bare svak type 7-kryptering av andre passord.",
+   "source": "CCNA 1 (Introduction to Networks), modul 2"
+  },
+  {
+   "id": "CCNA-18",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ios",
+   "question": "Hvilken kommando lagrer konfigurasjonen så den overlever omstart?",
+   "options": [
+    "reload",
+    "show running-config",
+    "copy running-config startup-config",
+    "write terminal"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Running-config ligger i RAM; startup-config i NVRAM.",
+   "source": "CCNA 1 (Introduction to Networks), modul 2"
+  },
+  {
+   "id": "CCNA-19",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ios",
+   "question": "Hva må være konfigurert før crypto key generate rsa for å sette opp SSH?",
+   "options": [
+    "En DHCP-pool",
+    "Et VLAN 99",
+    "Et vertsnavn (ikke standardnavnet) og ip domain-name",
+    "Bare et passord på console"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Nøkkelnavnet bygges av vertsnavn og domene. Deretter ip ssh version 2, brukere med username … secret, og login local og transport input ssh på vty-linjene.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 1"
+  },
+  {
+   "id": "CCNA-20",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ios",
+   "question": "En svitsj skal kunne administreres fra et annet subnett. Hva trenger den i tillegg til en IP på et SVI?",
+   "options": [
+    "ip routing",
+    "ip default-gateway",
+    "En trunk på alle porter",
+    "En statisk ARP-oppføring"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "En lag 2-svitsj ruter ikke, så den trenger default gateway for svar til andre nett. Husk no shutdown på SVI-et.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 1"
+  },
+  {
+   "id": "CCNA-21",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "stp",
+   "question": "To svitsjer har bridge-prioritet 32769 (32768 + VLAN 1). Svitsj A har MAC 0019.aa9e.b000 og svitsj B 0011.2233.4455. Hvem blir root bridge?",
+   "options": [
+    "Begge",
+    "Den som startet først",
+    "Svitsj A, fordi høyest MAC vinner",
+    "Svitsj B, fordi lavest bridge-ID vinner og MAC-adressen avgjør ved lik prioritet"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Bridge-ID = prioritet + utvidet system-ID (VLAN) + MAC. Lavest vinner.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 5"
+  },
+  {
+   "id": "CCNA-22",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "stp",
+   "question": "Hva er standard STP-kostnad (short) for en 100 Mbit/s-link og en 1 Gbit/s-link?",
+   "options": [
+    "100 og 10",
+    "19 og 4",
+    "4 og 2",
+    "10 og 1"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "10 Mbit/s = 100, 100 Mbit/s = 19, 1 Gbit/s = 4, 10 Gbit/s = 2.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 5"
+  },
+  {
+   "id": "CCNA-23",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "stp",
+   "question": "Hvor skal PortFast brukes?",
+   "options": [
+    "Aldri på Cisco-svitsjer",
+    "På root bridge sine porter",
+    "På trunker mellom svitsjer",
+    "På aksessporter mot endenoder, gjerne sammen med BPDU Guard"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "PortFast hopper over listening og learning, så PC-en får nett med en gang. Mot en svitsj kan det gi sløyfer.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 5"
+  },
+  {
+   "id": "CCNA-24",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "stp",
+   "question": "Hvilken kombinasjon danner en EtherChannel?",
+   "options": [
+    "LACP active og PAgP desirable",
+    "LACP passive på begge sider",
+    "LACP active på én side og passive på den andre",
+    "PAgP auto på begge sider"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Minst én side må ta initiativ: active (LACP) eller desirable (PAgP). LACP og PAgP kan ikke blandes.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 6"
+  },
+  {
+   "id": "CCNA-25",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "stp",
+   "question": "Hva må være likt på portene i en EtherChannel?",
+   "options": [
+    "Bare beskrivelse",
+    "Hastighet, dupleks og VLAN-/trunkinnstillinger",
+    "Bare portnummer",
+    "Ingenting"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Avvik gjør at portene ikke kan samles (eller blir suspendert).",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 6"
+  },
+  {
+   "id": "CCNA-26",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "vlan",
+   "question": "To svitsjporter er begge satt til switchport mode dynamic auto. Hva blir linken?",
+   "options": [
+    "Trunk",
+    "Aksesslink (ingen trunk)",
+    "Err-disabled",
+    "EtherChannel"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Auto venter på at den andre siden ber om trunk. Minst én side må være trunk eller dynamic desirable.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 3"
+  },
+  {
+   "id": "CCNA-27",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "vlan",
+   "question": "Native VLAN er 1 på den ene siden av en trunk og 99 på den andre. Hva skjer?",
+   "options": [
+    "All trafikk merkes",
+    "Umerket trafikk havner i feil VLAN på motsatt side, og CDP varsler om native VLAN mismatch",
+    "Ingenting",
+    "Trunken går ned"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Rett opp med switchport trunk native vlan på begge sider.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 3"
+  },
+  {
+   "id": "CCNA-28",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "l2sec",
+   "question": "Hvordan forhindrer man VLAN-hopping med dobbel tagging?",
+   "options": [
+    "Slå på PortFast",
+    "Bruk et ubrukt VLAN som native VLAN og slå av DTP (switchport nonegotiate)",
+    "Bruk VLAN 1 til alt",
+    "Slå på CDP"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Dobbel tagging forutsetter at angriperen sitter i trunkens native VLAN.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 11"
+  },
+  {
+   "id": "CCNA-29",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "vlan",
+   "question": "Router-on-a-stick: VLAN 10 skal bruke 192.168.10.1/24 på G0/0/1. Hvilke linjer trengs på sub-interfacet G0/0/1.10?",
+   "options": [
+    "switchport access vlan 10",
+    "vlan 10 og name LAN",
+    "encapsulation dot1Q 10 og ip address 192.168.10.1 255.255.255.0",
+    "switchport mode trunk og ip address 192.168.10.1 255.255.255.0"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "Sub-interfacet må vite hvilket VLAN det tilhører før det får IP. Det fysiske interfacet trenger bare no shutdown, og svitsjporten mot ruteren må være trunk.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 4"
+  },
+  {
+   "id": "CCNA-30",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "vlan",
+   "question": "En lag 3-svitsj har SVI-er for VLAN 10 og 20, men PC-ene når ikke hverandre. Hva mangler mest sannsynlig?",
+   "options": [
+    "ip routing",
+    "spanning-tree portfast",
+    "switchport mode trunk på SVI-ene",
+    "encapsulation dot1Q"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Uten ip routing ruter ikke svitsjen mellom SVI-ene.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 4"
+  },
+  {
+   "id": "CCNA-31",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "dhcp",
+   "question": "DHCP-tjeneren står på et annet subnett enn klientene. Hva konfigurerer du på ruterinterfacet mot klientene?",
+   "options": [
+    "ip helper-address med tjenerens adresse",
+    "ip default-gateway",
+    "ip dhcp excluded-address",
+    "ipv6 dhcp relay på tjeneren"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "Ruteren gjør klientens broadcast om til unicast til tjeneren.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 7"
+  },
+  {
+   "id": "CCNA-32",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "dhcp",
+   "question": "En ruter er DHCP-tjener for 192.168.1.0/24, men .1–.10 er satt av til statiske enheter. Hvilken kommando hindrer at de deles ut?",
+   "options": [
+    "dns-server 192.168.1.10",
+    "ip dhcp excluded-address 192.168.1.1 192.168.1.10",
+    "default-router 192.168.1.1",
+    "network 192.168.1.0 255.255.255.0"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Kjøres i global konfigurasjon, utenfor DHCP-poolen.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 7"
+  },
+  {
+   "id": "CCNA-33",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "dhcp",
+   "question": "Router Advertisement har O-flagget satt og M-flagget av. Hvordan konfigurerer klienten seg?",
+   "options": [
+    "Alt fra en stateful DHCPv6-tjener",
+    "Bare SLAAC, ingen DHCPv6",
+    "Adresse med SLAAC; DNS og annen info fra en stateless DHCPv6-tjener",
+    "Manuelt"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "M = 1 betyr stateful DHCPv6 (adressen fra tjeneren).",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 8"
+  },
+  {
+   "id": "CCNA-34",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "l2sec",
+   "question": "Hva gjør port security-modusen restrict når en ukjent MAC-adresse dukker opp?",
+   "options": [
+    "Forkaster rammene, logger og teller bruddet, men porten forblir oppe",
+    "Lærer adressen automatisk",
+    "Forkaster rammene stille uten logging",
+    "Slår av porten (err-disabled)"
+   ],
+   "answer": 0,
+   "kind": "practice",
+   "why": "shutdown er standard; protect forkaster stille.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 11"
+  },
+  {
+   "id": "CCNA-35",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "l2sec",
+   "question": "Hva gjør switchport port-security mac-address sticky?",
+   "options": [
+    "Låser porten til VLAN 1",
+    "Slår av aldring for hele MAC-tabellen",
+    "Tillater ubegrenset antall adresser",
+    "Lærte MAC-adresser legges inn i running-config, så de kan lagres og overleve omstart"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Husk copy run start for at de skal ligge i startup-config.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 11"
+  },
+  {
+   "id": "CCNA-36",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ruting",
+   "question": "Hvorfor trenger man en FHRP som HSRP?",
+   "options": [
+    "For å kryptere trafikk",
+    "For å erstatte STP",
+    "Default gateway er ellers ett enkelt feilpunkt for endenodene",
+    "For å kjøre DHCP"
+   ],
+   "answer": 2,
+   "kind": "practice",
+   "why": "To rutere deler en virtuell IP og MAC; den aktive svarer, standby tar over ved feil.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 9"
+  },
+  {
+   "id": "CCNA-37",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ruting",
+   "question": "R1 har HSRP-prioritet 150 og R2 har 100. R1 går ned og kommer opp igjen. Hva trengs for at R1 skal ta tilbake rollen som aktiv?",
+   "options": [
+    "Ingenting; høyest prioritet tar alltid over",
+    "standby preempt på R1",
+    "Høyere prioritet på R2",
+    "Ny virtuell IP"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Uten preempt blir R2 værende aktiv til den selv feiler.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 9"
+  },
+  {
+   "id": "CCNA-38",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ethernet",
+   "question": "Fire PC-er er koblet til en svitsj, og svitsjen til en ruter. Hvor mange kollisjonsdomener og broadcast-domener har det lokale nettet på svitsjen (inkludert linken til ruteren)?",
+   "options": [
+    "1 og 1",
+    "5 kollisjonsdomener og 1 broadcast-domene",
+    "1 kollisjonsdomene og 5 broadcast-domener",
+    "5 og 5"
+   ],
+   "answer": 1,
+   "kind": "practice",
+   "why": "Hver svitsjport er et eget kollisjonsdomene. Svitsjen videresender broadcast, ruteren stopper det.",
+   "source": "CCNA 1 (Introduction to Networks), modul 7"
+  },
+  {
+   "id": "CCNA-39",
+   "set": "bank",
+   "group": "CCNA",
+   "topic": "ethernet",
+   "question": "Hva er standard aldringstid for oppføringer i MAC-adressetabellen på en Cisco-svitsj?",
+   "options": [
+    "4 timer",
+    "30 sekunder",
+    "Oppføringer eldes aldri",
+    "300 sekunder"
+   ],
+   "answer": 3,
+   "kind": "practice",
+   "why": "Oppføringen fornyes hver gang svitsjen ser en ramme fra adressen.",
+   "source": "CCNA 2 (Switching, Routing and Wireless Essentials), modul 1"
+  }
+ ],
+ "retired": []
+}
