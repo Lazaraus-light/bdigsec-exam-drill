@@ -80,7 +80,8 @@ def test_every_set_completes_in_exam_mode(user, base_url, slug, set_key):
 def test_practice_gives_instant_feedback(user, base_url, slug):
     data = bank(slug)
     open_quiz(user, base_url, slug)
-    start_round(user, main_set(data)["key"], "practice")
+    set_key = main_set(data)["key"]
+    start_round(user, set_key, "practice")
     q = answer_current(user, data, correct=False)
     fb = user.locator("#card .fb")
     assert fb.is_visible()
@@ -88,9 +89,12 @@ def test_practice_gives_instant_feedback(user, base_url, slug):
     right = user.locator("#card .opt.right span:nth-child(2)").all_text_contents()
     assert set(right) == correct_texts(q)
     assert user.locator("#card .opt:not([disabled])").count() == 0, "options must lock after answering"
-    sources = [m["source"] for m in matching_questions(user, data) if m.get("source")]
-    if sources:   # twins share text and answer but cite different exams: any of theirs is right
-        assert any(s in fb.inner_text() for s in sources), f"none of {sources} in the feedback"
+    # Twins in the round's set share text and answer but may cite different exams (or none), so the
+    # source line shown must be one of theirs. Other sets (e.g. a predicted repeat) don't count.
+    expected = {m.get("source") or None for m in matching_questions(user, data, set_key)}
+    src = fb.locator(".src")
+    shown = src.inner_text().removeprefix("Source: ") if src.count() else None
+    assert shown in expected, f"source shown {shown!r}, expected one of {expected}"
 
     user.click("#next")
     answer_current(user, data, correct=True)
