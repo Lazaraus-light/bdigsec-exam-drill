@@ -1120,5 +1120,787 @@
   "kind": "practice",
   "why": "Remote access typically uses a client (or TLS/SSL VPN); site-to-site usually IPsec between routers or firewalls.",
   "source": "Study sheet 16: VPNs & IPsec"
+ },
+ {
+  "id": "C-1",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "In the static-routing lab, R1 is configured with: ip route 10.2.0.0 255.255.255.0 192.168.1.2. What kind of static route is this?",
+  "options": [
+   "A floating static route",
+   "A next-hop static route to R2's Loopback1 network",
+   "A default route",
+   "A directly attached static route"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Only the next-hop address is given, so R1 must look up 192.168.1.2 again to find the exit interface (recursive lookup).",
+  "source": "Lab 15.6.2 (Configure IPv4 and IPv6 Static and Default Routes); CCNA 2 (SRWE) module 15"
+ },
+ {
+  "id": "C-2",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "R1 has ip route 0.0.0.0 0.0.0.0 172.16.1.2 and ip route 0.0.0.0 0.0.0.0 192.168.1.2 80. When is the second route used?",
+  "options": [
+   "Always, because 80 is a higher metric",
+   "Load-shared with the first route",
+   "Never, a router can only have one default route",
+   "Only when the first default route disappears, e.g. because G0/0/0 goes down"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The first route has AD 1; the second is a floating static route with AD 80 and only enters the routing table when the better one is gone. Shutting G0/0/0 in the lab shows it taking over.",
+  "source": "Lab 15.6.2 (Configure IPv4 and IPv6 Static and Default Routes); CCNA 2 (SRWE) module 15"
+ },
+ {
+  "id": "C-3",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "Why is ip route 10.2.0.0 255.255.255.0 GigabitEthernet0/0/1 (exit interface only) a poor choice on an Ethernet link?",
+  "options": [
+   "It disables the interface",
+   "It creates a routing loop by itself",
+   "Ethernet does not support static routes",
+   "The router treats every destination as directly connected and has to ARP for each address, relying on proxy ARP"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "On multi-access links, use a next-hop address or a fully specified route (exit interface + next hop). Exit-interface-only routes are fine on point-to-point serial links.",
+  "source": "CCNA 2 (SRWE) module 15"
+ },
+ {
+  "id": "C-4",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "R1 should reach 2001:db8:acad:11::/64 via R2's link-local address fe80::2 on G0/0/1. Which command works?",
+  "options": [
+   "ip route 2001:db8:acad:11::/64 fe80::2",
+   "ipv6 route 2001:db8:acad:11::/64 GigabitEthernet0/0/1 fe80::2",
+   "ipv6 route 2001:db8:acad:11::/64 fe80::2",
+   "ipv6 route 2001:db8:acad:11::/64 GigabitEthernet0/0/1 2001:db8:acad:11::2"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "A link-local next hop is only unique on one link, so the exit interface must be given (fully specified route). Also remember ipv6 unicast-routing.",
+  "source": "Lab 15.6.2 (Configure IPv4 and IPv6 Static and Default Routes); CCNA 2 (SRWE) module 15"
+ },
+ {
+  "id": "C-5",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "Which command makes a Cisco router forward IPv6 packets at all?",
+  "options": [
+   "ipv6 address autoconfig",
+   "ipv6 enable",
+   "ipv6 unicast-routing",
+   "ip routing"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Without it the router can have IPv6 addresses but behaves like a host and does not route or send Router Advertisements.",
+  "source": "Lab 15.6.2 (Configure IPv4 and IPv6 Static and Default Routes); CCNA 2 (SRWE) module 14"
+ },
+ {
+  "id": "C-6",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "A router has routes to 10.1.0.0/16, 10.1.4.0/22, 10.1.5.0/25 and 0.0.0.0/0. Which route is used for a packet to 10.1.5.10?",
+  "options": [
+   "10.1.4.0/22",
+   "10.1.5.0/25",
+   "0.0.0.0/0",
+   "10.1.0.0/16"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "All four match, and the router picks the longest prefix: /25 (10.1.5.0–10.1.5.127).",
+  "source": "CCNA 2 (SRWE) module 14"
+ },
+ {
+  "id": "C-7",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "Four LANs 172.16.0.0/24, 172.16.1.0/24, 172.16.2.0/24 and 172.16.3.0/24 sit behind the same next hop. Which single summary static route covers exactly these four?",
+  "options": [
+   "ip route 172.16.0.0 255.255.0.0 <next hop>",
+   "ip route 172.16.0.0 255.255.252.0 <next hop>",
+   "ip route 172.16.0.0 255.255.248.0 <next hop>",
+   "ip route 172.16.0.0 255.255.255.0 <next hop>"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "The four networks share the first 22 bits: 172.16.0.0/22. /21 (255.255.248.0) would also include 172.16.4–7.",
+  "source": "CCNA 2 (SRWE) module 15"
+ },
+ {
+  "id": "C-8",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "The routing table shows: O 10.2.0.0/24 [110/20] via 192.168.1.2. What do 110 and 20 mean?",
+  "options": [
+   "110 is the cost and 20 the hop count",
+   "110 is the process ID and 20 the area",
+   "110 is the route's age in seconds and 20 the interface number",
+   "110 is the administrative distance (OSPF) and 20 is the metric (OSPF cost)"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "AD decides between routing sources; the metric decides between paths from the same source.",
+  "source": "CCNA 2 (SRWE) module 14"
+ },
+ {
+  "id": "C-9",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "What do the codes C and L mean for 192.168.1.0/24 and 192.168.1.1/32 in R1's routing table?",
+  "options": [
+   "C is a static route; L is a loopback",
+   "C is the configured default route; L is a link-state route",
+   "C is the directly connected network; L is the router's own interface address as a /32 host route",
+   "Both are learned from OSPF"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "L routes let the router recognise packets addressed to itself.",
+  "source": "Lab 15.6.2 (Configure IPv4 and IPv6 Static and Default Routes); CCNA 2 (SRWE) module 14"
+ },
+ {
+  "id": "C-10",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "static",
+  "question": "Which command shows only the static routes, e.g. to check that the floating default route has taken over?",
+  "options": [
+   "show ip route static",
+   "show ip protocols",
+   "show ip interface brief",
+   "show running-config | include ospf"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "In the lab, the default route with AD 80 appears there when G0/0/0 is shut down.",
+  "source": "Lab 15.6.2 (Configure IPv4 and IPv6 Static and Default Routes)"
+ },
+ {
+  "id": "C-11",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "ospfcfg",
+  "question": "What does network 192.168.10.0 0.0.0.255 area 0 do under router ospf 10?",
+  "options": [
+   "Only advertises the network without sending Hellos",
+   "Sets the router ID to 192.168.10.0",
+   "Creates a static route to 192.168.10.0/24",
+   "Enables OSPF on every interface with an address in 192.168.10.0–255, puts them in area 0 and advertises their networks"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The wildcard selects interfaces, not routes. The same can be done per interface with ip ospf 10 area 0.",
+  "source": "CCNA 3 (ENSA) module 2"
+ },
+ {
+  "id": "C-12",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "ospfcfg",
+  "question": "Which network statement enables OSPF on exactly the point-to-point link 10.1.1.0/30?",
+  "options": [
+   "network 10.1.1.0 255.255.255.252 area 0",
+   "network 10.1.1.0 0.0.0.3 area 0",
+   "network 10.1.1.0 0.0.0.255 area 0",
+   "network 10.1.1.0 0.0.3.255 area 0"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "The wildcard is the inverse of the mask: 255.255.255.252 → 0.0.0.3. Using exact wildcards (or 0.0.0.0 per interface address) avoids enabling OSPF on interfaces by accident.",
+  "source": "CCNA 3 (ENSA) module 2"
+ },
+ {
+  "id": "C-13",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "ospfcfg",
+  "question": "Why configure passive-interface GigabitEthernet0/0/1 on the LAN interface facing only PCs?",
+  "options": [
+   "To remove the LAN from OSPF",
+   "To block all traffic from the PCs",
+   "To stop sending OSPF Hellos where no routers are, while still advertising the LAN network",
+   "To make the interface the DR"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "It saves resources and stops anyone on the LAN from forming an adjacency and injecting routes.",
+  "source": "CCNA 3 (ENSA) module 2"
+ },
+ {
+  "id": "C-14",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "ospfcfg",
+  "question": "The edge router has a default route to the ISP. Which command makes OSPF advertise it to the other routers?",
+  "options": [
+   "redistribute static subnets",
+   "network 0.0.0.0 255.255.255.255 area 0",
+   "ip route 0.0.0.0 0.0.0.0 null0",
+   "default-information originate"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "The other routers then learn an O*E2 default route.",
+  "source": "CCNA 3 (ENSA) module 2"
+ },
+ {
+  "id": "C-15",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "ospfcfg",
+  "question": "You want R2 to never become DR on a LAN segment. What do you configure on R2's LAN interface?",
+  "options": [
+   "passive-interface",
+   "router-id 0.0.0.0",
+   "ip ospf priority 255",
+   "ip ospf priority 0"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Priority 0 means not eligible. Remember that the election is not preemptive, so it only takes effect at the next election.",
+  "source": "CCNA 3 (ENSA) module 2"
+ },
+ {
+  "id": "C-16",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "ospfcfg",
+  "question": "Which command shows each OSPF neighbour with its state (e.g. FULL/DR) and remaining Dead time?",
+  "options": [
+   "show ip ospf database",
+   "show ip ospf neighbor",
+   "show ip protocols",
+   "show ip route ospf"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "show ip ospf interface shows timers, cost and DR/BDR per interface; show ip protocols shows router ID and networks.",
+  "source": "CCNA 3 (ENSA) module 2"
+ },
+ {
+  "id": "C-17",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "acl",
+  "question": "Which address and wildcard match exactly the range 192.168.16.0 to 192.168.31.255?",
+  "options": [
+   "192.168.16.0 0.0.16.255",
+   "192.168.16.0 255.255.240.0",
+   "192.168.16.0 0.0.15.255",
+   "192.168.16.0 0.0.31.255"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "16–31 is a block of 16 in the third octet (a /20). Wildcard = 255.255.255.255 − 255.255.240.0 = 0.0.15.255.",
+  "source": "Lecture 4b (ACL wildcard mask); CCNA 3 (ENSA) module 4"
+ },
+ {
+  "id": "C-18",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "acl",
+  "question": "Which wildcard matches the subnet 192.168.1.48/28?",
+  "options": [
+   "255.255.255.240",
+   "0.0.0.15",
+   "0.0.0.31",
+   "0.0.0.16"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "A /28 has 16 addresses, so the wildcard is 15 in the last octet.",
+  "source": "Lecture 4b; CCNA 3 (ENSA) module 4"
+ },
+ {
+  "id": "C-19",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "acl",
+  "question": "In an ACL, what do the keywords host 192.168.1.10 and any mean?",
+  "options": [
+   "192.168.1.10 255.255.255.255 and 0.0.0.0 0.0.0.0",
+   "192.168.1.10 0.0.0.0 and 0.0.0.0 255.255.255.255",
+   "Any host on 192.168.1.0/24 and the default route",
+   "The router itself and all interfaces"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "host = match all 32 bits; any = ignore all bits.",
+  "source": "CCNA 3 (ENSA) module 4"
+ },
+ {
+  "id": "C-20",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "acl",
+  "question": "A named ACL has entries 10 and 20. How do you add a new entry between them?",
+  "options": [
+   "Numbered and named ACLs cannot be edited",
+   "Use access-list insert 15",
+   "Enter the ACL in config mode and give the entry sequence number 15",
+   "Delete and re-type the whole ACL"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Named ACLs (and numbered ones edited via ip access-list) take sequence numbers, so entries can be inserted or removed one by one.",
+  "source": "CCNA 3 (ENSA) module 5"
+ },
+ {
+  "id": "C-21",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "acl",
+  "question": "How do you allow SSH to a router only from the admin network 192.168.10.0/24?",
+  "options": [
+   "transport input none",
+   "ip access-group on every physical interface",
+   "An extended ACL applied outbound on the LAN interface",
+   "A standard ACL permitting 192.168.10.0 0.0.0.255, applied with access-class … in under line vty 0 4"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "access-class filters connections to the vty lines themselves, regardless of which interface they arrive on.",
+  "source": "CCNA 3 (ENSA) module 5"
+ },
+ {
+  "id": "C-22",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "acl",
+  "question": "What does permit tcp any 192.168.10.0 0.0.0.255 established allow when applied inbound on the internet-facing interface?",
+  "options": [
+   "All TCP traffic to the LAN",
+   "UDP replies as well",
+   "Only new connections from the internet",
+   "Only return traffic for TCP sessions started from inside (segments with ACK or RST set)"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "It is a simple form of stateful filtering, but it only checks the flags; a real stateful firewall tracks each connection.",
+  "source": "Lecture summary 10.5; CCNA 3 (ENSA) module 5"
+ },
+ {
+  "id": "C-23",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "acl",
+  "question": "Which number ranges are standard and extended IPv4 ACLs?",
+  "options": [
+   "Standard 1–99 and 1300–1999; extended 100–199 and 2000–2699",
+   "Standard 1–999; extended 1000–1999",
+   "Both 1–99",
+   "Standard 100–199; extended 1–99"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Standard ACLs match only the source address; extended ones match source, destination, protocol and ports.",
+  "source": "CCNA 3 (ENSA) module 4"
+ },
+ {
+  "id": "C-24",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "nat",
+  "question": "Inside PC 192.168.10.10 visits public web server 209.165.201.10, and the router translates the PC to 209.165.200.226. What is the inside global address?",
+  "options": [
+   "209.165.200.226",
+   "The router's private interface address",
+   "209.165.201.10",
+   "192.168.10.10"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Inside local = 192.168.10.10 (private), inside global = 209.165.200.226 (public address used for the PC), outside global = 209.165.201.10.",
+  "source": "Lecture summary 2.1; CCNA 3 (ENSA) module 6"
+ },
+ {
+  "id": "C-25",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "nat",
+  "question": "With PAT, two inside hosts both use source port 12345 and share the public address 203.0.113.5. How does the router tell the replies apart?",
+  "options": [
+   "It encrypts the traffic",
+   "It uses the hosts' MAC addresses",
+   "It gives each translation its own source port, e.g. 40001 and 40002, and maps replies back by port",
+   "It cannot; one connection fails"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "PAT (NAT overload) multiplexes many inside hosts on one public IP using port numbers.",
+  "source": "Lecture summary 2.2; CCNA 3 (ENSA) module 6"
+ },
+ {
+  "id": "C-26",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "nat",
+  "question": "Which NAT type fits a web server inside the company that must always be reachable on the same public address?",
+  "options": [
+   "No NAT is possible",
+   "Dynamic NAT with a pool",
+   "Static NAT",
+   "PAT"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Static NAT is a fixed one-to-one mapping, so connections can be started from outside.",
+  "source": "CCNA 3 (ENSA) module 6"
+ },
+ {
+  "id": "C-27",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "nat",
+  "question": "What does ip nat inside source list 1 interface GigabitEthernet0/0/1 overload configure?",
+  "options": [
+   "Static NAT for one host",
+   "Dynamic NAT from a pool without ports",
+   "A NAT exemption list",
+   "PAT: addresses permitted by ACL 1 share the address of G0/0/1"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Also needed: ip nat inside / ip nat outside on the right interfaces and an ACL defining the inside addresses.",
+  "source": "CCNA 3 (ENSA) module 6"
+ },
+ {
+  "id": "C-28",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "wan",
+  "question": "Where does the MPLS header sit in a packet?",
+  "options": [
+   "It replaces the IP header",
+   "Inside the TCP header",
+   "Between the layer 2 header (e.g. Ethernet) and the IP header",
+   "After the payload"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "That is why MPLS is often called layer 2.5. The header has a 20-bit label, 3 TC/EXP bits for QoS, the S bit and a TTL.",
+  "source": "Lecture summary 3.2"
+ },
+ {
+  "id": "C-29",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "wan",
+  "question": "In an MPLS L3 VPN, how is one customer's traffic kept apart from other customers'?",
+  "options": [
+   "Each customer gets its own fibre",
+   "Each customer gets its own VRF (routing table) on the provider edge, and labels keep the traffic separate",
+   "By using public IP addresses only",
+   "All traffic is encrypted with IPsec"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "The traffic is logically separated but not encrypted by default; customers can even use the same private address ranges.",
+  "source": "Lecture summary 3.3"
+ },
+ {
+  "id": "C-30",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "qos",
+  "question": "How are the 8 bits of the IPv4 ToS / IPv6 Traffic Class field used for QoS today?",
+  "options": [
+   "6 bits DSCP for marking and 2 bits ECN for congestion notification",
+   "8 bits of IP precedence",
+   "They are unused",
+   "3 bits CoS and 5 bits VLAN"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "At layer 2, 802.1Q carries a 3-bit CoS (PCP) field instead.",
+  "source": "Lecture summary 7.2"
+ },
+ {
+  "id": "C-31",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "qos",
+  "question": "Why is DiffServ used instead of IntServ in large networks?",
+  "options": [
+   "IntServ needs no configuration",
+   "DiffServ marks traffic into a few classes handled per hop, which scales; IntServ reserves resources per flow (RSVP), which does not",
+   "DiffServ gives hard guarantees",
+   "DiffServ only works on WLAN"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Best effort is the third model: no QoS at all.",
+  "source": "Lecture summary 7.1"
+ },
+ {
+  "id": "C-32",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "qos",
+  "question": "What is the difference between traffic shaping and policing?",
+  "options": [
+   "Shaping drops; policing buffers",
+   "They are the same",
+   "Shaping buffers excess traffic and sends it later; policing drops or re-marks it immediately",
+   "Shaping only applies to UDP"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Shaping smooths output (adds delay); policing enforces a rate at once (adds loss).",
+  "source": "Lecture summary 7.4"
+ },
+ {
+  "id": "C-33",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "qos",
+  "question": "Why does WRED drop some packets before the queue is full?",
+  "options": [
+   "Because UDP requires it",
+   "To make some TCP senders slow down early and avoid all flows backing off at once (global synchronisation)",
+   "To prioritise voice",
+   "To save memory"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Tail drop hits every flow at the same moment; random early drop spreads the slowdown, weighted by class.",
+  "source": "Lecture summary 7.3"
+ },
+ {
+  "id": "C-34",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "wlan",
+  "question": "Why does 802.11 use CSMA/CA instead of CSMA/CD?",
+  "options": [
+   "A wireless station cannot listen while sending and may not hear every other station (hidden node), so it avoids collisions instead of detecting them",
+   "Because 802.11 is full duplex",
+   "CSMA/CD is too secure",
+   "Wireless has no collisions"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Frames are acknowledged, and RTS/CTS can reserve the medium against hidden nodes.",
+  "source": "Lecture 5 (802.11); Lecture summary 1.2"
+ },
+ {
+  "id": "C-35",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "wlan",
+  "question": "Which 2.4 GHz channels do not overlap and are used side by side?",
+  "options": [
+   "1, 5 and 9",
+   "1, 2 and 3",
+   "All 13 channels",
+   "1, 6 and 11"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Channels are 5 MHz apart but about 20–22 MHz wide. 5 GHz has many more non-overlapping channels.",
+  "source": "Lecture 5 (802.11); Lecture summary 1.4"
+ },
+ {
+  "id": "C-36",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "wlan",
+  "question": "What is the difference between a BSS and an ESS?",
+  "options": [
+   "There is no difference",
+   "A BSS uses 5 GHz; an ESS uses 2.4 GHz",
+   "A BSS is one access point and its clients (identified by the BSSID, the AP's MAC); an ESS is several BSSs with the same SSID joined by a distribution system so clients can roam",
+   "A BSS is wired; an ESS is wireless"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Clients roam between the APs of an ESS because the SSID is the same, while each AP keeps its own BSSID. Neighbouring APs should use non-overlapping channels.",
+  "source": "Lecture 5 (802.11); Lecture summary 1.3"
+ },
+ {
+  "id": "C-37",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "wlan",
+  "question": "What is the main difference between WPA2-Personal and WPA2-Enterprise?",
+  "options": [
+   "Enterprise uses WEP",
+   "Personal uses one pre-shared key for everyone; Enterprise authenticates each user with 802.1X/EAP against a RADIUS server",
+   "Personal is encrypted, Enterprise is not",
+   "Personal only works on 5 GHz"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "With Enterprise, a user can be removed without changing the key for everyone.",
+  "source": "Kurose & Ross ch. 8 8.8 (WPA)"
+ },
+ {
+  "id": "C-38",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "wlan",
+  "question": "In the WPA2 four-way handshake, what do the client and access point achieve?",
+  "options": [
+   "The client gets an IP address",
+   "They prove they share the same master key and derive fresh session keys using nonces from both sides, without sending the key itself",
+   "The AP sends its certificate",
+   "They exchange the Wi-Fi password in clear text"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "WPA3's SAE replaces the PSK step and resists offline dictionary attacks on captured handshakes.",
+  "source": "Kurose & Ross ch. 8 8.8 (WPA)"
+ },
+ {
+  "id": "C-39",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "fw",
+  "question": "How does a client know it is talking to the real server in TLS?",
+  "options": [
+   "The server's IP address is checked",
+   "TLS does not authenticate the server",
+   "The client sends its password first",
+   "The server sends a certificate signed by a CA the client trusts, and proves it holds the matching private key"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Session keys are then derived from a shared secret and both sides' nonces, and every record is integrity-protected.",
+  "source": "Kurose & Ross ch. 8 8.6 (SSL/TLS)"
+ },
+ {
+  "id": "C-40",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "fw",
+  "question": "What is the difference between a stateless packet filter and a stateful firewall?",
+  "options": [
+   "There is no difference",
+   "A stateless filter judges each packet on its own headers; a stateful firewall tracks connections and only lets in packets that belong to one",
+   "Stateless filters inspect application content",
+   "Stateful filters only look at MAC addresses"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "An application gateway (proxy) goes further and understands the application protocol.",
+  "source": "Kurose & Ross ch. 8 8.9 (firewalls and IDS)"
+ },
+ {
+  "id": "C-41",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "fw",
+  "question": "What is the difference between signature-based and anomaly-based intrusion detection?",
+  "options": [
+   "They are two names for the same thing",
+   "Signature-based only works on encrypted traffic",
+   "Anomaly-based needs no baseline",
+   "Signature-based matches known attack patterns; anomaly-based flags traffic that deviates from normal behaviour and can catch new attacks but gives more false alarms"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "An IPS sits inline and can block; an IDS only alerts.",
+  "source": "Kurose & Ross ch. 8 8.9 (firewalls and IDS)"
+ },
+ {
+  "id": "C-42",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "netsec",
+  "question": "How does a TCP SYN flood take down a server?",
+  "options": [
+   "It floods the switch's MAC table",
+   "It guesses the sequence numbers",
+   "It sends oversized pings",
+   "The attacker sends many SYNs (often with spoofed sources) and never completes the handshake, filling the server's table of half-open connections"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "SYN cookies let the server avoid storing state until the handshake completes.",
+  "source": "Lecture 3 (Network security)"
+ },
+ {
+  "id": "C-43",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "netsec",
+  "question": "What makes a DNS or NTP amplification attack effective?",
+  "options": [
+   "A small request with the victim's spoofed source address triggers a much larger response sent to the victim",
+   "It breaks DNS encryption",
+   "It needs access to the victim's network",
+   "It changes DNS records"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Open resolvers and missing anti-spoofing filtering (ingress filtering) are what make it possible.",
+  "source": "Lecture 3 (Network security)"
+ },
+ {
+  "id": "C-44",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "crypto",
+  "question": "RSA with p = 5, q = 7 and e = 5. What is the private exponent d?",
+  "options": [
+   "24",
+   "29",
+   "35",
+   "5"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "n = 35 and z = (p−1)(q−1) = 24. d must satisfy e·d mod z = 1: 5·29 = 145 = 6·24 + 1. Encrypting m = 12 gives 12⁵ mod 35 = 17, and 17²⁹ mod 35 = 12.",
+  "source": "Kurose & Ross ch. 8 8.2 (public-key cryptography)"
+ },
+ {
+  "id": "C-45",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "crypto",
+  "question": "Diffie–Hellman with p = 23 and g = 5. Alice picks a = 6 and Bob b = 15. What shared key do they get?",
+  "options": [
+   "19",
+   "2",
+   "8",
+   "6"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Alice sends 5⁶ mod 23 = 8; Bob sends 5¹⁵ mod 23 = 19. Alice computes 19⁶ mod 23 = 2 and Bob 8¹⁵ mod 23 = 2.",
+  "source": "Kurose & Ross ch. 8 8.2; Lecture 5 (Crypto)"
+ },
+ {
+  "id": "C-46",
+  "set": "bank",
+  "group": "CCNA",
+  "topic": "crypto",
+  "question": "What does a nonce protect against in an authentication protocol?",
+  "options": [
+   "Brute-forcing the key",
+   "Replay attacks: an old recorded response is useless because each challenge is new",
+   "Denial of service",
+   "Man-in-the-middle in every case"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "A nonce is a number used only once; the other side must prove it is live by answering this exact challenge.",
+  "source": "Kurose & Ross ch. 8 8.4 (end-point authentication)"
  }
 ]
