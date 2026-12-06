@@ -3,19 +3,21 @@
     "slug": "infrastruktur-som-kode",
     "name": "Infrastruktur som kode",
     "code": "DCST3005",
-    "intro": "{count} spørsmål fra prøveeksamenen i emnet: de lukkede oppgavene med faglærers fasit (flervalg, sant/usant, par og rekkefølge), og skriveoppgavene om drift, build once deploy many, kontroller, integrasjon mellom stacks, miljødesign og kodeanalyse gjort om til flervalg ut fra løsningsforslaget. De ordinære eksamenssettene ligger bare i Canvas og er ikke med her.",
+    "intro": "{count} spørsmål fra prøveeksamenen og de tre siste eksamenssettene (høst 2024, utsatt eksamen juni 2025 og desember 2025). Prøveeksamenen har faglærers fasit. Eksamenssettene har ingen fasit, så svarene på flervalg og sant/usant er satt og forklart av Claude og merket «Ingen offisiell fasit». Skriveoppgavene, rekkefølgeoppgavene og kodeanalysene er gjort om til flervalg.",
+    "mapTitle": "State, versjoner, sikkerhet og CI/CD går igjen i alle settene",
+    "mapNote": "Svært sannsynlig betyr at temaet kom både høsten 2024 og i 2025 (juni eller desember). Prøveeksamenen teller ikke med i årene. Flervalgsdelen fra høsten 2024 ble gitt ordrett på nytt på den utsatte eksamenen i juni 2025, så den ligger bare inne én gang.",
     "examSize": 20,
-    "years": [],
     "kindLabels": {
       "official": "Prøveeksamen, faglærers fasit",
+      "older": "Eksamen, svar satt av Claude",
       "practice": "Skriveoppgave som flervalg"
     },
-    "updated": "2026-12-03"
+    "updated": "2026-12-06"
   },
   "sets": [
     {
       "key": "bank",
-      "label": "Prøveeksamen",
+      "label": "Prøveeksamen og eksamener",
       "kind": "official",
       "answerLabel": "Fasit",
       "filters": true,
@@ -24,6 +26,21 @@
         {
           "key": "PE",
           "label": "Prøveeksamen"
+        },
+        {
+          "key": "H24",
+          "label": "Høst 2024",
+          "year": 2024
+        },
+        {
+          "key": "V25",
+          "label": "Juni 2025 (utsatt)",
+          "year": 2025
+        },
+        {
+          "key": "H25",
+          "label": "Desember 2025",
+          "year": 2025
         }
       ]
     }
@@ -62,5 +79,5 @@
       "label": "Miljødesign og integrasjon mellom stacks"
     }
   ],
-  "tierRule": "none"
+  "tierRule": "auto"
 }

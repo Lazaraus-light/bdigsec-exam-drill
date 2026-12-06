@@ -633,5 +633,1114 @@
   "why": "Uten moved gir byttet 3 to add og 3 to destroy (se 8.1). Viser planen noe annet enn bare flytting, stopper man.",
   "source": "Prøveeksamen, oppgave 7.2; mønstersvar i Prøveeksamen – løsningsforslag",
   "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-1",
+  "set": "bank",
+  "group": "H24",
+  "topic": "state",
+  "question": "Which of the following best describes Terraform's state file?",
+  "options": [
+   "A configuration file for provider authentication",
+   "A backup of your infrastructure configuration",
+   "A JSON or YAML file that tracks the current state of your infrastructure and metadata",
+   "A log file of all changes made to your infrastructure"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "State maps the resources in your code to the real objects in the cloud, with their attributes and dependencies. (It is JSON; the option's 'or YAML' is the examiner's wording.) Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 1",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-2",
+  "set": "bank",
+  "group": "H24",
+  "topic": "state",
+  "question": "When configuring an Azure Storage Account as a backend for Terraform state, which of these is NOT a required parameter?",
+  "options": [
+   "resource_group_name",
+   "storage_account_name",
+   "subscription_id",
+   "container_name"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "The azurerm backend needs resource_group_name, storage_account_name, container_name and key. The subscription comes from the login context (subscription_id is optional). Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 2",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-3",
+  "set": "bank",
+  "group": "H24",
+  "topic": "tools",
+  "question": "What is the purpose of a Terraform provider",
+  "options": [
+   "To provide pre-built modules for common infrastructure patterns",
+   "To connect Terraform with specific services like AWS, Azure, or GCP",
+   "To validate Terraform configuration files",
+   "To authenticate users accessing the infrastructure"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "A provider is the plugin that translates resources into API calls for one platform, e.g. azurerm for Azure. Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 3",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-4",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "question": "What is the purpose of a data source in Terraform",
+  "options": [
+   "To define new infrastructure resources",
+   "To query and fetch data from existing resources",
+   "To store sensitive information",
+   "To validate resource configurations"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "A data block reads something that already exists (e.g. a resource group or a subnet owned by another stack) without managing it. This is also the 'resource matching' integration pattern. Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 4",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-5",
+  "set": "bank",
+  "group": "H24",
+  "topic": "tools",
+  "question": "What does the terraform init command do?",
+  "options": [
+   "Creates new infrastructure resources",
+   "Initializes a new Terraform configuration directory and downloads providers",
+   "Starts a new Terraform project from a template",
+   "Initializes a new state file"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "init downloads providers and modules, writes .terraform.lock.hcl and configures the backend. Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 5",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-6",
+  "set": "bank",
+  "group": "H24",
+  "topic": "versions",
+  "question": "Which of the following is used to organize reusable Terraform configurations?",
+  "options": [
+   "Providers",
+   "Backends",
+   "Plugins",
+   "Modules"
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "Modules package resources behind variables and outputs so they can be reused across stacks and environments. Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 6",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-7",
+  "set": "bank",
+  "group": "H24",
+  "topic": "flow",
+  "question": "What does the terraform plan command do?",
+  "options": [
+   "Applies the changes to the infrastructure",
+   "Initializes the Terraform working directory",
+   "Destroys the infrastructure",
+   "Shows a preview of the changes that will be made"
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "plan compares code, state and the real infrastructure and shows what apply would add, change or destroy. Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 7",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-8",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "question": "What is the purpose of the terraform.tfvars file?",
+  "options": [
+   "To store provider configurations",
+   "To define resource dependencies",
+   "To store variable values that will be used in your Terraform configurations",
+   "To track the state of your infrastructure"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "terraform.tfvars (and *.auto.tfvars) are loaded automatically; per-environment files like prod.tfvars are passed with -var-file. Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 8",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-9",
+  "set": "bank",
+  "group": "H24",
+  "topic": "state",
+  "question": "What is the primary benefit of using Azure Storage Account as a backend for Terraform state?",
+  "options": [
+   "It improves Terraform performance",
+   "It performs automatic backups of the state file",
+   "It automatically encrypts the state file",
+   "It provides state locking and enables team collaboration"
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "Shared remote state with locking (a lease on the blob) lets a team and a pipeline work on the same stack without overwriting each other. Encryption at rest is a property of Azure Storage in general, not the main reason. Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 9",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-10",
+  "set": "bank",
+  "group": "H24",
+  "topic": "tools",
+  "question": "Which of the following is a key feature of Terraform's architecture?",
+  "options": [
+   "Agent-based infrastructure provisioning",
+   "Dynamic provisioning through scripting",
+   "Manual configuration state management",
+   "Declarative configuration model"
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "You describe the desired end state and Terraform works out the steps. It needs no agents on the target machines. Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 10",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H24-2a",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "question": "Hva betyr høy kohesjon (cohesion) for en infrastrukturkomponent, og hvorfor er det ønskelig?",
+  "options": [
+   "At elementene i komponenten hører tett sammen og endres av samme grunn, så komponenten er lett å forstå, teste og endre",
+   "At all infrastruktur ligger i én komponent",
+   "At komponenten deler state med alle andre",
+   "At komponenten avhenger av mange andre komponenter"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Lav kohesjon betyr at ulike ting er blandet sammen, så en endring i én del tvinger fram endring og testing av alt.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-2b",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "question": "Hvorfor er løs kobling (loose coupling) mellom infrastrukturkomponenter å foretrekke?",
+  "options": [
+   "En komponent kan endres og rulles ut uten at andre komponenter må endres samtidig",
+   "Løs kobling betyr at komponentene deler samme state-fil",
+   "Det gjør at alle komponenter må rulles ut samtidig",
+   "Det fjerner behovet for grensesnitt"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Tett kobling (f.eks. at én stack leser en annens state direkte eller hardkoder dens ID-er) gjør at endringer forplanter seg og må koordineres.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-2c",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "question": "Hva er hovedgevinsten med modularitet i infrastrukturdesign?",
+  "options": [
+   "Det blir færre ressurser i skyen",
+   "Systemet deles i mindre, avgrensede deler med tydelige grensesnitt, slik at kompleksiteten kan håndteres del for del",
+   "All kode ligger i én fil",
+   "Modulene trenger ingen versjonering"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "God modularitet kombinerer høy kohesjon i hver del med løs kobling mellom delene.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-3a",
+  "set": "bank",
+  "group": "H24",
+  "topic": "flow",
+  "question": "Teamet har stacks, moduler og verktøy i ett repo, og byggene kommer stadig i konflikt. Hva er en typisk ulempe ved å splitte alt i mange repoer?",
+  "options": [
+   "Byggene blir alltid tregere",
+   "Det blir umulig å versjonere moduler",
+   "Endringer som går på tvers må koordineres mellom repoer, og versjoner og avhengigheter må håndteres eksplisitt",
+   "Det kan ikke brukes CI"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Monorepo gir enkel oversikt og atomiske endringer, men felles bygg kan blokkere hverandre. Mange repoer gir uavhengighet, men mer koordinering.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 3",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-3b",
+  "set": "bank",
+  "group": "H24",
+  "topic": "versions",
+  "question": "Hvilken organisering balanserer samarbeid, vedlikehold og uavhengighet godt?",
+  "options": [
+   "Gjenbrukbare moduler i egne repoer (eller tydelige mapper) med versjonstagger, og stacks som peker på faste modulversjoner",
+   "Én stor fil med all infrastruktur",
+   "Kopier modulkoden inn i hver stack",
+   "La alle stacks peke på main-grenen til modulene"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Pinnede modulversjoner gjør at en stack oppgraderer når den selv velger det, og byggene kan kjøres separat per komponent.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 3",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-4a",
+  "set": "bank",
+  "group": "H24",
+  "topic": "secure",
+  "question": "set_variables.sh i et offentlig GitHub-repo eksporterer ARM_CLIENT_ID og ARM_CLIENT_SECRET med faktiske verdier. Hva er riktig tiltak?",
+  "options": [
+   "Gjør filen skjult med et punktum foran navnet",
+   "Fjern hemmelighetene, roter secreten med en gang fordi den ligger i Git-historikken, og bruk OIDC eller GitHub Secrets",
+   "Base64-kod verdiene",
+   "Legg filen i .gitignore og la verdien stå i historikken"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Alt som har vært i et offentlig repo, må regnes som lekket. Samme gjelder admin_password og subscription_id i main.tf.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-4b",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "question": "VM-en refererer til azurerm_network_interface.nic.id, men koden har bare resource \"azurerm_public_ip\" \"nic\". Hva skjer?",
+  "options": [
+   "terraform validate/plan feiler fordi det refereres til en ressurs som ikke finnes; et nettverkskort må defineres og kobles til subnettet",
+   "Public IP-en brukes som nettverkskort",
+   "VM-en lages uten nett",
+   "Terraform lager nettverkskortet automatisk"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "I tillegg mangler source_image_reference på VM-en, og 'root' er et reservert brukernavn i Azure.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-4c",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "question": "Subnettet har address_prefixes = [\"10.0.1.1/24\"] og resource_group_name = \"rg\" som tekst. Hva er de to problemene?",
+  "options": [
+   "At navnet 'rg' er for kort",
+   "Bare at /24 er for stort",
+   "Det er ingen problemer",
+   "10.0.1.1/24 har vertsbiter satt (skal være 10.0.1.0/24), og navn som tekst i stedet for referanser gir ingen avhengighet, så Terraform kan prøve å lage subnettet før resource group og vnet"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Bruk azurerm_resource_group.rg.name og azurerm_virtual_network.vnet.name; da følger rekkefølgen av referansene. Navn og lokasjon bør også være variabler, ikke hardkodet.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-5a",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "question": "Kunden har flere miljøer. Hvordan følger man DRY i Terraform-koden?",
+  "options": [
+   "Én kopi av koden per miljø",
+   "Samme kode og moduler for alle miljøer, med miljøspesifikke verdier i egne tfvars-filer og egen backend-nøkkel per miljø",
+   "Én felles state-fil for alle miljøer",
+   "Ett stort if-uttrykk per ressurs"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Kopierte mapper glir fra hverandre over tid; felles kode med ulike verdier holder miljøene like i struktur.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-5b",
+  "set": "bank",
+  "group": "H24",
+  "topic": "flow",
+  "question": "Hvilken arbeidsflyt i GitHub passer for to infrastrukturfolk og flere utviklerteam?",
+  "options": [
+   "Kortlivede grener, pull request med automatisk fmt/validate/plan og krav om godkjenning før merge til en beskyttet main",
+   "Én langlevd gren per utvikler som merges en gang i året",
+   "Endringer gjøres i portalen og eksporteres",
+   "Alle pusher rett til main"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Branch protection og CODEOWNERS sørger for at infrastrukturteamet ser over endringer i sine områder.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H24-5c",
+  "set": "bank",
+  "group": "H24",
+  "topic": "flow",
+  "question": "Hva bør skje i en GitHub Actions-pipeline når en pull request mot main åpnes?",
+  "options": [
+   "Ingenting; pipelinen kjører bare etter merge",
+   "fmt -check, validate, linting/sikkerhetsskanning og plan, med planen synlig for den som skal godkjenne",
+   "destroy og deretter apply",
+   "apply direkte mot prod"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "apply kjøres først etter merge, gjerne med godkjenning på et GitHub environment for prod.",
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V25-2a",
+  "set": "bank",
+  "group": "V25",
+  "topic": "flow",
+  "question": "I caset copy-paster administratoren ressurser manuelt for å lage test- og staging-miljøer. Hva løser IaC her?",
+  "options": [
+   "At Excel-sjekklisten kan deles",
+   "Raskere klikking i portalen",
+   "Samme kode rulles ut til alle miljøer med ulike variabelverdier, så miljøene blir like og problemer kan reproduseres",
+   "At testmiljøet kan droppes"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Caset nevner at feil ikke kan reproduseres fordi det ikke finnes en lik kopi av produksjon.",
+  "source": "Utsatt eksamen juni 2025, oppgave 2 (case)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V25-2b",
+  "set": "bank",
+  "group": "V25",
+  "topic": "flow",
+  "question": "Endringer dokumenteres i etterkant, og ingen vet hvem som endret hva. Hvilket grep løser det?",
+  "options": [
+   "Alle endringer går som kode gjennom Git og pull requests med review, og bare pipelinen har skrivetilgang til miljøene",
+   "Flere administratorer med Owner-rolle",
+   "Et nytt regneark med endringslogg",
+   "Daglige skjermbilder av portalen"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Git-historikken blir revisjonssporet: hva, når, hvem og hvorfor (PR-beskrivelsen).",
+  "source": "Utsatt eksamen juni 2025, oppgave 2 (case)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V25-2c",
+  "set": "bank",
+  "group": "V25",
+  "topic": "design",
+  "question": "Hver kunde har sin egen Azure-subscription. Hvordan gjenbruker SkyTek Drift infrastrukturen mellom kunder?",
+  "options": [
+   "Bruke samme service principal med Owner på alle subscriptions",
+   "Moduler for de faste byggeklossene (nett, lagring, database, VM) og én stack-instans per kunde og miljø med egne variabler og egen state",
+   "Én stack med alle kunder i samme state",
+   "Kopiere hele kodebasen per kunde"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Egen state og identitet per kunde gir segregering: en feil for én kunde rammer ikke de andre.",
+  "source": "Utsatt eksamen juni 2025, oppgave 2 (case)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V25-2d",
+  "set": "bank",
+  "group": "V25",
+  "topic": "drift",
+  "question": "Hva er risikoen hvis administratorene fortsatt gjør endringer i portalen etter at IaC er innført?",
+  "options": [
+   "State-fila slettes",
+   "Portalen blir låst",
+   "Ingen risiko; Terraform oppdaterer koden selv",
+   "Drift: koden og virkeligheten glir fra hverandre, og neste apply kan overskrive eller rive endringen"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Begrens skrivetilgang i portalen og kjør en drift-sjekk (plan -detailed-exitcode) jevnlig.",
+  "source": "Utsatt eksamen juni 2025, oppgave 2 (case)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V25-3a",
+  "set": "bank",
+  "group": "V25",
+  "topic": "design",
+  "question": "Koden har provider \"azurerm\" { features = {} }. Hva er feil?",
+  "options": [
+   "Ingenting",
+   "features må være true",
+   "features kan fjernes helt",
+   "features er en blokk og skal skrives features {} uten likhetstegn; slik koden står, feiler den"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "I tillegg mangler terraform-blokken med required_providers og versjonsbegrensning.",
+  "source": "Utsatt eksamen juni 2025, oppgave 3 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V25-3b",
+  "set": "bank",
+  "group": "V25",
+  "topic": "design",
+  "question": "Nettverkskortet har subnet_id = \"/subscriptions/xyz/resourceGroups/rg-webapp-test/.../subnets/default\". Hvorfor er dette dårlig?",
+  "options": [
+   "ID-en er hardkodet: den er feil i andre miljøer, og uten referanse til azurerm_subnet.subnet.id vet ikke Terraform at subnettet må lages først",
+   "Det gjør VM-en tregere",
+   "ID-er kan ikke inneholde skråstrek",
+   "Subnettet må hete noe annet enn default"
+  ],
+  "answer": 0,
+  "kind": "practice",
+  "why": "Bruk referanser (azurerm_subnet.subnet.id, azurerm_resource_group.main.name) i stedet for tekst.",
+  "source": "Utsatt eksamen juni 2025, oppgave 3 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V25-3c",
+  "set": "bank",
+  "group": "V25",
+  "topic": "secure",
+  "question": "VM-en har admin_password = \"Pa$$w0rd123\" og disable_password_authentication = false i et offentlig repo. Hva bør endres?",
+  "options": [
+   "Bytt til et lengre passord i koden",
+   "Sett passordet i en kommentar",
+   "Bruk SSH-nøkkel (admin_ssh_key) og slå av passordinnlogging; et eventuelt passord må komme fra en hemmelighet, ikke stå i koden",
+   "Ingenting, repoet kan være offentlig"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Merk også at verdien havner i state, som derfor må beskyttes.",
+  "source": "Utsatt eksamen juni 2025, oppgave 3 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "V25-3d",
+  "set": "bank",
+  "group": "V25",
+  "topic": "design",
+  "question": "Koden har output vm_ip = azurerm_linux_virtual_machine.webserver.public_ip_address, men ingen public IP er opprettet. Hva skjer, og hva er et annet utdatert valg?",
+  "options": [
+   "Azure tildeler automatisk en offentlig IP",
+   "Outputen viser den private IP-en",
+   "Outputen blir tom fordi VM-en ikke har noen offentlig IP; i tillegg er imaget Ubuntu 18.04, som ikke lenger får sikkerhetsoppdateringer",
+   "Terraform feiler med syntaksfeil"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Trengs offentlig tilgang, må en azurerm_public_ip lages og kobles til nettverkskortet, helst bak en NSG.",
+  "source": "Utsatt eksamen juni 2025, oppgave 3 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-8.1",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "Terraform state brukes til å lagre data som opprettes i Terraform, men hva er den mest presise definisjonen av state og hvilken funksjon den har?",
+  "options": [
+   "En JSON-fil med alle enhetene du har definert i koden din",
+   "En JSON-fil som kobler virkelige ressurser som skal brukes som referanser i separate stacks",
+   "En JSON-fil som kobler virkelige ressurser med metadata og sammenhenger definert i koden din",
+   "En JSON-fil med en liste over alle attributter for ressurser definert i koden din"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "State er bindingen mellom adressene i koden og de faktiske objektene, med metadata og avhengigheter. Det er ikke bare en liste over koden eller attributtene.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 1",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.2",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "En it-admin kjører to GitHub Actions-workflows som begge forsøker å kjøre Terraform på samme backend. Hva skjer dersom begge workflowene prøver å kjøre terraform apply samtidig?",
+  "options": [
+   "Terraform oppretter en kopi av state og merger automatisk",
+   "GitHub Actions håndterer låsing automatisk uten feilmeldinger",
+   "Azure Storage Account låser statefilen, og én av workflowene får en \"state lock\" feil",
+   "Begge workflowene vil lykkes og overskrive hverandre"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "azurerm-backenden tar en lease på bloben. Den andre kjøringen får en låsefeil (eller venter med -lock-timeout). Samme poeng som 6.3 i prøveeksamenen.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 2",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.3",
+  "set": "bank",
+  "group": "H25",
+  "topic": "versions",
+  "question": "Terraform-moduler fungerer som funksjoner og støtter både mottak og utsending av data. Hvordan refereres disse dataene inne i en Terraform-modul?",
+  "options": [
+   "Inndata refereres som verdier med beskrivelser; utdata på samme måte",
+   "Inndata refereres som navngitte variabelblokker; utdata sendes ut i navngitte output-blokker",
+   "Inndata refereres som input-blokker; utdata defineres i output-blokker",
+   "Inndata refereres etter type; utdata på samme måte"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Inne i modulen leses inndata som var.<navn>, og utdata defineres med output-blokker som kalleren leser som module.<navn>.<output>. Terraform har ingen input-blokk.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 3",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.4",
+  "set": "bank",
+  "group": "H25",
+  "topic": "tools",
+  "question": "Terraform Providers er en kjernekomponent i funksjonaliteten. Hvordan kobler vi dem inn i konfigurasjonen, og hvordan fungerer de?",
+  "options": [
+   "Du kan definere providers kun i rotkatalogen med et sett required_provider-blokker per provider. Disse opererer ved å utføre CRUD-operasjoner mot konfigurasjonen i required_provider.",
+   "Du kan definere providers hvor som helst i konfigurasjonen ved å bruke en required_providers-blokk og et sett med provider-blokker per provider etter behov. De opererer ved å utføre CRUD-operasjoner mot konfigurasjon gjort i den aktuelle provider.",
+   "All konfigurasjon av providers må gjøres i moduler ved å bruke providers med variabler for brukernavn/passord etter behov for den aktuelle provider. Provider-modulen utfører CRUD-operasjoner mot konfigurasjonen i den aktuelle provider.",
+   "Disse må defineres kun i rotmodulen ved hjelp av en provider-blokk. De opererer ved å utføre CRUD-operasjoner mot din lokale arbeidsstasjon."
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "required_providers sier hvilke providers og versjoner som trengs; provider-blokker konfigurerer dem (flere med alias ved behov). Provideren gjør create/read/update/delete mot plattformens API. [Inference] God praksis er å konfigurere providers i rotmodulen, men av alternativene er dette det eneste som beskriver mekanismen riktig.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 4",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.5",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "Terraform state kan listes og håndteres på flere ulike måter. Hva viser kommandoen «terraform state list»?",
+  "options": [
+   "En liste over datakilder, moduler og ressursblokker definert i gjeldende stack",
+   "En liste over eksterne (remote) state-ressurser i gjeldende stack",
+   "En liste over variabler som brukes i gjeldende stack",
+   "En liste over ressursblokker definert i gjeldende stack"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Den lister adressene i state, f.eks. azurerm_resource_group.rg, data.azurerm_client_config.current og module.network.azurerm_subnet.this. Datakilder og ressurser inne i moduler er altså med. [Inference] Den viser det som står i state, ikke det som står i koden.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 5",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.6",
+  "set": "bank",
+  "group": "H25",
+  "topic": "versions",
+  "question": "En ønsker å sikre at prosjektet kun kjøres med Terraform-versjoner i intervallet 1.5.0 til og med 1.5.x. Hvilken versjonsblokk i required_version vil korrekt håndheve dette?",
+  "options": [
+   "required_version = \"> 1.5.0, < 1.6.0\"",
+   "required_version = \"~> 1.5.0\"",
+   "required_version = \">= 1.5\"",
+   "required_version = \"= 1.5.*\""
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "~> 1.5.0 betyr >= 1.5.0 og < 1.6.0. Det første alternativet utelukker 1.5.0 selv, og = 1.5.* er ikke gyldig syntaks.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 6",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.7",
+  "set": "bank",
+  "group": "H25",
+  "topic": "versions",
+  "question": "En skal sikre at AzureRM-provideren alltid bruker en versjon mellom 3.50.0 (inkludert) og 4.0.0 (ekskludert). Hvilken deklarasjon i provider-blokken oppnår dette?",
+  "options": [
+   "version = \">= 3.50.0\"",
+   "version = \"~> 3.50\"",
+   "version = \"> 3.50, < 4.0\"",
+   "version = \"~> 3.50.0\""
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "~> 3.50 lar bare minor-versjonen øke: >= 3.50 og < 4.0. ~> 3.50.0 ville stoppet før 3.51.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 7",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.8",
+  "set": "bank",
+  "group": "H25",
+  "topic": "versions",
+  "question": "Som it-admin ønsker en å unngå at GitHub Actions uforvarende bruker en nyere versjon av AzureRM-provider enn den som er testet lokalt. Hvordan sikres konsistent providerversjon mellom lokale utviklingsmiljøer og GitHub Actions?",
+  "options": [
+   "Ved å angi versjonsnummeret i workflow-filen",
+   "Ved å lagre provideren manuelt i /modules/shared/provider/",
+   "Ved å bruke .terraform.lock.hcl som låser providerversjoner",
+   "Ved å aktivere automatisk providerversjonering"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "Låsefila committes, og init i pipelinen installerer nøyaktig de versjonene (og sjekksummene) som står der.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 8",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.9",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "Hva er hovedgrunnen til at GitHub Actions må utføre terraform init med -backend-config hver gang workflowen kjører?",
+  "options": [
+   "Backend-konfigurasjonen lastes ikke automatisk i ephemeral Actions-miljøer",
+   "GitHub Actions lagrer ikke tilstandsfilen permanent",
+   "terraform init må alltid kjøres for å validere alle .tf-filer",
+   "Provider-versjonen må stilles inn manuelt for hver kjøring"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Hver kjøring starter på en ny runner uten .terraform-mappen. Med delvis backend-konfigurasjon (og egen nøkkel per miljø) må verdiene gis på nytt ved init.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 9",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-8.10",
+  "set": "bank",
+  "group": "H25",
+  "topic": "secure",
+  "question": "En workflow sender inn flere hemmelige verdier fra GitHub Secrets til Terraform som miljøvariabler, prefikset med TF_VAR_. Hva skjer under Terraform-kjøringen?",
+  "options": [
+   "Terraform vil kun bruke dem dersom de også er definert i backend-konfigurasjonen",
+   "Variablene må defineres manuelt med -var flagget for at Terraform skal lese dem",
+   "Terraform ignorerer alle miljøvariabler og krever eksplicit input gjennom .tfvars",
+   "Terraform importerer alle variablene automatisk og knytter dem til definerte variabler i koden"
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "TF_VAR_navn setter variabelen navn, forutsatt at den er deklarert med en variable-blokk. Merk sensitive = true på slike variabler.",
+  "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 10",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-6.1",
+  "set": "bank",
+  "group": "H25",
+  "topic": "secure",
+  "question": "Sant eller usant: Ved bruk av GitHub OIDC mot Azure trenger man ikke lenger å lagre en client secret som hemmelighet i GitHub-repoet.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Med OIDC henter workflowen et kortlivet token; Entra ID stoler på det gjennom en federated credential. Se også 8.4 i prøveeksamenen.",
+  "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-6.2",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "Sant eller usant: Terraform state bør lagres lokalt på utviklerens maskin for å redusere risikoen for uønskede endringer fra andre.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "Lokal state kan ikke deles, låses eller brukes av pipelinen, og forsvinner med maskinen. Bruk en remote backend med tilgangsstyring.",
+  "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-6.3",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "question": "Sant eller usant: Ved bruk av samme Terraform-moduler i dev og prod er det vanlig å skille miljøene ved hjelp av egne tfvars-filer og ulike backend-konfigurasjoner.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Lik kode, ulike verdier og egen state per miljø.",
+  "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-6.4",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "Sant eller usant: Terraform benytter automatisk state-locking når state lagres i en Azure Storage-konto med et tilhørende blob-container.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "azurerm-backenden låser med blob lease uten ekstra oppsett.",
+  "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-6.5",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "Sant eller usant: Dev og prod bør peke mot ulike state-filer slik at endringer i dev ikke påvirker prod-tilstanden.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Helst også ulike storage-kontoer og identiteter, så dev-pipelinen ikke kan røre prod (segregation).",
+  "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-6.6",
+  "set": "bank",
+  "group": "H25",
+  "topic": "flow",
+  "question": "Sant eller usant: En GitHub Actions-workflow kan bruke matrix-strategier for å kjøre identisk Terraform-kode mot flere miljøer, så lenge backend-konfigurasjonen håndteres riktig.",
+  "options": [
+   "Sant",
+   "Usant"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Matrix kan gi én jobb per miljø med egen -backend-config og -var-file. For promotering dev → test → prod brukes likevel ofte separate jobber med godkjenning.",
+  "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-5.1",
+  "set": "bank",
+  "group": "H25",
+  "topic": "secure",
+  "question": "Hvilket begrep passer til beskrivelsen «Identitet i Entra ID som kan gis rettigheter til å opprette og endre ressurser i en subscription»?",
+  "options": [
+   "Azure Service Principal",
+   "GitHub Actions environment",
+   "Terraform provider",
+   "Terraform backend",
+   "GitHub Actions job"
+  ],
+  "answer": 0,
+  "kind": "older",
+  "why": "Pipelinen logger inn som en service principal (helst med OIDC) med en rolle som Contributor på riktig scope.",
+  "source": "Eksamen desember 2025, oppgave 5 (par)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-5.2",
+  "set": "bank",
+  "group": "H25",
+  "topic": "flow",
+  "question": "Hvilket begrep passer til beskrivelsen «Samling av regler, hemmeligheter og godkjenningskrav for utrulling til et bestemt målmiljø i GitHub»?",
+  "options": [
+   "Azure Service Principal",
+   "GitHub Actions environment",
+   "Terraform provider",
+   "Terraform backend",
+   "GitHub Actions job"
+  ],
+  "answer": 1,
+  "kind": "older",
+  "why": "En jobb som bruker environment: prod, venter på godkjenning og får prod-hemmelighetene.",
+  "source": "Eksamen desember 2025, oppgave 5 (par)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-5.3",
+  "set": "bank",
+  "group": "H25",
+  "topic": "tools",
+  "question": "Hvilket begrep passer til beskrivelsen «Definerer hvordan Terraform kommuniserer med en bestemt plattform, for eksempel Azure»?",
+  "options": [
+   "Azure Service Principal",
+   "GitHub Actions environment",
+   "Terraform provider",
+   "Terraform backend",
+   "GitHub Actions job"
+  ],
+  "answer": 2,
+  "kind": "older",
+  "why": "F.eks. hashicorp/azurerm.",
+  "source": "Eksamen desember 2025, oppgave 5 (par)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-5.4",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "Hvilket begrep passer til beskrivelsen «Angir hvor Terraform skal lagre state-filen sin, for eksempel i en Azure Storage-konto»?",
+  "options": [
+   "Azure Service Principal",
+   "GitHub Actions environment",
+   "Terraform provider",
+   "Terraform backend",
+   "GitHub Actions job"
+  ],
+  "answer": 3,
+  "kind": "older",
+  "why": "backend \"azurerm\" med resource group, storage-konto, container og nøkkel.",
+  "source": "Eksamen desember 2025, oppgave 5 (par)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-5.5",
+  "set": "bank",
+  "group": "H25",
+  "topic": "flow",
+  "question": "Hvilket begrep passer til beskrivelsen «En del av en workflow som kjører på en runner og består av flere steg»?",
+  "options": [
+   "Azure Service Principal",
+   "GitHub Actions environment",
+   "Terraform provider",
+   "Terraform backend",
+   "GitHub Actions job"
+  ],
+  "answer": 4,
+  "kind": "older",
+  "why": "Jobber kan kjøre parallelt eller etter hverandre med needs.",
+  "source": "Eksamen desember 2025, oppgave 5 (par)",
+  "badge": "Ingen offisiell fasit: svar satt av Claude"
+ },
+ {
+  "id": "H25-3a",
+  "set": "bank",
+  "group": "H25",
+  "topic": "flow",
+  "question": "Hva er riktig rekkefølge på stegene i en CI-workflow for Terraform på en pull request?",
+  "options": [
+   "Setup Terraform → Checkout Code → terraform plan → terraform init → terraform fmt → Azure Login → terraform validate",
+   "Checkout Code → Setup Terraform → Azure Login (OIDC) → terraform fmt → terraform init -backend-config → terraform validate → terraform plan",
+   "Checkout Code → terraform init → terraform apply → terraform validate → terraform fmt → terraform plan → Azure Login",
+   "Azure Login → terraform plan → Checkout Code → terraform validate → Setup Terraform → terraform init → terraform fmt"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Koden og verktøyet må på plass først, og innloggingen må komme før init mot backenden. fmt kan kjøres før init. [Inference] Oppgaven har ingen fasit; validate krever init, og plan krever begge.",
+  "source": "Eksamen desember 2025, oppgave 3 (rekkefølge)",
+  "badge": "Rekkefølgeoppgave som flervalg"
+ },
+ {
+  "id": "H25-3b",
+  "set": "bank",
+  "group": "H25",
+  "topic": "flow",
+  "question": "Oppgaven ga åtte steg for CI-workflowen, men gir sju poeng. Hvilket av stegene hører ikke hjemme i CI på en pull request?",
+  "options": [
+   "Azure Login (OIDC)",
+   "terraform validate",
+   "terraform fmt",
+   "terraform apply"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "CI skal sjekke og vise planen; apply hører til CD etter merge (og godkjenning). [Inference] Tolkningen av poengsummen er Claudes.",
+  "source": "Eksamen desember 2025, oppgave 3 (rekkefølge)",
+  "badge": "Rekkefølgeoppgave som flervalg"
+ },
+ {
+  "id": "H25-4a",
+  "set": "bank",
+  "group": "H25",
+  "topic": "flow",
+  "question": "Hva er riktig rekkefølge på kjernestegene i en CD-workflow som ruller ut etter merge?",
+  "options": [
+   "Setup Terraform → terraform apply → Checkout code → plan → terraform init → Azure Login → terraform output",
+   "Checkout code → terraform output → Azure Login → plan → terraform apply → terraform init → Setup Terraform",
+   "Checkout code → Setup Terraform → Azure Login (OIDC) → terraform init -backend-config → plan → terraform apply → terraform output",
+   "Azure Login → Checkout code → terraform apply → terraform init → plan → Setup Terraform → terraform output"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "output kommer etter apply, fordi verdiene først finnes da. fmt og validate er allerede kjørt i CI; validere/importere kan ligge mellom init og plan. [Inference] Oppgaven har ingen fasit.",
+  "source": "Eksamen desember 2025, oppgave 4 (rekkefølge)",
+  "badge": "Rekkefølgeoppgave som flervalg"
+ },
+ {
+  "id": "H25-4b",
+  "set": "bank",
+  "group": "H25",
+  "topic": "flow",
+  "question": "Hvorfor kjøres terraform output til slutt i CD-workflowen?",
+  "options": [
+   "output låser state",
+   "output må kjøres før init",
+   "Outputene (f.eks. ID-er og adresser) finnes først når apply er ferdig, og kan da sendes videre til senere jobber",
+   "output validerer syntaksen"
+  ],
+  "answer": 2,
+  "kind": "practice",
+  "why": "Verdiene leses fra state, så de gjenspeiler det som faktisk ble rullet ut.",
+  "source": "Eksamen desember 2025, oppgave 4 (rekkefølge)",
+  "badge": "Rekkefølgeoppgave som flervalg"
+ },
+ {
+  "id": "H25-1a",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "question": "Hva er de tre hovedgrunnene for å definere alt som kode?",
+  "options": [
+   "Hastighet, pris og ytelse",
+   "Kryptering, logging og backup",
+   "Færre servere, færre brukere og færre nettverk",
+   "Gjenbruk, konsistens og åpenhet (transparens)"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Kode kan brukes om igjen, gir samme resultat hver gang, og alle kan se hvordan systemet er bygd og hvorfor det endres (Morris, Infrastructure as Code).",
+  "source": "Eksamen desember 2025, oppgave 1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-1b",
+  "set": "bank",
+  "group": "H25",
+  "topic": "drift",
+  "question": "Hva er et «snowflake»-system, og hvordan unngås det?",
+  "options": [
+   "Et system med mange små mikrotjenester",
+   "En server eller et miljø som er satt opp og endret for hånd til det er unikt og ikke kan gjenskapes; unngås ved å bygge alt fra kode og bygge på nytt i stedet for å flikke",
+   "Et system som kjører i et kaldt datasenter",
+   "Et midlertidig testmiljø"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Snowflakes er vanskelige å oppdatere og teste fordi ingen vet nøyaktig hvordan de er konfigurert.",
+  "source": "Eksamen desember 2025, oppgave 1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-1c",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "question": "Hvilken merverdi gir state i et infrastrukturverktøy som Terraform?",
+  "options": [
+   "State er bare en logg over tidligere kjøringer",
+   "Verktøyet vet hvilke virkelige ressurser det eier, så det kan beregne endringer (plan), holde orden på avhengigheter og oppdage drift",
+   "State erstatter behovet for kode",
+   "State gjør koden raskere å skrive"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Uten state måtte verktøyet gjette hvilke ressurser i skyen som hører til koden.",
+  "source": "Eksamen desember 2025, oppgave 1",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-2a",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "question": "I applikasjonsdrevet stack-design: hva er forskjellen på horisontal og vertikal oppdeling?",
+  "options": [
+   "De er det samme",
+   "Horisontal betyr flere regioner, vertikal betyr større VM-er",
+   "Vertikal deler etter miljø, horisontal etter kunde",
+   "Horisontal deler etter lag (nett, plattform, data) som flere applikasjoner bruker; vertikal samler alt én applikasjon trenger i sin egen stack"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Vertikale stacks kan endres uavhengig per applikasjon; horisontale lag gir deling, men flere avhengigheter mellom team. [Inference] Begrepsbruken følger Morris' kapittel om stack-design.",
+  "source": "Eksamen desember 2025, oppgave 2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-2b",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "question": "Hva kjennetegner monolith stack-mønsteret, og hva er konsekvensen?",
+  "options": [
+   "Stacken har ingen state",
+   "All infrastruktur for systemet ligger i én stack; enkel i starten, men stor blast radius, trege planer og at små endringer krever at alt kjøres",
+   "Stacken deles mellom mange applikasjoner",
+   "Hver ressurs har sin egen stack"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Passer for små systemer; blir problematisk når flere team og komponenter med ulik endringstakt deler den.",
+  "source": "Eksamen desember 2025, oppgave 2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-2c",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "question": "Hva kjennetegner shared stack-mønsteret?",
+  "options": [
+   "Stacken kjøres bare lokalt",
+   "Stacken har en egen state per bruker",
+   "Hver applikasjon kopierer stacken",
+   "Én stack inneholder infrastruktur som brukes av flere applikasjoner, så endringer i stacken kan ramme alle som bruker den"
+  ],
+  "answer": 3,
+  "kind": "practice",
+  "why": "Typisk for felles nettverk. Det gir gjenbruk, men tett kobling: endringer må koordineres med alle konsumentene.",
+  "source": "Eksamen desember 2025, oppgave 2",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-7a",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "question": "Koden har en tags-blokk på azurerm_subnet. Hva er problemet?",
+  "options": [
+   "Tags arves automatisk og er derfor bare overflødige",
+   "azurerm_subnet støtter ikke tags, så koden feiler ved validate/plan",
+   "Ingenting",
+   "Tags må være store bokstaver"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Tags settes på resource group og vnet. Merk også at environment = \"test\" står i en dev-resource group: et tegn på kopiert kode.",
+  "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
+ },
+ {
+  "id": "H25-7b",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "question": "Hvordan gjør du main.tf med én resource group, ett vnet og to subnett gjenbrukbar uten moduler?",
+  "options": [
+   "Hardkode alle navn med miljøet i",
+   "Variabler for miljø, lokasjon og adresser, locals for felles navn og tags, referanser mellom ressursene og for_each over et map av subnett",
+   "Legge alt i en tfvars-fil uten variabler",
+   "Kopiere subnett-blokken én gang til"
+  ],
+  "answer": 1,
+  "kind": "practice",
+  "why": "Da gir et nytt miljø eller et nytt subnett bare nye verdier, ikke ny kode. Legg også til versjonsbegrensning på azurerm.",
+  "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse)",
+  "badge": "Skriveoppgave som flervalg"
  }
 ]
