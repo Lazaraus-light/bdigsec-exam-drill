@@ -1,7 +1,7 @@
 """Phone width (390 px): nothing may scroll sideways."""
 import pytest
 
-from helpers import BANKS, NAME, PIN, login, open_quiz, wait_home
+from helpers import BANKS, NAME, PIN, bank, choose, login, open_quiz, wait_home
 
 PHONE = {"width": 390, "height": 844}
 
@@ -65,3 +65,27 @@ def test_quiz_tabs_fit_phone(phone, base_url, slug, tab):
     phone.wait_for_selector(f"#view-{tab}:not([hidden])")
     phone.keyboard.press("1") if tab == "quiz" else None
     assert overflow(phone) <= 0, f"{tab}: page is wider than the phone"
+
+
+MULTILINE = [(s["slug"], q["id"]) for s in BANKS for q in bank(s["slug"])["questions"] if "\n" in q["question"]][:3]
+
+
+@pytest.mark.parametrize("slug,qid", MULTILINE or [pytest.param(None, None, marks=pytest.mark.skip("no multi-line questions"))])
+def test_question_line_breaks_are_shown(user, base_url, slug, qid):
+    """Line breaks in question text (e.g. one step per line in ordering questions) must render."""
+    data = bank(slug)
+    q = next(x for x in data["questions"] if x["id"] == qid)
+    open_quiz(user, base_url, slug)
+    choose(user, q["set"], "practice")
+    if user.locator('[data-focus="all"]').is_visible():
+        user.click('[data-focus="all"]')
+    if user.get_attribute("#shuf", "aria-pressed") == "true":
+        user.click("#shuf")                         # bank order, so the question's position is known
+    user.click("#start")
+    user.wait_for_selector("#card .opt")
+    pos = [x["id"] for x in data["questions"] if x["set"] == q["set"]].index(qid)
+    user.locator("#nav button").nth(pos).click()
+    qtext = user.locator("#card .qtext")
+    assert qtext.text_content() == q["question"]
+    rendered = qtext.inner_text()                   # innerText follows layout: collapsed newlines vanish
+    assert rendered.count("\n") >= q["question"].count("\n"), f"line breaks not shown: {rendered[:120]!r}"
