@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from helpers import (BANKS, PLACEHOLDERS, answer_current, bank, choose, correct_texts, current_question,
+from helpers import (CARD, QUIZ_CARD, fmt_of, graded, BANKS, PLACEHOLDERS, answer_current, bank, choose, correct_texts, current_question,
                      finish_round, matching_questions, open_quiz, round_size, rounds_logged, start_round)
 
 SLUGS = [s["slug"] for s in BANKS]
@@ -50,11 +50,12 @@ def test_every_set_scores_100_percent_with_the_answer_key(user, base_url, slug, 
     if next(s for s in data["sets"] if s["key"] == set_key).get("filters"):
         if user.locator('[data-focus="all"]').is_visible():  # hidden when the subject has no topic tiers
             user.click('[data-focus="all"]')           # focus chips are disabled outside the main bank
-    n = start_round(user)
+    n = start_round(user, formats="all")
     expected = sum(1 for q in data["questions"] if q["set"] == set_key)
     assert n == expected, f"round has {n} questions, set {set_key!r} has {expected}"
     finish_round(user, data, correct=True)
-    assert f"{n} of {n} correct (100%)" in user.locator("#results").inner_text()
+    g = sum(1 for q in data["questions"] if q["set"] == set_key and graded(q))   # written tasks are not scored
+    assert f"{g} of {g} correct (100%)" in user.locator("#results").inner_text()
     assert "No mistakes in this round" in user.locator("#results").inner_text()
     assert rounds_logged(user, slug) == 1
 
@@ -68,11 +69,12 @@ def test_every_set_completes_in_exam_mode(user, base_url, slug, set_key):
     if next(s for s in data["sets"] if s["key"] == set_key).get("filters"):
         if user.locator('[data-focus="all"]').is_visible():  # hidden when the subject has no topic tiers
             user.click('[data-focus="all"]')           # focus chips are disabled outside the main bank
-    n = start_round(user)
+    n = start_round(user, formats="all")
     size = sum(1 for q in data["questions"] if q["set"] == set_key)
     assert n == min(data["subject"].get("examSize", 25), size)
+    written = user.locator("#nav .cell.wr").count()
     finish_round(user)
-    assert re.search(rf"\d+ of {n} correct", user.locator("#results").inner_text())
+    assert re.search(rf"\d+ of {n - written} correct", user.locator("#results").inner_text())
     assert user.locator("#scorelabel").inner_text() == "Exam score"
 
 
@@ -129,7 +131,7 @@ def test_retry_missed_questions(user, base_url, slug):
     set_key = min(data["sets"], key=lambda s: sum(q["set"] == s["key"] for q in data["questions"]))["key"]
     n = start_round(user, set_key, "practice")
     finish_round(user, data, correct=False)
-    every_option_right = sum(1 for q in data["questions"] if q["set"] == set_key and len(correct_texts(q)) == len(q["options"]))
+    every_option_right = sum(1 for q in data["questions"] if q["set"] == set_key and fmt_of(q) == "choice" and len(correct_texts(q)) == len(q["options"]))
     missed = n - every_option_right
     assert user.locator("#retry").inner_text() == f"Retry the {missed} missed"
     user.click("#retry")
@@ -195,7 +197,7 @@ def test_settings_persist_per_subject(user, base_url, slug):
     choose(user, data["sets"][-1]["key"], "exam")
     user.click("#shuf")
     user.reload()
-    user.wait_for_selector("#card .opt")
+    user.wait_for_selector(CARD)
     assert user.get_attribute(f'[data-set="{data["sets"][-1]["key"]}"]', "aria-pressed") == "true"
     assert user.get_attribute('[data-mode="exam"]', "aria-pressed") == "true"
     assert user.get_attribute("#shuf", "aria-pressed") == "false"
@@ -209,7 +211,7 @@ def test_unshuffled_round_keeps_original_order(user, base_url, slug):
     choose(user, st["key"], "practice")
     user.click("#shuf")
     start_round(user)
-    first = next(q for q in data["questions"] if q["set"] == st["key"])
+    first = next(q for q in data["questions"] if q["set"] == st["key"] and fmt_of(q) == "choice")
     q = current_question(user, data)
     assert q["question"] == first["question"]
     assert user.locator("#card .opt span:nth-child(2)").all_text_contents() == first["options"]

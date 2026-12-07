@@ -385,7 +385,8 @@
   "kind": "official",
   "why": "Godkjenning av PR-en kommer etter at porten har laget planen, og prod-godkjenningen kommer etter prod-planen. Den typiske feilen er å bytte om A og E: da godkjenner man noe man ikke har sett.",
   "source": "Prøveeksamen, oppgave 3; fasit i Prøveeksamen – løsningsforslag",
-  "badge": "Rekkefølgeoppgave som flervalg"
+  "badge": "Rekkefølgeoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-3.b",
@@ -403,7 +404,8 @@
   "kind": "official",
   "why": "Godkjenneren skal se planen som faktisk rulles ut; deretter kjører apply tfplan nøyaktig den.",
   "source": "Prøveeksamen, oppgave 3; fasit i Prøveeksamen – løsningsforslag",
-  "badge": "Rekkefølgeoppgave som flervalg"
+  "badge": "Rekkefølgeoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-4.a",
@@ -421,7 +423,8 @@
   "kind": "official",
   "why": "Slipp før du importerer. Importerer du først, eier to stacks de samme ressursene samtidig, og en endring i den ene kan overskrive eller rive det den andre eier.",
   "source": "Prøveeksamen, oppgave 4; fasit i Prøveeksamen – løsningsforslag",
-  "badge": "Rekkefølgeoppgave som flervalg"
+  "badge": "Rekkefølgeoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-4.b",
@@ -439,7 +442,8 @@
   "kind": "official",
   "why": "Det er hele poenget med rekkefølgen i oppgave 4. Øyeblikksbildene før og etter beviser at samme ID og createdTime er bevart.",
   "source": "Prøveeksamen, oppgave 4; fasit i Prøveeksamen – løsningsforslag",
-  "badge": "Rekkefølgeoppgave som flervalg"
+  "badge": "Rekkefølgeoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-1.1",
@@ -457,7 +461,8 @@
   "kind": "practice",
   "why": "Sterkt svar nevner årsak (endring utenom pipelinen, f.eks. klikk i portalen eller hastefiks med az-CLI), konsekvens (neste apply overskriver, miljøene glir fra hverandre) og en automatisk, regelmessig oppdagelse.",
   "source": "Prøveeksamen, oppgave 1.1; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-1.2",
@@ -475,7 +480,8 @@
   "kind": "practice",
   "why": "Det som ble testet i test, er det samme som havner i prod; forskjellene er bare verdier, ikke kode. Å si at plan-fila promoteres er et svakt svar (se 8.6).",
   "source": "Prøveeksamen, oppgave 1.2; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-1.3",
@@ -493,7 +499,8 @@
   "kind": "practice",
   "why": "Hindrende kontroller stopper før (Checkov, policy med deny), oppdagende finner etterpå (drift-sjekk, audit), rettende bringer systemet tilbake (apply, modify/deployIfNotExists).",
   "source": "Prøveeksamen, oppgave 1.3; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-2.1a",
@@ -511,7 +518,8 @@
   "kind": "practice",
   "why": "Stack data lookup (remote state) gjør oss avhengige av nettverksstackens interne detaljer og krever lesetilgang til en state-fil som kan inneholde hemmeligheter. Et integrasjonsregister (f.eks. App Configuration eller Key Vault) er et like godt svar.",
   "source": "Prøveeksamen, oppgave 2.1; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-2.1b",
@@ -529,7 +537,8 @@
   "kind": "practice",
   "why": "Det er nettopp koblingen gjennom state-fila som gjør mønsteret tett når et annet team eier nettverket.",
   "source": "Prøveeksamen, oppgave 2.1; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-2.2a",
@@ -547,7 +556,8 @@
   "kind": "practice",
   "why": "Tommelfingerregelen: lik struktur, ulike verdier, og isolasjon av state og tilgang.",
   "source": "Prøveeksamen, oppgave 2.2; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-2.2b",
@@ -565,7 +575,8 @@
   "kind": "practice",
   "why": "Segregation betyr at en feil eller en kompromittert identitet i dev ikke skal kunne ramme prod.",
   "source": "Prøveeksamen, oppgave 2.2; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-7.1a",
@@ -583,7 +594,8 @@
   "kind": "practice",
   "why": "Nøkkelen gir full tilgang til storage accounten og dermed state. Å fjerne linja er ikke nok; den må roteres, og nøkkelbasert tilgang bør vurderes skrudd av.",
   "source": "Prøveeksamen, oppgave 7.1; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-7.1b",
@@ -601,7 +613,8 @@
   "kind": "practice",
   "why": "Navnene på ressursgruppe, vnet og NSG endres, noe som tvinger replace. Nøkkelen per miljø må gis med -backend-config ved init.",
   "source": "Prøveeksamen, oppgave 7.1; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-7.1c",
@@ -619,7 +632,8 @@
   "kind": "practice",
   "why": "En validation-blokk som bare tillater dev, test og prod, og ingen default, gjør at feil fanges før noe rulles ut.",
   "source": "Prøveeksamen, oppgave 7.1; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "PE-7.2",
@@ -637,7 +651,8 @@
   "kind": "practice",
   "why": "Uten moved gir byttet 3 to add og 3 to destroy (se 8.1). Viser planen noe annet enn bare flytting, stopper man.",
   "source": "Prøveeksamen, oppgave 7.2; mønstersvar i Prøveeksamen – løsningsforslag",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-1",
@@ -839,7 +854,8 @@
   "kind": "practice",
   "why": "Lav kohesjon betyr at ulike ting er blandet sammen, så en endring i én del tvinger fram endring og testing av alt.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2; Sensorveiledning høst 2024, 1.1.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-2b",
@@ -857,7 +873,8 @@
   "kind": "practice",
   "why": "Tett kobling (f.eks. at én stack leser en annens state direkte eller hardkoder dens ID-er) gjør at endringer forplanter seg og må koordineres.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2; Sensorveiledning høst 2024, 1.1.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-2c",
@@ -875,7 +892,8 @@
   "kind": "practice",
   "why": "God modularitet kombinerer høy kohesjon i hver del med løs kobling mellom delene.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2; Sensorveiledning høst 2024, 1.1.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-3a",
@@ -893,7 +911,8 @@
   "kind": "practice",
   "why": "Monorepo gir enkel oversikt og atomiske endringer, men felles bygg kan blokkere hverandre. Mange repoer gir uavhengighet, men mer koordinering.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 3; Sensorveiledning høst 2024, 1.2.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-3b",
@@ -911,7 +930,8 @@
   "kind": "practice",
   "why": "Pinnede modulversjoner gjør at en stack oppgraderer når den selv velger det, og byggene kan kjøres separat per komponent.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 3; Sensorveiledning høst 2024, 1.2.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-4a",
@@ -929,7 +949,8 @@
   "kind": "practice",
   "why": "Alt som har vært i et offentlig repo, må regnes som lekket. Samme gjelder admin_password og subscription_id i main.tf.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse); Sensorveiledning høst 2024, 1.3.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-4b",
@@ -947,7 +968,8 @@
   "kind": "practice",
   "why": "I tillegg mangler source_image_reference på VM-en, og 'root' er et reservert brukernavn i Azure.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse); Sensorveiledning høst 2024, 1.3.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-4c",
@@ -965,7 +987,8 @@
   "kind": "practice",
   "why": "Bruk azurerm_resource_group.rg.name og azurerm_virtual_network.vnet.name; da følger rekkefølgen av referansene. Navn og lokasjon bør også være variabler, ikke hardkodet.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse); Sensorveiledning høst 2024, 1.3.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-5a",
@@ -983,7 +1006,8 @@
   "kind": "practice",
   "why": "Kopierte mapper glir fra hverandre over tid; felles kode med ulike verdier holder miljøene like i struktur.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD); Sensorveiledning høst 2024, 1.4.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-5b",
@@ -1001,7 +1025,8 @@
   "kind": "practice",
   "why": "Branch protection og CODEOWNERS sørger for at infrastrukturteamet ser over endringer i sine områder.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD); Sensorveiledning høst 2024, 1.4.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-5c",
@@ -1019,7 +1044,8 @@
   "kind": "practice",
   "why": "apply kjøres først etter merge, gjerne med godkjenning på et GitHub environment for prod.",
   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD); Sensorveiledning høst 2024, 1.4.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "V25-2a",
@@ -1037,7 +1063,8 @@
   "kind": "practice",
   "why": "Caset nevner at feil ikke kan reproduseres fordi det ikke finnes en lik kopi av produksjon.",
   "source": "Utsatt eksamen juni 2025, oppgave 2 (case)",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "V25-2b",
@@ -1055,7 +1082,8 @@
   "kind": "practice",
   "why": "Git-historikken blir revisjonssporet: hva, når, hvem og hvorfor (PR-beskrivelsen).",
   "source": "Utsatt eksamen juni 2025, oppgave 2 (case)",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "V25-2c",
@@ -1073,7 +1101,8 @@
   "kind": "practice",
   "why": "Egen state og identitet per kunde gir segregering: en feil for én kunde rammer ikke de andre.",
   "source": "Utsatt eksamen juni 2025, oppgave 2 (case)",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "V25-2d",
@@ -1091,7 +1120,8 @@
   "kind": "practice",
   "why": "Begrens skrivetilgang i portalen og kjør en drift-sjekk (plan -detailed-exitcode) jevnlig.",
   "source": "Utsatt eksamen juni 2025, oppgave 2 (case)",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "V25-3a",
@@ -1109,7 +1139,8 @@
   "kind": "practice",
   "why": "I tillegg mangler terraform-blokken med required_providers og versjonsbegrensning.",
   "source": "Utsatt eksamen juni 2025, oppgave 3 (kodeanalyse)",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "V25-3b",
@@ -1127,7 +1158,8 @@
   "kind": "practice",
   "why": "Bruk referanser (azurerm_subnet.subnet.id, azurerm_resource_group.main.name) i stedet for tekst.",
   "source": "Utsatt eksamen juni 2025, oppgave 3 (kodeanalyse)",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "V25-3c",
@@ -1145,7 +1177,8 @@
   "kind": "practice",
   "why": "Merk også at verdien havner i state, som derfor må beskyttes.",
   "source": "Utsatt eksamen juni 2025, oppgave 3 (kodeanalyse)",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "V25-3d",
@@ -1163,7 +1196,8 @@
   "kind": "practice",
   "why": "Trengs offentlig tilgang, må en azurerm_public_ip lages og kobles til nettverkskortet, helst bak en NSG.",
   "source": "Utsatt eksamen juni 2025, oppgave 3 (kodeanalyse)",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-8.1",
@@ -1546,7 +1580,8 @@
   "kind": "practice",
   "why": "Koden og verktøyet må på plass først, og innloggingen må komme før init mot backenden. validate krever init, og plan krever begge. Oppgaven utgikk: sensorveiledningen sier at alle fikk 7 av 7. Veiledningens eget diagram setter Setup Terraform sist, noe som ikke kan kjøre, så rekkefølgen her følger CD-fasiten i oppgave 5 (Checkout → Setup → Login). [Inference]",
   "source": "Eksamen desember 2025, oppgave 3 (rekkefølge); Sensorveiledning høst 2025, oppgave 4 (utgikk)",
-  "badge": "Rekkefølgeoppgave som flervalg"
+  "badge": "Rekkefølgeoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-3b",
@@ -1564,7 +1599,8 @@
   "kind": "practice",
   "why": "CI skal sjekke og vise planen; apply hører til CD etter merge (og godkjenning). [Inference] Tolkningen av poengsummen er Claudes.",
   "source": "Eksamen desember 2025, oppgave 3 (rekkefølge); Sensorveiledning høst 2025, oppgave 4",
-  "badge": "Rekkefølgeoppgave som flervalg"
+  "badge": "Rekkefølgeoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-4a",
@@ -1582,7 +1618,8 @@
   "kind": "practice",
   "why": "Sensorveiledningens rekkefølge: Checkout → Setup Terraform → Azure Login (OIDC) → init -backend-config → validere/importere plan → apply → output. fmt og validate hører til CI. Oppgaven utgikk likevel: alle fikk 7 av 7.",
   "source": "Eksamen desember 2025, oppgave 4 (rekkefølge); rekkefølgen i Sensorveiledning høst 2025, oppgave 5 (utgikk)",
-  "badge": "Rekkefølgeoppgave som flervalg"
+  "badge": "Rekkefølgeoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-4b",
@@ -1600,7 +1637,8 @@
   "kind": "practice",
   "why": "Verdiene leses fra state, så de gjenspeiler det som faktisk ble rullet ut.",
   "source": "Eksamen desember 2025, oppgave 4 (rekkefølge); Sensorveiledning høst 2025, oppgave 5",
-  "badge": "Rekkefølgeoppgave som flervalg"
+  "badge": "Rekkefølgeoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-1a",
@@ -1618,7 +1656,8 @@
   "kind": "practice",
   "why": "Kode kan brukes om igjen, gir samme resultat hver gang, og alle kan se hvordan systemet er bygd og hvorfor det endres (Morris, Infrastructure as Code).",
   "source": "Eksamen desember 2025, oppgave 1; Sensorveiledning høst 2025, 2.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-1b",
@@ -1636,7 +1675,8 @@
   "kind": "practice",
   "why": "Snowflakes er vanskelige å oppdatere og teste fordi ingen vet nøyaktig hvordan de er konfigurert.",
   "source": "Eksamen desember 2025, oppgave 1; Sensorveiledning høst 2025, 2.2",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-1c",
@@ -1654,7 +1694,8 @@
   "kind": "practice",
   "why": "Uten state måtte verktøyet gjette hvilke ressurser i skyen som hører til koden.",
   "source": "Eksamen desember 2025, oppgave 1; Sensorveiledning høst 2025, 2.3",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-2a",
@@ -1672,7 +1713,8 @@
   "kind": "practice",
   "why": "Vertikale stacks kan endres uavhengig per applikasjon; horisontale lag gir deling, men flere avhengigheter mellom team. [Inference] Begrepsbruken følger Morris' kapittel om stack-design.",
   "source": "Eksamen desember 2025, oppgave 2; Sensorveiledning høst 2025, 3.1",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-2b",
@@ -1690,7 +1732,8 @@
   "kind": "practice",
   "why": "Sensorveiledningen kaller monolitten et antimønster: en full system stack som har vokst seg for stor, med lav kohesjon. Konsekvenser: lange og vanskelige utrullinger, større risiko ved endring og stor blast radius.",
   "source": "Eksamen desember 2025, oppgave 2; Sensorveiledning høst 2025, 3.2",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-2c",
@@ -1708,7 +1751,8 @@
   "kind": "practice",
   "why": "Typisk for felles nettverk. Det gir gjenbruk, men tett kobling: endringer må koordineres med alle konsumentene.",
   "source": "Eksamen desember 2025, oppgave 2; Sensorveiledning høst 2025, 3.2",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-7a",
@@ -1726,7 +1770,8 @@
   "kind": "practice",
   "why": "Tags settes på resource group og vnet. Merk også at environment = \"test\" står i en dev-resource group: et tegn på kopiert kode.",
   "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse); Sensorveiledning høst 2025, 8.1 nevner hardkodede tags [Inference: at azurerm_subnet ikke støtter tags, står ikke i veiledningen]",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H25-7b",
@@ -1744,7 +1789,8 @@
   "kind": "practice",
   "why": "Da gir et nytt miljø eller et nytt subnett bare nye verdier, ikke ny kode. Legg også til versjonsbegrensning på azurerm.",
   "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse); løsningsforslaget i Sensorveiledning høst 2025, 8.2",
-  "badge": "Skriveoppgave som flervalg"
+  "badge": "Skriveoppgave som flervalg",
+  "retired": true
  },
  {
   "id": "H24-3c",
@@ -1763,7 +1809,8 @@
   ],
   "answer": 1,
   "why": "Veiledningen nevner eierskap og Conways lov, om prosjektene bygges og rulles ut sammen, og hva kildekontrollsystemet tåler. Løsningen den foreslår er flere repoer med flere prosjekter, gruppert etter eierskap og integrasjonsbehov – ikke en av ytterpunktene.",
-  "source": "Eksamen høst 2024 (IIKG3005), oppgave 3; Sensorveiledning høst 2024, 1.2.1"
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 3; Sensorveiledning høst 2024, 1.2.1",
+  "retired": true
  },
  {
   "id": "H25-7c",
@@ -1782,7 +1829,8 @@
   ],
   "answer": 0,
   "why": "Uten backend ligger state lokalt, og uten versjonsbegrensning kan en ny azurerm-versjon endre oppførselen. Løsningsforslaget legger til required_providers med version = \"~> 3.0\" og en tom backend \"azurerm\" {} (verdiene gis ved init).",
-  "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse); Sensorveiledning høst 2025, 8.1 og 8.2"
+  "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse); Sensorveiledning høst 2025, 8.1 og 8.2",
+  "retired": true
  },
  {
   "id": "P26-1",
@@ -1836,7 +1884,8 @@
   ],
   "answer": 1,
   "source": "Modul 8, side 7 «Når en endring ikke kan gjøres på stedet» (kap. 20, expand and contract)",
-  "why": "Azure krever at subnettene alltid ligger innenfor vnet-ets adresserom, og plan sjekker ikke det. Expand → flytt → contract gjør at regelen aldri brytes. Å flytte subnettene før det nye rommet finnes, bryter den i første steg."
+  "why": "Azure krever at subnettene alltid ligger innenfor vnet-ets adresserom, og plan sjekker ikke det. Expand → flytt → contract gjør at regelen aldri brytes. Å flytte subnettene før det nye rommet finnes, bryter den i første steg.",
+  "retired": true
  },
  {
   "id": "P26-4",
@@ -1854,7 +1903,8 @@
   ],
   "answer": 0,
   "source": "Modul 10, side 4 «Koden din kjører andres kode»",
-  "why": "Slår du på kravet før alt er pinnet, stopper hele pipelinen. SHA-en skal hentes fra actionens eget repo, ikke fra en fork, og et fullt versjonsnummer er fortsatt en tag som kan flyttes. Kommentaren er for mennesker og Dependabot; GitHub kjører bare SHA-en."
+  "why": "Slår du på kravet før alt er pinnet, stopper hele pipelinen. SHA-en skal hentes fra actionens eget repo, ikke fra en fork, og et fullt versjonsnummer er fortsatt en tag som kan flyttes. Kommentaren er for mennesker og Dependabot; GitHub kjører bare SHA-en.",
+  "retired": true
  },
  {
   "id": "P26-5",
@@ -2058,7 +2108,7 @@
   "twin": "Prøveeksamen 6.1 spør hva moved gjør (sant: bare adressen i state). Her er det grensen for moved som spørres om.",
   "twins": [
    "PE-6.1",
-   "PE-4.a"
+   "PE-4"
   ]
  },
  {
@@ -2275,6 +2325,644 @@
   "twin": "Prøveeksamen 5.4: Checkov er verktøyet som finner åpen SSH.",
   "twins": [
    "PE-5.4"
+  ]
+ },
+ {
+  "id": "PE-3",
+  "set": "bank",
+  "group": "PE",
+  "num": 3,
+  "topic": "flow",
+  "kind": "official",
+  "format": "order",
+  "question": "Fra gren til prod: et team bruker samme leveranseflyt som i faget. En utvikler legger til et nytt subnett på en gren, og endringen skal helt fram til prod. Sett stegene i riktig rekkefølge, fra først til sist.",
+  "options": [
+   "Prod-jobben kjører terraform plan -out=tfplan mot prod",
+   "Endringen merges til main",
+   "En kollega leser planen i PR-kommentaren og godkjenner pull requesten",
+   "Utvikleren kjører valider.sh lokalt på grenen",
+   "Den påkrevde godkjenneren på environmentet prod godkjenner, og jobben kjører terraform apply tfplan",
+   "Porten på pull requesten kjører fmt, validate, TFLint, Checkov og plan mot dev",
+   "CD-workflowen ruller merge-commiten ut i dev, og deretter den samme SHA-en i test"
+  ],
+  "answer": [
+   3,
+   5,
+   2,
+   1,
+   6,
+   0,
+   4
+  ],
+  "why": "Lokal sjekk først, så maskinens port før et menneske bruker tid, så review og merge. Merge-commiten rulles ut i dev og test, og prod-planen lages før godkjenningen, slik at godkjenneren vet hva hen sier ja til. Den vanligste feilen er å bytte de to siste.",
+  "source": "Prøveeksamen, oppgave 3; fasit i Prøveeksamen – løsningsforslag"
+ },
+ {
+  "id": "PE-4",
+  "set": "bank",
+  "group": "PE",
+  "num": 4,
+  "topic": "refactor",
+  "kind": "official",
+  "format": "order",
+  "question": "Flytte mellom stacks: et vnet med subnett skal flyttes fra stacken network til stacken shared-network, i alle miljøer, gjennom pipelinen og uten at noe rives. Sett stegene i riktig rekkefølge, fra først til sist.",
+  "options": [
+   "Les planen for den andre pull requesten: ressursene skal importeres, og ingenting skal lages eller rives",
+   "Merge den første pull requesten, og promoter den til prod",
+   "Ta et øyeblikksbilde av ressurs-ID og createdTime for ressursene som skal flyttes",
+   "Åpne en pull request med import-blokker i shared-network",
+   "Merge og promoter den andre pull requesten, ta et nytt øyeblikksbilde og sammenlign med det første",
+   "Åpne en pull request med en removed-blokk (destroy = false) i network",
+   "Les planen for den første pull requesten: stacken slipper ressursene, og planen viser 0 to destroy"
+  ],
+  "answer": [
+   2,
+   5,
+   6,
+   1,
+   3,
+   0,
+   4
+  ],
+  "why": "Slipp først, ta inn etterpå: removed i den gamle stacken må være promotert helt til prod før import i den nye. Ellers eier to state-filer den samme ressursen. Øyeblikksbildet før og etter (samme createdTime) viser at ingenting ble revet.",
+  "source": "Prøveeksamen, oppgave 4; fasit i Prøveeksamen – løsningsforslag"
+ },
+ {
+  "id": "H25-3",
+  "set": "bank",
+  "group": "H25",
+  "num": 3,
+  "topic": "flow",
+  "kind": "older",
+  "format": "order",
+  "question": "Terraform CI workflow: lag en GitHub Actions-workflow for CI som kjører de viktigste Terraform-stegene i riktig rekkefølge. Dra stegene slik at de kommer i rekkefølge fra øverst (først) til nederst (sist).",
+  "options": [
+   "terraform init -backend-config …",
+   "Azure Login (OIDC)",
+   "terraform fmt",
+   "Checkout Code",
+   "terraform apply",
+   "terraform validate",
+   "terraform plan",
+   "Setup Terraform"
+  ],
+  "answer": [
+   3,
+   7,
+   1,
+   2,
+   0,
+   5,
+   6
+  ],
+  "why": "Koden og Terraform må på plass før noe annet: fmt krever at Terraform er installert, og init mot backenden krever innlogging. validate krever init, og plan krever begge. apply hører ikke hjemme i CI. Oppgaven utgikk (alle fikk 7 av 7): sensorveiledningens diagram setter Setup Terraform sist, noe som ikke kan kjøre, så rekkefølgen her følger CD-fasiten (Checkout → Setup → Login). [Inference] Innlogging rett etter Checkout er også forsvarlig, men gir trekk med streng plassering.",
+  "source": "Eksamen desember 2025, oppgave 3; Sensorveiledning høst 2025, oppgave 4 (utgikk)",
+  "badge": "Avviker fra sensorveiledningen – se forklaringen"
+ },
+ {
+  "id": "H25-4",
+  "set": "bank",
+  "group": "H25",
+  "num": 4,
+  "topic": "flow",
+  "kind": "official",
+  "format": "order",
+  "question": "Terraform CD workflow: lag en GitHub Actions-workflow for CD som kjører de viktigste Terraform-stegene i riktig rekkefølge. Dra stegene slik at de kommer i rekkefølge fra øverst (først) til nederst (sist).",
+  "options": [
+   "terraform apply",
+   "Azure Login (OIDC)",
+   "terraform fmt",
+   "terraform init -backend-config",
+   "validere / importere plan",
+   "Checkout code",
+   "Setup Terraform",
+   "terraform output",
+   "terraform validate"
+  ],
+  "answer": [
+   5,
+   6,
+   1,
+   3,
+   4,
+   0,
+   7
+  ],
+  "why": "Sensorveiledningens rekkefølge: Checkout → Setup Terraform → Azure Login (OIDC) → init -backend-config → validere/importere plan → apply → output. fmt og validate hører til CI. output kommer sist fordi verdiene først finnes etter apply. Oppgaven utgikk likevel: alle fikk 7 av 7.",
+  "source": "Eksamen desember 2025, oppgave 4; fasit i Sensorveiledning høst 2025, oppgave 5 (utgikk)"
+ },
+ {
+  "id": "P26-3b",
+  "set": "predicted",
+  "group": "P26",
+  "num": 3,
+  "topic": "refactor",
+  "kind": "new",
+  "format": "order",
+  "question": "Vnet-et skal bytte adresserom fra 10.10.0.0/16 til 10.20.0.0/16 uten at noe rives. Planen med alt i én commit viste «0 to destroy», men apply feilet. Sett stegene i riktig rekkefølge.",
+  "options": [
+   "Commit: la modulen ta imot flere adresserom, og si hvilket subnettene regnes ut fra",
+   "Commit: legg til 10.20.0.0/16 ved siden av det gamle adresserommet, og rull ut gjennom alle miljøene",
+   "Commit: flytt subnettene til 10.20.x.0/24, og rull ut gjennom alle miljøene",
+   "Commit: fjern 10.10.0.0/16 fra vnet-et, og rull ut gjennom alle miljøene",
+   "Bytt adresserom og subnett i samme commit, og kjør apply med -auto-approve"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "Expand and contract: Azure krever at subnettene alltid ligger innenfor vnet-ets adresserom, og plan sjekker ikke det. Modulen tar i dag imot ett adresserom, så grensesnittet må utvides først. Deretter utvid, flytt og trekk sammen, hvert steg som egen commit gjennom alle miljøene. Én commit med alt er det som feilet.",
+  "source": "Modul 8, side 7 «Når en endring ikke kan gjøres på stedet» (kap. 20, expand and contract)"
+ },
+ {
+  "id": "P26-4b",
+  "set": "predicted",
+  "group": "P26",
+  "num": 4,
+  "topic": "governance",
+  "kind": "new",
+  "format": "order",
+  "question": "Du skal pinne alle actions i workflowene og gjøre det til en regel i repoet. Sett stegene i riktig rekkefølge.",
+  "options": [
+   "Finn commit-SHA-en med git ls-remote mot actionens eget repo (linja med ^{} ved annotert tag)",
+   "Bytt uses: til SHA-en, med versjonen som kommentar, i alle workflows",
+   "Kryss av «Require actions to be pinned to a full-length commit SHA» i repoinnstillingene",
+   "Hent SHA-en fra en fork av actionen, som er raskere å slå opp"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "why": "SHA-en skal hentes fra actionens eget repo, ikke fra en fork: en fork kan ha en commit med samme melding og annet innhold. Kravet slås på sist; slår du det på før alt er pinnet, stopper hele pipelinen.",
+  "source": "Modul 10, side 4 «Koden din kjører andres kode»"
+ },
+ {
+  "id": "H24-W2.1",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "Modularity – Describe what it means for a system to be modular and how modularity helps manage complexity in infrastructure design.",
+  "points": 5,
+  "guide": [
+   "Definition: dividing a system into smaller, self-contained components that can be managed independently",
+   "Each module is a distinct part of the system with a specific purpose",
+   "Reduces complexity by limiting the scope of each change",
+   "Enables faster and safer updates, and independent modification (scalability)",
+   "Easier to understand and debug; supports team collaboration"
+  ],
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 2.1; Sensorveiledning høst 2024, 1.1.1",
+  "context": "Task 2 – Understanding Key Concepts (15 %), 5 points per term. Provide clear and concise definitions for the following terms, as they relate to Infrastructure as Code."
+ },
+ {
+  "id": "H24-W2.2",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "Cohesion – Explain the concept of cohesion in the context of designing infrastructure components, and why high cohesion is desirable.",
+  "points": 5,
+  "guide": [
+   "Definition: how closely related the internal elements of a component are in terms of functionality",
+   "High cohesion: the component focuses on a single, well-defined purpose",
+   "Easier to understand, test and maintain",
+   "Changes typically affect only one component, which reduces blast radius",
+   "Simplifies reuse; behaviour is predictable and self-contained"
+  ],
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 2.2; Sensorveiledning høst 2024, 1.1.1",
+  "context": "Task 2 – Understanding Key Concepts (15 %), 5 points per term. Provide clear and concise definitions for the following terms, as they relate to Infrastructure as Code."
+ },
+ {
+  "id": "H24-W2.3",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "Coupling – Define coupling, the types of coupling that can occur in infrastructure systems, and the impact of tight versus loose coupling on system maintainability.",
+  "points": 5,
+  "guide": [
+   "Definition: the degree of dependency between components in a system",
+   "Types: tight coupling (highly dependent components that need coordinated changes) and loose coupling (minimal dependencies)",
+   "Loose coupling allows independent development and testing",
+   "Loose coupling reduces the risk and cost of change and makes the system more flexible and resilient",
+   "Zero coupling is unrealistic: the goal is to minimise coupling while keeping the system working"
+  ],
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 2.3; Sensorveiledning høst 2024, 1.1.1",
+  "context": "Task 2 – Understanding Key Concepts (15 %), 5 points per term. Provide clear and concise definitions for the following terms, as they relate to Infrastructure as Code."
+ },
+ {
+  "id": "H24-W3",
+  "set": "bank",
+  "group": "H24",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "1. Compare and contrast the advantages and disadvantages of maintaining all infrastructure projects in a single repository versus splitting them into separate repositories.\n2. Discuss the key factors that should influence the decision to organize infrastructure projects across repositories.\n3. Propose a solution for organizing infrastructure repositories that balances team collaboration, maintainability, and independence, based on principles of effective repository organization.",
+  "points": 15,
+  "guide": [
+   "Single repo, pros: consistent versions across projects, simple build-time integration, projects versioned and branched together",
+   "Single repo, cons: overhead and conflicts when several teams share it, source-control scaling, blurred boundaries and tight coupling (code referencing other projects' files)",
+   "Separate repos, pros: clean boundaries, fewer conflicts between teams, independent delivery, separation of concerns",
+   "Separate repos, cons: harder changes across repos, harder to coordinate versions, harder synchronised delivery",
+   "Factors: team ownership and Conway's law; build and delivery strategy (built and deployed together or not); source control capabilities",
+   "Solution: several repos with several projects each (not either extreme), grouped by team ownership, integration needs, architectural boundaries and delivery path",
+   "Implementation: keep a stack with its tests and pipeline config; organise by domain, not technical layer; clear integration patterns between repos; progressive testing; test environments before shared ones"
+  ],
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 3; Sensorveiledning høst 2024, 1.2.1",
+  "context": "Task 3 – Project and Repository Organization (15 %), 5 points per question.\n\nYour team is responsible for managing a system with multiple infrastructure projects, including stack definitions, reusable modules, and utilities. Currently, all these projects are maintained in a single repository, but frequent conflicts in build processes are slowing down progress. Some team members propose splitting these projects into separate repositories to improve clarity and independence."
+ },
+ {
+  "id": "H24-W4",
+  "set": "bank",
+  "group": "H24",
+  "topic": "secure",
+  "kind": "official",
+  "format": "written",
+  "question": "Code analysis: you should NOT write code, but explain in words what should be changed in this code example and why. The files are stored in a public GitHub repo. What can be improved in the configuration?",
+  "points": 10,
+  "guide": [
+   "subscription_id hardcoded in main.tf; credentials in set_variables.sh in a public repo are a major risk: use Key Vault, secure environment variables or CI/CD secrets",
+   "The exposed client ID and secret must be treated as compromised: revoke the access",
+   "VM: 'root' as admin_username and a hardcoded password; use SSH keys, Key Vault and variables marked sensitive",
+   "Generic names (rg, vnet): include environment, purpose and project; add tags for cost, organisation and operations",
+   "Split into files (variables.tf, outputs.tf, per component); variables instead of hardcoded location, VM size and addresses; descriptions on variables and outputs",
+   "Subnet prefix 10.0.1.1/24 is wrong (10.0.1.0/24); no NSGs or network segmentation",
+   "Script: wrong shebang (should be #!/bin/bash); add error handling, or use a safer way to manage variables"
+  ],
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 4; Sensorveiledning høst 2024, 1.3.1",
+  "context": "Task 4 – Code analysis (10 %).",
+  "code": [
+   {
+    "name": "main.tf",
+    "text": "terraform {\n  required_providers {\n    azurerm = {\n      source  = \"hashicorp/azurerm\"\n      version = \"~> 4.0\"\n    }\n  }\n}\n\nprovider \"azurerm\" {\n  subscription_id = \"1111-2222-3333-4444\"\n  features {}\n}\n\n## Resource group\nresource \"azurerm_resource_group\" \"rg\" {\n  name     = \"rg\"\n  location = \"West Europe\"\n}\n\n## Virtual network\nresource \"azurerm_virtual_network\" \"vnet\" {\n  address_space       = [\"10.0.0.0/16\"]\n  location            = \"West Europe\"\n  name                = \"vnet\"\n  resource_group_name = \"rg\"\n}\n\n## Subnet\nresource \"azurerm_subnet\" \"sub\" {\n  address_prefixes     = [\"10.0.1.1/24\"]\n  name                 = \"subnet1\"\n  resource_group_name  = \"rg\"\n  virtual_network_name = \"vnet\"\n}\n\n## Virtual machine\nresource \"azurerm_linux_virtual_machine\" \"linux\" {\n  admin_username        = \"root\"\n  admin_password        = \"SuPeRSeCrEtPaSsWoRd\"\n  location              = \"West Europe\"\n  name                  = \"Linux01\"\n  network_interface_ids = [azurerm_network_interface.nic.id]\n  resource_group_name   = \"rg\"\n  size                  = \"Standard_DS1_v2\"\n  os_disk {\n    caching              = \"ReadWrite\"\n    storage_account_type = \"Standard_LRS\"\n  }\n}\n\n## Network interface\nresource \"azurerm_public_ip\" \"nic\" {\n  name                = \"public\"\n  resource_group_name = \"rg\"\n  location            = \"West Europe\"\n  allocation_method   = \"Dynamic\"\n}"
+   },
+   {
+    "name": "set_variables.sh",
+    "text": "!#/bin/bash\n######\n# The following script export environment variables in the shell\n# so terraform can pick them up\nexport ARM_CLIENT_ID=\"safd-2wra3-2342WER-23422-SFA23\"\nexport ARM_CLIENT_SECRET=\"12345678-12344-4432233-23983-2098374927849827\"\nexport ARM_TENANT_ID=\"10000000-0000-0000-0000-000000000000\"\nexport ARM_SUBSCRIPTION_ID=\"20000000-0000-0000-0000-000000000000\""
+   }
+  ]
+ },
+ {
+  "id": "H24-W5",
+  "set": "bank",
+  "group": "H24",
+  "topic": "flow",
+  "kind": "official",
+  "format": "written",
+  "question": "• Describe and argue a possible structure for a Terraform codebase for this case.\n• The customer has multiple environments. Describe and argue for some solutions to ensure that your config follows best practices like DRY.\n• The business has a GitHub organization with full access to all tools. Describe how GitHub can be used to ensure smooth development using branching, pull requests and code reviews with your chosen workflow.\n• GitHub has GitHub Actions for managed CI/CD. Describe a possible CI/CD pipeline that could be used in your chosen workflow.",
+  "points": 40,
+  "guide": [
+   "Core of the task: the split of responsibility – a small infra team supporting several development teams – and at least one way to implement it (repo per dev team, shared repos with 'golden modules' from the DevOps team, or repos per service)",
+   "Structure: modules (reusable components) and environments (dev, staging, prod) in separate directories; separate state per environment; discuss mono vs split repos",
+   "DRY: workspaces or a directory per environment, terragrunt or symlinks, reusable modules for common patterns (network, databases), variables and locals, .tfvars per environment, naming standard (Cloud Adoption Framework), secrets in Key Vault; split by domain and keep related code together",
+   "GitHub: a branching strategy walkthrough (GitFlow in the guide: main protected, develop, feature/*, hotfix/*), branch protection on main, PR with review and required checks before merge, how changes move from test to prod",
+   "Pipeline: triggers on PR, push and manual for prod; fmt check, init, validate, security scanning, cost estimate, plan (plan -out so apply runs exactly the plan), review, apply with manual approval for prod"
+  ],
+  "source": "Eksamen høst 2024 (IIKG3005), oppgave 5; Sensorveiledning høst 2024, 1.4.1",
+  "context": "Task 5 – IaC CI/CD, Terraform and GitHub (40 %).\n\nYou are just hired as a DevOps consultant for a medium business that uses Microsoft Azure to manage their workloads in Azure. All configuration is currently done using “click-ops”.\n\nYou will be working in a team of 2 people responsible for the infrastructure and have multiple development teams that should do development and perform changes to services.\n\nAs the new consultant, the team wants to move to a IaC way of working and wants your input on what is the best practices for Terraform to ensure a smooth and collaborative development process between the infrastructure and development teams."
+ },
+ {
+  "id": "V25-W2",
+  "set": "bank",
+  "group": "V25",
+  "topic": "flow",
+  "kind": "older",
+  "format": "written",
+  "question": "SkyTek Drift now seeks to modernize its infrastructure management by implementing Infrastructure as Code. You have been assigned to provide a professionally grounded proposal for how they can adopt IaC using Terraform and GitHub as tools in their new platform strategy. It is essential that your proposal is based on the challenges described in the case description.",
+  "points": 70,
+  "guide": [
+   "Tie each proposal to a named problem in the case: manual portal work, Excel checklist, copied test/staging, changes documented afterwards, no overview of who changed what, errors that cannot be reproduced, no versioning or approval",
+   "Everything as code in Git; changes through pull requests with review, so Git and the PRs become the audit trail (what, when, who, why)",
+   "One stack definition rolled out as several instances (per customer and environment) with parameter files and separate state, so test and staging are real copies of prod",
+   "Modules for recurring building blocks (network, storage, VM, database), versioned with tags; one subscription per customer kept as a boundary with its own identity and state",
+   "Remote state in Azure Storage with locking; pipeline identities with OIDC, not stored secrets",
+   "GitHub Actions: fmt, validate, linting/Checkov and plan on the PR; apply after merge; promotion of the same commit dev → test → prod with required approval on prod",
+   "Drift: limit write access in the portal, run a scheduled drift check (plan -detailed-exitcode); bring existing resources under code with import blocks, starting with one customer"
+  ],
+  "source": "Utsatt eksamen juni 2025 (IIKG3005), oppgave 2. Ingen sensorveiledning finnes for utsatt eksamen 2025. Punktene er Claudes, ut fra kursets modulsider [Inference]: modul 3–8",
+  "context": "Task 2 – Implementing Infrastructure as Code (70 %).\n\nThe company SkyTek Drift AS is a medium-sized IT provider with 40 employees. They offer hosting and management of various customer solutions based on Microsoft Azure. Most of their customers rely on web applications, databases, and APIs that must be highly available, scalable, and secure.\n\nCurrently, SkyTek Drift manages all infrastructure manually through the Azure Portal. When onboarding a new customer, a system administrator logs into the portal and manually creates the necessary resources, such as virtual networks, storage accounts, virtual machines, and databases. They follow an internal checklist in Excel that outlines which resources must be created and which configurations should be applied.\n\nEach customer is assigned a separate Azure subscription, and the infrastructure is configured directly in the production environment. If a customer requires multiple identical environments (e.g., test and staging), the administrator manually copies the resources and adapts them as needed. Changes to the infrastructure are often documented retrospectively, and in some cases, there is no complete overview of which resources were modified, when, or by whom.\n\nInfrastructure errors occasionally occur, especially when changes are made manually, and it is difficult to reproduce issues in the development environment, as there is no identical copy of the production environment. There is no common practice for versioning or approving changes to the environments."
+ },
+ {
+  "id": "V25-W3",
+  "set": "bank",
+  "group": "V25",
+  "topic": "design",
+  "kind": "older",
+  "format": "written",
+  "question": "Code analysis: you should NOT write code, but explain in words what should be changed in this code example and why. The files are stored in a public GitHub repo. What can be improved in the configuration?",
+  "points": 10,
+  "guide": [
+   "provider \"azurerm\" { features = {} } is invalid: features is a block (features {}); there is no terraform block with required_providers and version constraints, and no backend",
+   "Names and location are hardcoded strings repeated everywhere; use variables and references (azurerm_resource_group.main.name), which also give Terraform the creation order",
+   "subnet_id is a hardcoded full ID with 'xyz': wrong in every other environment and gives no dependency on the subnet; use azurerm_subnet.subnet.id",
+   "admin_password in plain text in a public repo, and password login enabled: use an SSH key, disable password auth, keep any secret out of the code (it also ends up in state)",
+   "The image is Ubuntu 18.04, which no longer gets security updates",
+   "output vm_ip refers to a public IP that is never created, so it is empty; add a public IP (behind an NSG) if public access is needed",
+   "Generic names (vnet1, myNic, default), no tags and no NSG"
+  ],
+  "source": "Utsatt eksamen juni 2025 (IIKG3005), oppgave 3. Ingen sensorveiledning finnes for utsatt eksamen 2025. Punktene er Claudes, ut fra kursets modulsider [Inference]",
+  "context": "Task 3 – Code analysis (20 %).",
+  "code": [
+   {
+    "name": "main.tf",
+    "text": "provider \"azurerm\" {\n  features = {}\n}\n\nresource \"azurerm_resource_group\" \"main\" {\n  name     = \"rg-webapp-test\"\n  location = \"westeurope\"\n}\n\nresource \"azurerm_virtual_network\" \"vnet\" {\n  name                = \"vnet1\"\n  address_space       = [\"10.0.0.0/16\"]\n  location            = \"westeurope\"\n  resource_group_name = \"rg-webapp-test\"\n}\n\nresource \"azurerm_subnet\" \"subnet\" {\n  name                 = \"default\"\n  resource_group_name  = \"rg-webapp-test\"\n  virtual_network_name = \"vnet1\"\n  address_prefixes     = [\"10.0.1.0/24\"]\n}\n\nresource \"azurerm_network_interface\" \"nic\" {\n  name                = \"myNic\"\n  location            = \"westeurope\"\n  resource_group_name = \"rg-webapp-test\"\n  ip_configuration {\n    name                          = \"ipconfig1\"\n    subnet_id                     = \"/subscriptions/xyz/resourceGroups/rg-webapp-test/providers/Microsoft.Network/virtualNetworks/vnet1/subnets/default\"\n    private_ip_address_allocation = \"Dynamic\"\n  }\n}\n\nresource \"azurerm_linux_virtual_machine\" \"webserver\" {\n  name                            = \"webvm\"\n  location                        = \"westeurope\"\n  resource_group_name             = \"rg-webapp-test\"\n  size                            = \"Standard_B1s\"\n  admin_username                  = \"adminuser\"\n  admin_password                  = \"Pa$$w0rd123\"\n  disable_password_authentication = false\n  network_interface_ids = [\n    azurerm_network_interface.nic.id,\n  ]\n  os_disk {\n    name                 = \"osdisk1\"\n    caching              = \"ReadWrite\"\n    storage_account_type = \"Standard_LRS\"\n  }\n  source_image_reference {\n    publisher = \"Canonical\"\n    offer     = \"UbuntuServer\"\n    sku       = \"18.04-LTS\"\n    version   = \"latest\"\n  }\n}\n\noutput \"vm_ip\" {\n  value = azurerm_linux_virtual_machine.webserver.public_ip_address\n}"
+   }
+  ]
+ },
+ {
+  "id": "H25-W1.1",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "De grunnleggende praksisene for Infrastructure as Code – å definere alt som kode. Hvorfor er dette viktig, og hvilke tre hovedgrunner har vi for å gjøre det?",
+  "points": 5,
+  "guide": [
+   "Kjernepraksis for raske og pålitelige endringer",
+   "Gjenbruk: mange identiske instanser fra én konfigurasjon",
+   "Konsistens: koden gir samme resultat hver gang, forutsigbart og testbart",
+   "Synlighet (åpenhet): alle med tilgang kan se hvordan ting er definert, gå gjennom og foreslå forbedringer"
+  ],
+  "source": "Eksamen desember 2025, oppgave 1.1; Sensorveiledning høst 2025, 2.1",
+  "context": "Oppgave 1 – Forståelse av sentrale begreper (15 %), 5 poeng per spørsmål. Gi klare og presise definisjoner av følgende begreper, slik de brukes innen Infrastructure as Code. Kan besvares på norsk eller engelsk."
+ },
+ {
+  "id": "H25-W1.2",
+  "set": "bank",
+  "group": "H25",
+  "topic": "drift",
+  "kind": "official",
+  "format": "written",
+  "question": "Prinsipper for skymiljøer – å unngå «snowflake»-systemer. Forklar hva dette prinsippet innebærer, og hvordan slike systemer kan unngås.",
+  "points": 5,
+  "guide": [
+   "Snowflake: et system eller en del av et system som er vanskelig å gjenskape fordi det har fått små manuelle endringer over tid",
+   "Kan ikke enkelt oppgraderes eller endres",
+   "Unngås ved å definere alle deler av systemet som kode",
+   "Bygg en kopi parallelt og gjør den lik det gamle systemet, med automatisert testing"
+  ],
+  "source": "Eksamen desember 2025, oppgave 1.2; Sensorveiledning høst 2025, 2.2",
+  "context": "Oppgave 1 – Forståelse av sentrale begreper (15 %), 5 poeng per spørsmål. Gi klare og presise definisjoner av følgende begreper, slik de brukes innen Infrastructure as Code. Kan besvares på norsk eller engelsk."
+ },
+ {
+  "id": "H25-W1.3",
+  "set": "bank",
+  "group": "H25",
+  "topic": "state",
+  "kind": "official",
+  "format": "written",
+  "question": "Håndtering av infrastruktur – state. Hva er hensikten med å bruke state i infrastrukturspråk, og hvilken funksjon eller merverdi gir dette?",
+  "points": 5,
+  "guide": [
+   "State er en representasjon av alle ressursene i stacken og sammenhengene mellom dem",
+   "Gjør det enkelt å se om en endring påvirker ressurser og sammenhenger, og bare endre dem",
+   "I Terraform: en JSON-fil som kobler ressursene i koden til de virkelige objektene, med metadata",
+   "Terraform vet dermed hvilke objekter den kontrollerer, og hvilke endringer som skal gjøres når koden endres"
+  ],
+  "source": "Eksamen desember 2025, oppgave 1.3; Sensorveiledning høst 2025, 2.3",
+  "context": "Oppgave 1 – Forståelse av sentrale begreper (15 %), 5 poeng per spørsmål. Gi klare og presise definisjoner av følgende begreper, slik de brukes innen Infrastructure as Code. Kan besvares på norsk eller engelsk."
+ },
+ {
+  "id": "H25-W2.1",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "Stack design – Det finnes mange måter å designe stacks på, men i applikasjonsdrevet design snakker vi om horisontalt design og vertikalt design. Hva er forskjellen mellom disse?",
+  "points": 10,
+  "guide": [
+   "Horisontalt: stacks organisert etter teknisk funksjon (nettverk, compute, data), der hver stack betjener mange applikasjoner",
+   "Problemet med horisontalt er ikke duplisering, men omfanget av endring og eierskap: en endring for én tjeneste får blast radius over alle som bruker stacken, krever koordinering, og sentrale team blir flaskehalser",
+   "Vertikalt: én stack per tjeneste med all infrastrukturen den trenger, en komplett enhet som kan endres uavhengig; gir autonomi, tydelig eierskap og samme leveranseflyt som applikasjonskoden",
+   "Delt kode (moduler) hindrer duplisering også i vertikalt design",
+   "Delt infrastruktur i et vertikalt design bare der det trengs (globalt nettverk, identitet, overvåking): del for å muliggjøre samspill, ikke for å unngå duplisering",
+   "De to er ytterpunkter på en skala: horisontalt gir sentral kontroll og effektivitet, vertikalt gir autonomi og endringsevne"
+  ],
+  "source": "Eksamen desember 2025, oppgave 2.1; Sensorveiledning høst 2025, 3.1 (Morris, kap. 6)",
+  "context": "Oppgave 2 – Mønstre og prinsipper (20 %), 10 poeng per spørsmål. Kan besvares på norsk eller engelsk."
+ },
+ {
+  "id": "H25-W2.2",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "For dimensjonering og strukturering av stacks finnes det en rekke mønstre. To av disse er monolith stack pattern og shared stack pattern. Beskriv disse mønstrene, hva som kjennetegner dem, hvor de er anvendelige og eventuelt hvilke konsekvenser som følger med.",
+  "points": 10,
+  "guide": [
+   "Monolith: et antimønster – en full system stack som har vokst til mange ressurser med lav kohesjon",
+   "Full system stack (ikke-antimønsteret) passer for enkle systemer med raske utrullinger der delene stort sett endres sammen",
+   "Monolitt har ingen anvendelse; konsekvenser: lange og vanskelige utrullinger, dårlige Four Key Metrics, ofte dårlig kodekvalitet, høyere risiko ved endring, stor blast radius",
+   "Shared stack: delt mellom flere workloads og inneholder ingen workload-spesifikk infrastruktur; kan være full system stack eller application group stack; ofte én bekymring (nettverk, delte cluster)",
+   "Anvendelig for det som kobler workloads sammen (nettverk, meldinger), samt overvåking, container-cluster og database-cluster",
+   "Konsekvenser: eierskap må samsvare med teamene som bruker den, og gode grensesnitt er avgjørende"
+  ],
+  "source": "Eksamen desember 2025, oppgave 2.2; Sensorveiledning høst 2025, 3.2 (Morris, kap. 7)",
+  "context": "Oppgave 2 – Mønstre og prinsipper (20 %), 10 poeng per spørsmål. Kan besvares på norsk eller engelsk."
+ },
+ {
+  "id": "H25-W7.1",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "Analyser koden og forklar med egne ord hva som er dårlig praksis eller uheldige valg i konfigurasjonen.",
+  "points": 10,
+  "guide": [
+   "Resource group-navn, location og vnet-navn er hardkodet flere steder i stedet for referanser til ressursene",
+   "Miljøet (dev/test) er bakt inn i ressursnavn og kode, uten variabler eller tfvars (taggene sier test i en dev-ressursgruppe)",
+   "Ingen variabler for location, prosjekt, miljø eller adresserom, så koden er vanskelig å gjenbruke",
+   "Tags er hardkodet på alle ressursene (azurerm_subnet støtter heller ikke tags [Inference: ikke nevnt i veiledningen])",
+   "Ingen backend for remote state, og ingen versjonsbegrensning på provideren"
+  ],
+  "source": "Eksamen desember 2025, oppgave 7.1; Sensorveiledning høst 2025, 8.1",
+  "context": "Oppgave 7 – Analyse av kode (20 %), 10 poeng per deloppgave. Kan besvares på norsk eller engelsk.",
+  "code": [
+   {
+    "name": "main.tf",
+    "text": "terraform {\n  required_providers {\n    azurerm = {\n      source = \"hashicorp/azurerm\"\n    }\n  }\n}\n\nprovider \"azurerm\" {\n  features {}\n}\n\n# Resource group for dev\nresource \"azurerm_resource_group\" \"rg\" {\n  name     = \"rg-my-project-dev\"\n  location = \"westeurope\"\n  tags = {\n    environment = \"test\"\n    owner       = \"admin\"\n  }\n}\n\n# Virtual network\nresource \"azurerm_virtual_network\" \"vnet\" {\n  name                = \"my-vnet\"\n  address_space       = [\"10.0.0.0/16\"]\n  location            = \"westeurope\"\n  resource_group_name = \"rg-my-project-dev\"\n  tags = {\n    environment = \"test\"\n    owner       = \"admin\"\n  }\n}\n\n# Subnet 1\nresource \"azurerm_subnet\" \"subnet1\" {\n  name                 = \"subnet1\"\n  resource_group_name  = \"rg-my-project-dev\"\n  virtual_network_name = \"my-vnet\"\n  address_prefixes     = [\"10.0.1.0/24\"]\n  tags = {\n    environment = \"test\"\n    owner       = \"admin\"\n  }\n}\n\n# Subnet 2\nresource \"azurerm_subnet\" \"subnet2\" {\n  name                 = \"subnet2\"\n  resource_group_name  = \"rg-my-project-dev\"\n  virtual_network_name = \"my-vnet\"\n  address_prefixes     = [\"10.0.2.0/24\"]\n  tags = {\n    environment = \"test\"\n    owner       = \"admin\"\n  }\n}"
+   }
+  ]
+ },
+ {
+  "id": "H25-W7.2",
+  "set": "bank",
+  "group": "H25",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "Skriv en forbedret utgave av main.tf (og kun én main.tf, ikke bland inn moduler, flere .tf-filer etc.) der du retter opp disse forholdene. Du skal fortsatt opprette én resource group, ett virtuelt nettverk og to subnet, men koden skal være tilpasset gjenbruk (ikke moduler). Del gjerne inn fila med kommentarblokker.",
+  "points": 10,
+  "guide": [
+   "terraform-blokk med required_version og versjonsbegrensning på azurerm (for eksempel ~> 3.0), og en tom backend \"azurerm\" {} der verdiene gis ved init",
+   "Variabler med type, description og default for prosjektnavn, miljø, location, adresserom og subnettprefikser",
+   "locals for navn (rg-<prosjekt>-<miljø>, vnet-<prosjekt>-<miljø>) og felles tags (project, environment, managed_by)",
+   "Ressursene refererer til hverandre (vnet bruker resource groupens navn og location; subnettene bruker resource group og vnet)",
+   "Outputs for resource group-navn, vnet-navn og subnett-ID-er; tydelige seksjoner med kommentarblokker",
+   "[Inference] for_each over et map av subnett er et godt alternativ til to faste subnett-blokker"
+  ],
+  "source": "Eksamen desember 2025, oppgave 7.2; løsningsforslaget i Sensorveiledning høst 2025, 8.2",
+  "context": "Oppgave 7 – Analyse av kode (20 %), 10 poeng per deloppgave. Kan besvares på norsk eller engelsk.",
+  "code": [
+   {
+    "name": "main.tf",
+    "text": "terraform {\n  required_providers {\n    azurerm = {\n      source = \"hashicorp/azurerm\"\n    }\n  }\n}\n\nprovider \"azurerm\" {\n  features {}\n}\n\n# Resource group for dev\nresource \"azurerm_resource_group\" \"rg\" {\n  name     = \"rg-my-project-dev\"\n  location = \"westeurope\"\n  tags = {\n    environment = \"test\"\n    owner       = \"admin\"\n  }\n}\n\n# Virtual network\nresource \"azurerm_virtual_network\" \"vnet\" {\n  name                = \"my-vnet\"\n  address_space       = [\"10.0.0.0/16\"]\n  location            = \"westeurope\"\n  resource_group_name = \"rg-my-project-dev\"\n  tags = {\n    environment = \"test\"\n    owner       = \"admin\"\n  }\n}\n\n# Subnet 1\nresource \"azurerm_subnet\" \"subnet1\" {\n  name                 = \"subnet1\"\n  resource_group_name  = \"rg-my-project-dev\"\n  virtual_network_name = \"my-vnet\"\n  address_prefixes     = [\"10.0.1.0/24\"]\n  tags = {\n    environment = \"test\"\n    owner       = \"admin\"\n  }\n}\n\n# Subnet 2\nresource \"azurerm_subnet\" \"subnet2\" {\n  name                 = \"subnet2\"\n  resource_group_name  = \"rg-my-project-dev\"\n  virtual_network_name = \"my-vnet\"\n  address_prefixes     = [\"10.0.2.0/24\"]\n  tags = {\n    environment = \"test\"\n    owner       = \"admin\"\n  }\n}"
+   }
+  ]
+ },
+ {
+  "id": "PE-W1.1",
+  "set": "bank",
+  "group": "PE",
+  "topic": "drift",
+  "kind": "official",
+  "format": "written",
+  "question": "Drift. Hva er drift, hvordan oppstår det, og hvordan kan det oppdages?",
+  "points": 5,
+  "guide": [
+   "Avvik mellom koden (og state) og det som faktisk finnes i miljøet – ikke IT-drift, og ikke at miljøer står på ulike commits (det er promotering som venter)",
+   "Oppstår når noen endrer miljøet utenom koden: nødendring i portalen, et az-skript, annen automatisering",
+   "Oppdages med terraform plan -detailed-exitcode (exit-kode 2), gjerne i en planlagt workflow (drift.yml) som blir rød",
+   "Begrensning: plan ser bare ressurser i state og argumenter i koden, så et subnett eller en NSG-regel laget i portalen kan bli usett"
+  ],
+  "source": "Prøveeksamen, oppgave 1.1; Prøveeksamen – løsningsforslag",
+  "context": "Oppgave 1 – Sentrale begreper (15 %), 5 poeng per spørsmål. Forklar begrepene klart og presist, slik de brukes innen Infrastructure as Code."
+ },
+ {
+  "id": "PE-W1.2",
+  "set": "bank",
+  "group": "PE",
+  "topic": "flow",
+  "kind": "official",
+  "format": "written",
+  "question": "Build once, deploy many. Hva betyr prinsippet? Forklar hva som settes sammen én gang, og hva som tilpasses for hvert miljø.",
+  "points": 5,
+  "guide": [
+   "Det som rulles ut, settes sammen én gang per commit, og det samme settet promoteres gjennom alle miljøene (kap. 15)",
+   "Én gang: koden, modulene (låst med ?ref=) og providerversjonene (låst i .terraform.lock.hcl)",
+   "Per miljø: verdiene (.tfvars), state-nøkkelen og identiteten",
+   "Gevinst: prod får nøyaktig det test godkjente; bygges alt på nytt per miljø, kan prod få en commit eller providerversjon som aldri ble testet"
+  ],
+  "source": "Prøveeksamen, oppgave 1.2; Prøveeksamen – løsningsforslag",
+  "context": "Oppgave 1 – Sentrale begreper (15 %), 5 poeng per spørsmål. Forklar begrepene klart og presist, slik de brukes innen Infrastructure as Code."
+ },
+ {
+  "id": "PE-W1.3",
+  "set": "bank",
+  "group": "PE",
+  "topic": "drift",
+  "kind": "official",
+  "format": "written",
+  "question": "Kontroller (controls). Kapittel 21 skiller mellom kontroller som hindrer, oppdager og retter. Forklar forskjellen, og gi ett eksempel på hver.",
+  "points": 5,
+  "guide": [
+   "En kontroll er en regel skrevet som kode som kjøres automatisk (compliance as code)",
+   "Hindrer: stopper en endring som bryter regelen, for eksempel Checkov som påkrevd sjekk i PR-en, eller Azure Policy med deny",
+   "Oppdager: sier fra og lar et menneske avgjøre, for eksempel drift.yml",
+   "Retter: finner bruddet og retter det selv, for eksempel den nattlige ryddejobben som sletter ressursgrupper uten keep-tag",
+   "Gjerne med: en kontroll som retter selv, kan gjøre skade hvis endringen var riktig – derfor melder drift.yml fra i stedet for å kjøre apply"
+  ],
+  "source": "Prøveeksamen, oppgave 1.3; Prøveeksamen – løsningsforslag (kap. 21)",
+  "context": "Oppgave 1 – Sentrale begreper (15 %), 5 poeng per spørsmål. Forklar begrepene klart og presist, slik de brukes innen Infrastructure as Code."
+ },
+ {
+  "id": "PE-W2.1",
+  "set": "bank",
+  "group": "PE",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "Integrasjon mellom stacks. En applikasjonsstack trenger ID-en til et subnett som lages i en nettverksstack. Beskriv mønstrene resource matching og stack data lookup, og hva hvert av dem gjør applikasjonsstacken avhengig av. Hvilket ville du valgt hvis et annet team eide nettverksstacken? Begrunn valget.",
+  "points": 10,
+  "guide": [
+   "Resource matching: slår opp subnettet i Azure med en data source ut fra en navnekonvensjon; avhengig av at navnet følger konvensjonen og at ressursen finnes; trenger bare lesetilgang til ressursen",
+   "Stack data lookup: leser nettverksstackens outputs med terraform_remote_state; avhengig av outputene (en avtale mellom stackene) og lesetilgang til hele den andre stackens state, som kan inneholde mer enn den skal se",
+   "Begge gjør stacken avhengig av noe utenfor seg og kan ikke testes alene – i motsetning til dependency injection, der pipelinen sender verdien inn",
+   "Begrunnet valg: eies nettverket av et annet team, passer resource matching best – du har normalt ikke (og skal ikke ha) tilgang til et annet teams state; det som må avtales, er navnekonvensjonen"
+  ],
+  "source": "Prøveeksamen, oppgave 2.1; Prøveeksamen – løsningsforslag",
+  "context": "Oppgave 2 – Mønstre og prinsipper (20 %), 10 poeng per spørsmål."
+ },
+ {
+  "id": "PE-W2.2",
+  "set": "bank",
+  "group": "PE",
+  "topic": "design",
+  "kind": "official",
+  "format": "written",
+  "question": "Miljødesign. Kapittel 12 beskriver tre hensyn som trekker i hver sin retning når dev, test og prod skal utformes: segregation, consistency og variation. Forklar hva hvert av dem betyr, og drøft med et konkret eksempel hvordan et grep som styrker ett av dem, kan svekke et annet.",
+  "points": 10,
+  "guide": [
+   "Segregation: miljøene skal ikke kunne påvirke hverandre (egen state, egen ressursgruppe, egen identitet per miljø)",
+   "Consistency: miljøene skal være like nok til at en test i test sier noe om prod (samme kode, samme commit promotert)",
+   "Variation: noe må være forskjellig, for eksempel adresserom, kapasitet og hvem som godkjenner",
+   "Drøfter spenningen med et konkret eksempel, for eksempel mindre kapasitet i test (variation) som skjuler lastfeil til prod (consistency), eller dev og prod i samme vnet (consistency) som lar dev nå prod (segregation)",
+   "Skiller villet forskjell (i parameterfila eller environment-innstillingene) fra snikende forskjell (gjemt i koden som var.environment == \"prod\", eller bare i Azure)"
+  ],
+  "source": "Prøveeksamen, oppgave 2.2; Prøveeksamen – løsningsforslag (kap. 12)",
+  "context": "Oppgave 2 – Mønstre og prinsipper (20 %), 10 poeng per spørsmål."
+ },
+ {
+  "id": "PE-W7.1",
+  "set": "bank",
+  "group": "PE",
+  "topic": "secure",
+  "kind": "official",
+  "format": "written",
+  "question": "Analyser koden. Forklar med egne ord hva som er dårlig praksis eller uheldige valg, og hva konsekvensen er. Her holder det å finne og forklare fem forhold.",
+  "points": 10,
+  "guide": [
+   "access_key i klartekst i et offentlig repo: alle kan lese og endre state; nøkkelen må roteres, den ligger i Git-historikken",
+   "Én fast key for alle miljøer mens miljøet velges med -var: miljøene deler state, og planen for test vil rive dev",
+   "Ingen versjonsgrense på azurerm og ingen required_version: neste init kan hente en ny major-versjon, og maskin og pipeline kan få ulike versjoner",
+   "Subnettene lages med count over en liste: identiteten er posisjonen, så å fjerne ett subnett river og bygger opp et annet",
+   "Hardkodet adresserom for alle miljøer (hindrer peering senere); location gjentatt tre steder",
+   "NSG-regelen slipper inn SSH fra * (Checkov CKV_AZURE_10); NSG-en kobles bare i prod – en snikende forskjell gjemt i koden",
+   "variable \"environment\" mangler type og description (TFLint sier fra)",
+   "Et sterkt svar forklarer konsekvensen av hvert forhold, ikke bare at det er dårlig"
+  ],
+  "source": "Prøveeksamen, oppgave 7.1; Prøveeksamen – løsningsforslag",
+  "context": "Oppgave 7 – Analyse av kode (20 %), 10 poeng per deloppgave.\n\nKoden under ligger i stacks/bestilling/main.tf i et offentlig GitHub-repo. Så langt er bare dev rullet ut. Neste uke skal teamet rulle ut test og prod fra den samme fila, og pipelinen skal velge miljø ved å kjøre terraform plan -var environment=<miljø>.",
+  "code": [
+   {
+    "name": "stacks/bestilling/main.tf",
+    "text": "terraform {\n  required_providers {\n    azurerm = {\n      source = \"hashicorp/azurerm\"\n    }\n  }\n  backend \"azurerm\" {\n    resource_group_name  = \"rg-tfstate\"\n    storage_account_name = \"sttfstatebestilling\"\n    container_name       = \"tfstate\"\n    key                  = \"bestilling.tfstate\"\n    access_key           = \"q7Vt0bX2mPz4LrYk8sWn3HdJ5cFg1AeQ9uTiOvB6xKlM==\"\n  }\n}\n\nprovider \"azurerm\" {\n  features {}\n}\n\nvariable \"environment\" {\n  default = \"dev\"\n}\n\nresource \"azurerm_resource_group\" \"rg\" {\n  name     = \"rg-bestilling-${var.environment}\"\n  location = \"norwayeast\"\n}\n\nresource \"azurerm_virtual_network\" \"vnet\" {\n  name                = \"vnet-bestilling-${var.environment}\"\n  location            = \"norwayeast\"\n  resource_group_name = azurerm_resource_group.rg.name\n  address_space       = [\"10.10.0.0/16\"]\n}\n\nresource \"azurerm_subnet\" \"subnet\" {\n  count                = 3\n  name                 = [\"snet-web\", \"snet-app\", \"snet-data\"][count.index]\n  resource_group_name  = azurerm_resource_group.rg.name\n  virtual_network_name = azurerm_virtual_network.vnet.name\n  address_prefixes     = [\"10.10.${count.index}.0/24\"]\n}\n\nresource \"azurerm_network_security_group\" \"nsg\" {\n  name                = \"nsg-web-${var.environment}\"\n  location            = \"norwayeast\"\n  resource_group_name = azurerm_resource_group.rg.name\n\n  security_rule {\n    name                       = \"ssh-feilsoking\"\n    priority                   = 100\n    direction                  = \"Inbound\"\n    access                     = \"Allow\"\n    protocol                   = \"Tcp\"\n    source_port_range          = \"*\"\n    destination_port_range     = \"22\"\n    source_address_prefix      = \"*\"\n    destination_address_prefix = \"*\"\n  }\n}\n\nresource \"azurerm_subnet_network_security_group_association\" \"web\" {\n  count                     = var.environment == \"prod\" ? 1 : 0\n  subnet_id                 = azurerm_subnet.subnet[0].id\n  network_security_group_id = azurerm_network_security_group.nsg.id\n}"
+   }
+  ]
+ },
+ {
+  "id": "PE-W7.2",
+  "set": "bank",
+  "group": "PE",
+  "topic": "refactor",
+  "kind": "official",
+  "format": "written",
+  "question": "Skriv en forbedret utgave av terraform-blokken og av subnettene, sammen med variablene subnettene trenger. Resten av fila trenger du ikke skrive på nytt. Ressursene i dev finnes allerede, og ingen av dem skal rives.",
+  "points": 10,
+  "guide": [
+   "Backend-blokka uten hemmelighet og uten fast nøkkel: tom backend \"azurerm\" {} med partial backend config, key per miljø gitt med -backend-config ved init, innlogging med OIDC",
+   "Versjonene låst: required_version og en versjonsgrense på azurerm",
+   "Subnettene med for_each over et map (nøkkelen er identiteten), adresser med cidrsubnet() fra en address_space-variabel; variablene har type og description",
+   "moved-blokker fra subnet[0], [1], [2] til subnet[\"web\"], [\"app\"], [\"data\"], og samme navn i Azure, slik at ingenting i dev rives",
+   "Skiller seg ut: ser at ny state-nøkkel også er en flytting – dev-state må migreres (for eksempel terraform init -migrate-state) før neste apply"
+  ],
+  "source": "Prøveeksamen, oppgave 7.2; Prøveeksamen – løsningsforslag",
+  "context": "Oppgave 7 – Analyse av kode (20 %), 10 poeng per deloppgave.\n\nKoden under ligger i stacks/bestilling/main.tf i et offentlig GitHub-repo. Så langt er bare dev rullet ut. Neste uke skal teamet rulle ut test og prod fra den samme fila, og pipelinen skal velge miljø ved å kjøre terraform plan -var environment=<miljø>.",
+  "code": [
+   {
+    "name": "stacks/bestilling/main.tf",
+    "text": "terraform {\n  required_providers {\n    azurerm = {\n      source = \"hashicorp/azurerm\"\n    }\n  }\n  backend \"azurerm\" {\n    resource_group_name  = \"rg-tfstate\"\n    storage_account_name = \"sttfstatebestilling\"\n    container_name       = \"tfstate\"\n    key                  = \"bestilling.tfstate\"\n    access_key           = \"q7Vt0bX2mPz4LrYk8sWn3HdJ5cFg1AeQ9uTiOvB6xKlM==\"\n  }\n}\n\nprovider \"azurerm\" {\n  features {}\n}\n\nvariable \"environment\" {\n  default = \"dev\"\n}\n\nresource \"azurerm_resource_group\" \"rg\" {\n  name     = \"rg-bestilling-${var.environment}\"\n  location = \"norwayeast\"\n}\n\nresource \"azurerm_virtual_network\" \"vnet\" {\n  name                = \"vnet-bestilling-${var.environment}\"\n  location            = \"norwayeast\"\n  resource_group_name = azurerm_resource_group.rg.name\n  address_space       = [\"10.10.0.0/16\"]\n}\n\nresource \"azurerm_subnet\" \"subnet\" {\n  count                = 3\n  name                 = [\"snet-web\", \"snet-app\", \"snet-data\"][count.index]\n  resource_group_name  = azurerm_resource_group.rg.name\n  virtual_network_name = azurerm_virtual_network.vnet.name\n  address_prefixes     = [\"10.10.${count.index}.0/24\"]\n}\n\nresource \"azurerm_network_security_group\" \"nsg\" {\n  name                = \"nsg-web-${var.environment}\"\n  location            = \"norwayeast\"\n  resource_group_name = azurerm_resource_group.rg.name\n\n  security_rule {\n    name                       = \"ssh-feilsoking\"\n    priority                   = 100\n    direction                  = \"Inbound\"\n    access                     = \"Allow\"\n    protocol                   = \"Tcp\"\n    source_port_range          = \"*\"\n    destination_port_range     = \"22\"\n    source_address_prefix      = \"*\"\n    destination_address_prefix = \"*\"\n  }\n}\n\nresource \"azurerm_subnet_network_security_group_association\" \"web\" {\n  count                     = var.environment == \"prod\" ? 1 : 0\n  subnet_id                 = azurerm_subnet.subnet[0].id\n  network_security_group_id = azurerm_network_security_group.nsg.id\n}"
+   }
   ]
  }
 ]

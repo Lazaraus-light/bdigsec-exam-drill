@@ -10,7 +10,6 @@
     "kindLabels": {
       "official": "Faglærers fasit",
       "older": "Eksamen, svar satt av Claude",
-      "practice": "Skriveoppgave som flervalg",
       "repeat": "Spådd: tidligere spørsmål, gjentatt",
       "variant": "Spådd: nytt spørsmål, kjent tema",
       "new": "Spådd: stoff som ikke er eksaminert"

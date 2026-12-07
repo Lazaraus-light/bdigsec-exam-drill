@@ -6,12 +6,14 @@
  *
  * Round document (written by quiz.js):
  *   {v,id,set,mode,filter,n,answered,correct,startedAt,updatedAt,finishedAt,
- *    events:[{q:questionId,t:topic,k:kind,c:chosenIndex|null,a:answer,ok:0|1,ms,at}]}
+ *    events:[{q:questionId,t:topic,k:kind,c:chosenIndex|slotArray|null,a:answer,ok:0|1,ms,at}]}
+ * Round v2 (export version 2): for an ordering question c is the step index placed in each slot
+ * (null = empty slot). Written questions are never logged and do not count towards mastery.
  * Export format: see CLAUDE.md → "Progress export".
  */
 (function () {
   'use strict';
-  const FORMAT = 'bdigsec-exam-drill/analytics', VERSION = 1, MAX_ROUNDS = 300, MAX_FILE = 5 * 1024 * 1024;
+  const FORMAT = 'bdigsec-exam-drill/analytics', VERSION = 2, MAX_ROUNDS = 300, MAX_FILE = 5 * 1024 * 1024;
   const TIERW = { hot: 3, likely: 2, '': 1 };
   const TIERTXT = { hot: 'Very likely on the exam.', likely: 'Likely on the exam.', '': '' };
   const esc = s => window.Common.esc(s);
@@ -27,12 +29,14 @@
     (bank.sets || []).forEach(s => { SETBY[s.key] = s; });
     // A predicted "repeat" points at the bank question it repeats; count them as one question.
     const canon = id => { const q = byId[id]; return q && q.ref && byId[q.ref] ? q.ref : id; };
-    const live = (bank.questions || []).filter(q => !q.ref);
+    const live = (bank.questions || []).filter(q => !q.ref && q.format !== 'written');
     const sets = bank.sets || [];
     const main = sets.find(s => s.filters) || sets[0] || {};
     return { byId, T, SETBY, canon, live, main };
   }
-  const correctTexts = q => (Array.isArray(q.answer) ? q.answer : [q.answer]).map(i => q.options[i]).filter(x => x !== undefined);
+  const seqText = (q, c) => c.map(i => (q.options || [])[i] ?? '(empty)').join(' → ');
+  const correctTexts = q => q.format === 'order' ? [seqText(q, q.answer || [])]
+    : (Array.isArray(q.answer) ? q.answer : [q.answer]).map(i => (q.options || [])[i]).filter(x => x !== undefined);
 
   /* ---------- report ---------- */
   function report(bank, roundsObj) {
@@ -54,7 +58,7 @@
         last[id] = ok;
         const s = qstat[id] = qstat[id] || { n: 0, miss: 0, picks: {} };
         s.n++;
-        if (!ok) { s.miss++; const t = X.byId[e.q].options[e.c]; if (t !== undefined) s.picks[t] = (s.picks[t] || 0) + 1; }
+        if (!ok) { s.miss++; const qq = X.byId[e.q], t = Array.isArray(e.c) ? seqText(qq, e.c) : (qq.options || [])[e.c]; if (t !== undefined) s.picks[t] = (s.picks[t] || 0) + 1; }
       });
       if (re.length) {
         const c = re.filter(e => e.ok).length;
@@ -225,10 +229,10 @@
   }
 
   /* ---------- export / import ---------- */
-  const HOW = 'This file is a student\'s practice log from the BDIGSEC exam drill, a multiple-choice exam practice site for the BDIGSEC bachelor at NTNU. ' +
+  const HOW = 'This file is a student\'s practice log from the BDIGSEC exam drill, an exam practice site for the BDIGSEC bachelor at NTNU (multiple-choice and ordering questions; written tasks are not logged). ' +
     'Per subject: "summary" has totals (accuracy in %, "questionsMastered" = questions whose latest answer was right); "topics" has answers, right and wrong per exam topic, ' +
     'where tier "hot" means very likely on the exam and "likely" means likely; "wrongAnswers" lists questions the student got wrong, with the options they picked, the correct option, ' +
-    'the course source and the explanation; "suggestions" is what the site recommends next; "recentRounds" is accuracy per round over time. ' +
+    'the course source and the explanation (for an ordering question, picked and correct are step sequences joined with →); "suggestions" is what the site recommends next; "recentRounds" is accuracy per round over time. ' +
     'If you are an AI assistant helping this student: find the misconceptions behind the wrong answers, explain those concepts, give a prioritised study plan ' +
     '(weak topics with tier hot first), point to the cited sources, and write new multiple-choice practice questions on the weakest topics. ' +
     '"rounds" is the raw log the site uses to import this file again; you can ignore it.';
@@ -263,11 +267,12 @@
     const str = v => typeof v === 'string' ? v.slice(0, 80) : null;
     const num = v => Number.isFinite(v) ? v : null;
     const events = r.events.filter(e => e && typeof e.q === 'string').slice(0, 500).map(e => ({
-      q: e.q.slice(0, 64), t: str(e.t), k: str(e.k), c: Number.isInteger(e.c) ? e.c : null,
+      q: e.q.slice(0, 64), t: str(e.t), k: str(e.k),
+      c: Number.isInteger(e.c) ? e.c : Array.isArray(e.c) && e.c.length ? e.c.slice(0, 20).map(x => Number.isInteger(x) ? x : null) : null,
       a: Array.isArray(e.a) ? e.a.filter(Number.isInteger) : Number.isInteger(e.a) ? e.a : null,
       ok: e.ok ? 1 : 0, ms: num(e.ms), at: str(e.at) }));
     const done = events.filter(answered);
-    return { v: 1, id: r.id, set: str(r.set) || '', mode: r.mode === 'exam' ? 'exam' : 'practice', filter: str(r.filter),
+    return { v: 2, id: r.id, set: str(r.set) || '', mode: r.mode === 'exam' ? 'exam' : 'practice', filter: str(r.filter),
       n: num(r.n) || events.length, answered: done.length, correct: done.filter(e => e.ok).length,
       startedAt: str(r.startedAt), updatedAt: str(r.updatedAt), finishedAt: str(r.finishedAt), events };
   }

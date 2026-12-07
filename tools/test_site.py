@@ -16,6 +16,8 @@ import threading
 
 from playwright.sync_api import sync_playwright
 
+CARD = "#card .opt, #card .ord, #card .wbox, #card .empty"
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
 IGNORE = ("ERR_NAME_NOT_RESOLVED", "ERR_INTERNET_DISCONNECTED", "net::ERR")
@@ -71,8 +73,18 @@ def main():
 
         for s in [s for s in reg["subjects"] if s["file"]]:
             data = json.load(open(os.path.join(ROOT, s["file"]), encoding="utf-8"))
-            page.goto(base + "quiz.html?s=" + s["slug"]); page.wait_for_selector("#card .opt")
+            page.goto(base + "quiz.html?s=" + s["slug"]); page.wait_for_selector(CARD)
             shot(page, f"03-{s['slug']}-quiz")
+            fmts = page.locator("[data-fmt]").evaluate_all("els => els.map(e => e.dataset.fmt)") if page.locator("#grp-fmt").is_visible() else []
+            for f in [f for f in fmts if f != "choice"]:          # one screenshot per extra question type
+                for chip in page.locator("[data-fmt]").all():
+                    if (chip.get_attribute("aria-pressed") == "true") != (chip.get_attribute("data-fmt") == f):
+                        chip.click()
+                page.click("#start"); page.wait_for_selector(CARD)
+                shot(page, f"03-{s['slug']}-{f}")
+            for chip in page.locator("[data-fmt]").all():            # back to every type for the rounds below
+                if chip.get_attribute("aria-pressed") != "true":
+                    chip.click()
             for st in data["sets"]:
                 for mode in ("practice", "exam"):
                     if page.locator(f'[data-set="{st["key"]}"]').is_visible():   # hidden when the subject has one set
@@ -93,7 +105,7 @@ def main():
             shot(page, f"05-{s['slug']}-history")
             if any(t.get("years") for t in data["topics"]):
                 page.goto(base + f"quiz.html?s={s['slug']}#repeats"); page.wait_for_selector("#maptable tbody tr")
-                page.click(".drill >> nth=0"); page.wait_for_selector("#view-quiz:not([hidden]) #card .opt")
+                page.click(".drill >> nth=0"); page.wait_for_selector("#view-quiz:not([hidden]) #card")
 
         page.goto(base + "progress.html"); page.wait_for_selector(".pcard")
         shot(page, "06-progress")
@@ -107,6 +119,23 @@ def main():
             if sw > 390:
                 problems.append(f"{url}: scrollWidth {sw} > 390 at phone width")
         shot(pp, "07-phone-quiz")
+        for s in [s for s in reg["subjects"] if s["file"]]:       # ordering and written cards at phone width
+            pp.goto(base + "quiz.html?s=" + s["slug"]); pp.wait_for_selector(CARD)
+            if not pp.locator("#grp-fmt").is_visible():
+                continue
+            for f in ("order", "written"):
+                if not pp.locator(f'[data-fmt="{f}"]').count():
+                    continue
+                for chip in pp.locator("[data-fmt]").all():
+                    if (chip.get_attribute("aria-pressed") == "true") != (chip.get_attribute("data-fmt") == f):
+                        chip.click()
+                pp.click("#start"); pp.wait_for_selector(CARD)
+                if f == "order":
+                    pp.locator("#card .oitem").first.click(); pp.locator("#card .oslot").first.click()
+                sw = pp.evaluate("document.documentElement.scrollWidth")
+                if sw > 390:
+                    problems.append(f"{s['slug']} {f} card: scrollWidth {sw} > 390 at phone width")
+                shot(pp, f"08-phone-{s['slug']}-{f}")
         browser.close()
     srv.shutdown()
     for m in problems:

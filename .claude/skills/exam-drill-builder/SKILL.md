@@ -35,9 +35,12 @@ machine; never write a local path into the repo. Ignore `Bord13`, `Gruppe NN` an
 
    Take stock with `pdfinfo` and `pdftotext <f> - | wc -c` per PDF. No extractable text → render
    the pages and read them as images.
-3. Check the exam *format*. Only multiple-choice (or questions that convert cleanly to MC without
-   changing what is asked) become `official`. Essay/calculation exams give topics and frequencies,
-   not questions; convert them to `practice` questions you write and cite.
+3. Check the exam *format*. Multiple-choice, true/false and matching tasks become `choice`
+   questions. Ordering (drag-and-drop) tasks become `format: "order"`. Written tasks become
+   `format: "written"` with the task text verbatim, any case or code, `points`, and a `guide`
+   paraphrasing the sensor guide / solution (CLAUDE.md → Question formats). Don't turn written
+   tasks into multiple choice: Claude-written distractors make the correct option the longest one
+   (39 of 40 in the first Infrastruktur som kode conversion), so the question tests nothing.
 4. Tell the owner what you found and the planned sets before building. Ask for missing exports
    rather than guessing answers.
 
@@ -94,6 +97,9 @@ Unconfirmed questions stay out — they still count towards topic frequency.
 | `predicted` | a mock of the next exam; `defaultMode: "exam"`, `highlight: true` | `repeat` (+`ref`), `variant`, `new` |
 | `practice` | subject without (MC) exam history; `years: []`, tiers empty | `practice` |
 
+Any set can mix formats; ordering and written tasks from an exam go in the same set and group as
+that exam's multiple-choice questions, so year chips and topic drills include them.
+
 A subject without exam history gets one `practice` set with `filters: true` and `groups: []`.
 `examSize` ≈ the real exam's question count (default 25, never more than the set size).
 
@@ -103,7 +109,8 @@ A subject without exam history gets one `practice` set with `filters: true` and 
 - `why`: 1–3 sentences on why the answer is right **and** why the tempting distractors are wrong.
   Paraphrase; never paste long passages. Mark anything not stated in the source as **[Inference]**.
 - 4 options, one unambiguous answer, distractors from the same course (real terms that are wrong
-  here), similar length, no "all of the above" unless the course does it. Shuffle the answer
+  here), similar length – check that the correct option is not usually the longest – and no
+  "all of the above" unless the course does it. Shuffle the answer
   position — check the final distribution is roughly even across A–D.
 - Write questions in the language of the real exam (English or Norwegian); keep consistent within a set.
 - Predicted set: mirror the latest exam's mix of repeats / new-on-a-known-topic / brand-new, and
