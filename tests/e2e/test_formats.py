@@ -139,6 +139,17 @@ def test_written_draft_is_kept_and_copied_with_the_task(user, base_url, slug):
         assert user.locator("#wguidebox").is_visible()
     for c in q.get("code", []):
         assert c["text"].splitlines()[0] in text
+    # untick "Include the AI feedback prompt": only the answer is copied, and the choice is remembered
+    assert user.is_checked("#wprompt")
+    user.uncheck("#wprompt")
+    assert user.locator("#wcopy").inner_text() == "Copy my answer"
+    user.click("#wcopy")
+    assert user.input_value("#wdump") == "Modularity splits a system into self-contained parts."
+    user.reload()
+    user.wait_for_selector("#card .wbox")
+    assert not user.is_checked("#wprompt")
+    user.check("#wprompt")
+    assert user.locator("#wcopy").inner_text() == "Copy for AI feedback"
 
 
 @pytest.mark.parametrize("slug", WRITTEN)

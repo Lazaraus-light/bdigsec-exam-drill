@@ -125,8 +125,8 @@ function renderSetup() {
     : !set.filters ? `${set.label}: ${n} questions${S.shuffle ? ' in shuffled order' : ' in original order'}${S.mode === 'exam' && n > EXAM_N ? `; an exam round draws ${EXAM_N}` : ''}.`
     : `${n} question${n === 1 ? '' : 's'} match these settings` + (S.mode === 'exam' && n > EXAM_N ? `; an exam round draws ${EXAM_N} at random.` : `; this round will have ${take}.`);
   const nw = pool().filter(q => !graded(q)).length;
-  if (nw) $('poolinfo').textContent += ` ${nw} written task${nw === 1 ? ' is' : 's are'} not scored: write your answer and copy it for AI feedback.`;
-  store.set('settings', { set: S.set, src: S.src, focus: S.focus, mode: S.mode, shuffle: S.shuffle, fmt: S.fmt });
+  if (nw) $('poolinfo').textContent += ` ${nw} written task${nw === 1 ? ' is' : 's are'} not scored.`;
+  store.set('settings', { set: S.set, src: S.src, focus: S.focus, mode: S.mode, shuffle: S.shuffle, fmt: S.fmt, wprompt: S.wprompt });
 }
 
 function newRound(ids, mode, label) {
@@ -236,7 +236,8 @@ function writtenHTML(q, id) {
   return `${code}<label class="wlab" for="wbox">Your answer${q.points ? ` · ${q.points} points` : ''}</label>
     <textarea class="wbox" id="wbox" data-wq="${esc(id)}" rows="12" placeholder="Write your answer as you would on the exam.">${esc(draft)}</textarea>
     <div class="wbar"><span class="wcount" id="wcount">${words(draft)} words · saved in this browser</span>
-      <button class="btn pri" id="wcopy">Copy for AI feedback</button>${guide ? '<button class="btn" id="wguide" aria-expanded="false">Show what the grader looks for</button>' : ''}</div>
+      <label class="wopt"><input type="checkbox" id="wprompt" ${S.wprompt === false ? '' : 'checked'}> Include the AI feedback prompt</label>
+      <button class="btn pri" id="wcopy">${S.wprompt === false ? 'Copy my answer' : 'Copy for AI feedback'}</button>${guide ? '<button class="btn" id="wguide" aria-expanded="false">Show what the grader looks for</button>' : ''}</div>
     <p class="copied" id="wnote"></p>${guide}<textarea class="dump" id="wdump" readonly aria-label="Text to copy"></textarea>`;
 }
 function caseHTML(q) {
@@ -550,10 +551,11 @@ document.addEventListener('click', e => {
     case 'resetorder': { const { id, slots } = orderSlots(); if (slots && !orderLocked(id)) { slots.fill(null); R.sel = null; orderChanged(id); } break; }
     case 'wguide': { const box = $('wguidebox'), open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide what the grader looks for' : 'Show what the grader looks for'; break; }
     case 'wcopy': {
-      const q = byId[R.ids[R.idx]], txt = feedbackPrompt(q, $('wbox').value), dump = $('wdump'), note = $('wnote');
+      const q = byId[R.ids[R.idx]], full = S.wprompt !== false, dump = $('wdump'), note = $('wnote');
+      const txt = full ? feedbackPrompt(q, $('wbox').value) : $('wbox').value;
       dump.value = txt; dump.classList.add('show');
       const manual = () => { dump.select(); note.textContent = 'Select the text below and copy it.'; };
-      try { navigator.clipboard.writeText(txt).then(() => { note.textContent = 'Copied: the task, the grading points and your answer. Paste it into a chat with an AI assistant.'; }, manual); } catch (err) { manual(); }
+      try { navigator.clipboard.writeText(txt).then(() => { note.textContent = full ? 'Copied: the task, the grading points and your answer. Paste it into a chat with an AI assistant.' : 'Copied your answer.'; }, manual); } catch (err) { manual(); }
       break;
     }
     case 'again': start(); $('card').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
@@ -583,6 +585,12 @@ document.addEventListener('keydown', e => {
   if (k in map && R.ids.length && fmtOf(byId[R.ids[R.idx]]) === 'choice') { const p = R.perm[R.ids[R.idx]]; if (map[k] < p.length) { answer(p[map[k]]); e.preventDefault(); } }
   else if (e.key === 'ArrowRight' || e.key === 'Enter') { if (e.target.closest('button') && e.key === 'Enter') return; next(); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { go(R.idx - 1); e.preventDefault(); }
+});
+document.addEventListener('change', e => {
+  if (!e.target.matches || !e.target.matches('#wprompt')) return;
+  S.wprompt = e.target.checked;
+  store.set('settings', Object.assign(store.get('settings', {}), { wprompt: S.wprompt }));
+  $('wcopy').textContent = S.wprompt ? 'Copy for AI feedback' : 'Copy my answer';
 });
 document.addEventListener('input', e => {
   const t = e.target; if (!t.matches || !t.matches('#wbox')) return;
