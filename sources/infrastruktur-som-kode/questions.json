@@ -1793,10 +1793,10 @@
   "kind": "new",
   "question": "Hva betyr shift left slik kapittel 21 bruker begrepet, og hvorfor lønner det seg?",
   "options": [
-   "At regler for sikkerhet, etterlevelse og kvalitet sjekkes så tidlig som mulig i flyten, fordi et brudd er billigst å rette før andre endringer bygger på det",
-   "At driftsteamet tar over ansvaret for koden etter at den er rullet ut",
-   "At utrullingen starter i prod og flyttes mot dev, så de viktigste miljøene oppdateres først",
-   "At kontrollene flyttes fra pipelinen til et eget sikkerhetsteam som går gjennom hver endring før lansering"
+   "At regler for sikkerhet og etterlevelse sjekkes tidligst mulig i flyten, mens et brudd fortsatt er billig å rette",
+   "At ansvaret for koden flyttes fra utviklerne til driftsteamet når endringen er rullet ut, slik at prod er i trygge hender",
+   "At utrullingen starter i prod og går bakover mot dev, slik at de viktigste miljøene alltid får rettelsene først",
+   "At kontrollene flyttes ut av pipelinen og over til et eget sikkerhetsteam som går gjennom hver endring før lansering"
   ],
   "answer": 0,
   "source": "Modul 10, side 2 «Tør du merge?» (kap. 21)",
@@ -2148,10 +2148,10 @@
   "kind": "new",
   "question": "En pull request legger til en NSG-regel som åpner port 22 fra *. Checkov er slått av. En Azure Policy med deny er tildelt over subscriptionen. Hva skjer?",
   "options": [
-   "Planen i PR-en blir rød med RequestDisallowedByPolicy, så PR-en kan ikke merges",
-   "terraform validate feiler fordi regelen bryter policyen",
-   "Både plan og apply går gjennom, men regelen slettes av Azure ved neste evaluering",
-   "Planen er grønn og PR-en kan merges, men apply etter merge feiler med RequestDisallowedByPolicy"
+   "Planen i PR-en blir rød med RequestDisallowedByPolicy, fordi plan sjekker forespørselen mot policyen, så PR-en kan ikke merges",
+   "terraform validate feiler i porten, fordi validate sjekker konfigurasjonen mot Azure Policy før planen lages",
+   "Både plan og apply går gjennom, men Azure sletter regelen ved neste policyevaluering, innen et døgn",
+   "Planen er grønn, men apply etter merge feiler med RequestDisallowedByPolicy"
   ],
   "answer": 3,
   "source": "Modul 10, side 5 «Regler plattformen håndhever»",
@@ -2166,10 +2166,10 @@
   "kind": "new",
   "question": "Pipelinen bruker 40 minutter til prod. Teamet foreslår en egen akutt-workflow som ruller rett til prod uten test og godkjenning. Hva er kapittel 21 sitt råd?",
   "options": [
-   "Lag akutt-workflowen, men bare admin-er får starte den",
-   "Lag akutt-workflowen, men logg alle kjøringer",
-   "Gjør den vanlige prosessen rask nok til å brukes i en nødsituasjon; er den trygg nok da, er den god nok hver dag",
-   "Bruk portalen i nødstilfeller og importer endringen etterpå"
+   "Lag akutt-workflowen, men la bare admin-er starte den, slik at unntaket er forbeholdt dem som har mest erfaring",
+   "Lag akutt-workflowen, men logg hver kjøring og gå gjennom loggen i etterkant, slik at bruken kan revideres",
+   "Gjør den vanlige prosessen rask og trygg nok til at den også kan brukes i en nødsituasjon",
+   "La teamet gjøre endringen i portalen i nødstilfeller, og importer den til koden med en import-blokk etterpå"
   ],
   "answer": 2,
   "source": "Modul 10, side 2 «Tør du merge?» (kap. 21)",
@@ -2184,10 +2184,10 @@
   "kind": "variant",
   "question": "Modulen network er på network-v1.1.0. Du endrer navnet på NSG-en fra nsg- til nsgrp-. Variabler og outputer er de samme. Hva blir neste versjon?",
   "options": [
-   "network-v1.1.1, fordi grensesnittet er uendret",
-   "network-v2.0.0, fordi navnet ikke kan endres i Azure, så NSG-en rives og lages på nytt for alle som bruker modulen",
-   "network-v1.2.0, fordi det er ny funksjonalitet",
-   "network-v1.1.0, med taggen flyttet til den nye commiten"
+   "network-v1.1.1, fordi variabler og outputer er de samme, så endringen regnes som en retting",
+   "network-v2.0.0, fordi NSG-en må rives og lages på nytt hos alle som bruker modulen",
+   "network-v1.2.0, fordi et nytt navneprefiks er ny funksjonalitet som ikke knekker grensesnittet",
+   "network-v1.1.0, med taggen flyttet til den nye commiten, siden ingen har tatt den nye koden i bruk ennå"
   ],
   "answer": 1,
   "source": "Modul 9, side 4 «Gi modulen en versjon»",
@@ -2206,10 +2206,10 @@
   "kind": "variant",
   "question": "Prod er nede etter en utrulling. Hva gjør du først, og hva gjør du etterpå?",
   "options": [
-   "Først rull ut SHA-en fra før den gale commiten til prod med CD prod; etterpå git revert av den gale commiten, så main igjen stemmer med prod",
-   "Først git reset og git push --force på main, så kjører CD av seg selv",
-   "Først git revert og vent til endringen har gått gjennom dev og test; prod rulles ikke ut før det",
-   "Først retter du feilen i portalen; etterpå importerer du endringen til state"
+   "Rull ut SHA-en fra før feilen til prod med CD prod, og kjør git revert av den gale commiten etterpå",
+   "Kjør git reset og git push --force på main, slik at CD-workflowen ruller ut forrige versjon automatisk",
+   "Kjør git revert, og vent til revert-commiten har gått gjennom dev og test før prod rulles tilbake",
+   "Rett feilen direkte i portalen først, og importer endringen til state med en import-blokk etterpå"
   ],
   "answer": 0,
   "source": "Modul 8, side 5 «Tilbake til forrige versjon»",
@@ -2246,10 +2246,10 @@
   "kind": "new",
   "question": "En KI-agent i editoren din kjører terraform apply fra terminalen din. Hvem står i Azure Activity log som den som gjorde endringen?",
   "options": [
-   "Agenten, med eget navn",
-   "Du, fordi agenten brukte innloggingen din",
-   "Service principalen til pipelinen",
-   "Ingen, fordi agenter ikke logges"
+   "Agenten, med sitt eget navn og en merknad om at den er en KI",
+   "Du, fordi agenten brukte din innlogging",
+   "Service principalen til pipelinen, fordi agenten kjører via den",
+   "Ingen, fordi endringer fra en terminal ikke havner i Activity log"
   ],
   "answer": 1,
   "source": "Modul 10, side 6 «Agenten i pipelinen»",
@@ -2264,10 +2264,10 @@
   "kind": "variant",
   "question": "En medstudent legger CKV_AZURE_10 (åpen SSH) i skip-check i .checkov.yaml «fordi den maset». Hva er problemet?",
   "options": [
-   "Ingenting: skip-check gjelder bare filene som er endret i PR-en",
-   "Checkov slutter å kjøre for hele repoet",
-   "Sjekken er slått av for all kode i repoet, også kode som skrives senere; et unntak bør gjelde én ressurs med #checkov:skip=ID:begrunnelse",
-   "Sjekken flyttes til TFLint"
+   "Ingenting: skip-check i .checkov.yaml gjelder bare filene som er endret i den aktuelle PR-en",
+   "Checkov slutter å kjøre for hele repoet, så også sjekkene for lagring og nøkler forsvinner",
+   "Sjekken er slått av for all kode, også kode som skrives senere",
+   "Sjekken flyttes til TFLint, som kjører den som en stilregel i stedet for en sikkerhetsregel"
   ],
   "answer": 2,
   "source": "Modul 7, side 5 «Checkov: regler for hva koden får lage»",
