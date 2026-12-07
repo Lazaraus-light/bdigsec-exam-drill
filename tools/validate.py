@@ -16,6 +16,7 @@ SET_KINDS = {"official", "kahoot", "older", "predicted", "practice"}
 Q_KINDS = {"official", "kahoot", "older", "practice", "repeat", "variant", "new"}
 TIERS = {"hot", "likely", ""}
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+STEP = re.compile(r"(?:^|[\s.?:;])([A-H]) = ")   # "A = ..." steps in an ordering question
 
 errors, warnings = [], []
 
@@ -124,6 +125,11 @@ def check_subject(entry):
             or (isinstance(a, list) and a and all(isinstance(i, int) and 0 <= i < len(opts) for i in a) and len(set(a)) == len(a))
         ):
             err(w, f"answer {a!r} must be an option index or a non-empty list of indices")
+        elif isinstance(a, int):
+            steps = STEP.findall(q["question"])
+            if len(steps) >= 3 and steps != sorted(steps) and steps == re.findall(r"\b[A-H]\b", opts[a]):
+                err(w, f"steps are listed in the answer's order ({', '.join(steps)}), which gives the answer away; "
+                       "list them A, B, C … one per line")
         kind = q.get("kind") or s["kind"]
         if kind not in Q_KINDS:
             err(w, f"kind {kind!r} must be one of {sorted(Q_KINDS)}")

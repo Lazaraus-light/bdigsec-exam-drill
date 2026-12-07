@@ -51,7 +51,7 @@ button:focus-visible,.opt:focus-visible{outline:3px solid var(--sky);outline-off
 .b-l13{border-color:var(--sky);color:var(--sky)}
 .cardbody{padding:20px}
 .topic{font-size:14px;color:var(--muted);margin:0 0 6px}
-.qtext{font-size:clamp(19px,2.2vw,23px);line-height:1.35;margin:0 0 18px;font-weight:600}
+.qtext{font-size:clamp(19px,2.2vw,23px);line-height:1.35;margin:0 0 18px;font-weight:600;white-space:pre-line}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:16px;cursor:pointer;min-height:52px}
 .opt:hover:not([disabled]){border-color:var(--sky)}

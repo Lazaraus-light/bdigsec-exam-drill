@@ -503,7 +503,7 @@
    "set": "bank",
    "group": "PE",
    "topic": "flow",
-   "question": "En utvikler legger til et nytt subnett på en gren, og endringen skal helt fram til prod. Hva er riktig rekkefølge? D = valider.sh lokalt, F = porten på PR-en kjører fmt/validate/TFLint/Checkov/plan mot dev, C = kollega leser planen og godkjenner PR-en, B = merge til main, G = CD ruller merge-commiten ut i dev og så samme SHA i test, A = prod-jobben kjører plan -out=tfplan, E = godkjenner på prod godkjenner og jobben kjører apply tfplan.",
+   "question": "En utvikler legger til et nytt subnett på en gren, og endringen skal helt fram til prod. Hva er riktig rekkefølge?\n\nA = prod-jobben kjører plan -out=tfplan\nB = merge til main\nC = kollega leser planen og godkjenner PR-en\nD = valider.sh lokalt\nE = godkjenner på prod godkjenner og jobben kjører apply tfplan\nF = porten på PR-en kjører fmt/validate/TFLint/Checkov/plan mot dev\nG = CD ruller merge-commiten ut i dev og så samme SHA i test",
    "options": [
     "F, D, C, B, A, G, E",
     "D, F, C, B, G, E, A",
@@ -539,7 +539,7 @@
    "set": "bank",
    "group": "PE",
    "topic": "refactor",
-   "question": "Et vnet skal flyttes fra stacken network til shared-network i alle miljøer uten at noe rives. Hva er riktig rekkefølge? C = øyeblikksbilde av ressurs-ID og createdTime, F = PR med removed-blokk (destroy = false) i network, G = les planen: 0 to destroy, B = merge og promoter første PR til prod, D = PR med import-blokker i shared-network, A = les planen: bare import, E = merge og promoter, nytt øyeblikksbilde og sammenlign.",
+   "question": "Et vnet skal flyttes fra stacken network til shared-network i alle miljøer uten at noe rives. Hva er riktig rekkefølge?\n\nA = les planen: bare import\nB = merge og promoter første PR til prod\nC = øyeblikksbilde av ressurs-ID og createdTime\nD = PR med import-blokker i shared-network\nE = merge og promoter, nytt øyeblikksbilde og sammenlign\nF = PR med removed-blokk (destroy = false) i network\nG = les planen: 0 to destroy",
    "options": [
     "C, F, G, B, D, A, E",
     "C, F, D, G, A, B, E",
