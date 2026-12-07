@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Open the exam drill
     url: https://lazaraus-light.github.io/bdigsec-exam-drill/
-    about: The live site. Use the History tab's "Copy summary for Claude" for study help, not an issue.
+    about: The live site. Use the Progress tab's "Copy summary for Claude" for study help, not an issue.
   - name: How to contribute
     url: https://github.com/Lazaraus-light/bdigsec-exam-drill/blob/main/COLLABORATORS.md
     about: Workflow, rules and how to get write access.
