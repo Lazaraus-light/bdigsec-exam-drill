@@ -18,6 +18,8 @@ TIERS = {"hot", "likely", ""}
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 STEP = re.compile(r"(?:^|[\s.?:;])([A-H]) = ")   # "A = ..." steps in an ordering question
 
+FORMATS = {"choice", "order", "written"}
+
 errors, warnings = [], []
 
 
@@ -27,6 +29,27 @@ def err(where, msg):
 
 def warn(where, msg):
     warnings.append(f"{where}: {msg}")
+
+
+def check_written(w, q):
+    """A written task: free text, no options or answer. Optional points, case text, code files and a grading guide."""
+    if "options" in q or "answer" in q:
+        err(w, "written questions have no options or answer")
+    pts = q.get("points")
+    if pts is not None and (isinstance(pts, bool) or not isinstance(pts, (int, float)) or pts <= 0):
+        err(w, "points must be a positive number")
+    if "context" in q and not (isinstance(q["context"], str) and q["context"].strip()):
+        err(w, "context must be non-empty text")
+    code = q.get("code", [])
+    if not isinstance(code, list) or not all(isinstance(c, dict) and isinstance(c.get("name"), str) and isinstance(c.get("text"), str) and c["text"].strip() for c in code):
+        err(w, "code must be a list of {name, text}")
+    guide = q.get("guide", [])
+    if not isinstance(guide, list) or not all(isinstance(g, str) and g.strip() for g in guide):
+        err(w, "guide must be a list of non-empty strings")
+    if guide and not q.get("source"):
+        err(w, "a grading guide needs a source")
+    if not guide:
+        warn(w, "written task has no grading guide (feedback prompts will rely on the textbook)")
 
 
 def load(path):
@@ -113,23 +136,32 @@ def check_subject(entry):
             err(w, f"unknown topic {q.get('topic')!r}")
         if not str(q.get("question", "")).strip():
             err(w, "empty question text")
-        opts = q.get("options")
-        if not isinstance(opts, list) or not 2 <= len(opts) <= 6 or not all(isinstance(o, str) and o.strip() for o in opts):
-            err(w, "options must be 2–6 non-empty strings")
+        fmt = q.get("format", "choice")
+        if fmt not in FORMATS:
+            err(w, f"format {fmt!r} must be one of {sorted(FORMATS)}")
             continue
-        if len({o.strip().lower() for o in opts}) != len(opts):
-            err(w, "duplicate options")
-        a = q.get("answer")
-        if isinstance(a, bool) or not (
-            (isinstance(a, int) and 0 <= a < len(opts))
-            or (isinstance(a, list) and a and all(isinstance(i, int) and 0 <= i < len(opts) for i in a) and len(set(a)) == len(a))
-        ):
-            err(w, f"answer {a!r} must be an option index or a non-empty list of indices")
-        elif isinstance(a, int):
-            steps = STEP.findall(q["question"])
-            if len(steps) >= 3 and steps != sorted(steps) and steps == re.findall(r"\b[A-H]\b", opts[a]):
-                err(w, f"steps are listed in the answer's order ({', '.join(steps)}), which gives the answer away; "
-                       "list them A, B, C … one per line")
+        if fmt == "written":
+            check_written(w, q)
+        else:
+            opts = q.get("options")
+            most = 12 if fmt == "order" else 6
+            if not isinstance(opts, list) or not 2 <= len(opts) <= most or not all(isinstance(o, str) and o.strip() for o in opts):
+                err(w, f"options must be 2–{most} non-empty strings")
+                continue
+            if len({o.strip().lower() for o in opts}) != len(opts):
+                err(w, "duplicate options")
+            a = q.get("answer")
+            idx = lambda i: isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(opts)
+            if fmt == "order":
+                if not (isinstance(a, list) and len(a) >= 2 and all(idx(i) for i in a) and len(set(a)) == len(a)):
+                    err(w, f"answer {a!r} must list at least 2 different step indices, slot by slot")
+            elif isinstance(a, bool) or not (idx(a) or (isinstance(a, list) and a and all(idx(i) for i in a) and len(set(a)) == len(a))):
+                err(w, f"answer {a!r} must be an option index or a non-empty list of indices")
+            elif isinstance(a, int):
+                steps = STEP.findall(q["question"])
+                if len(steps) >= 3 and steps != sorted(steps) and steps == re.findall(r"\b[A-H]\b", opts[a]):
+                    err(w, f"steps are listed in the answer's order ({', '.join(steps)}), which gives the answer away; "
+                           "list them A, B, C … one per line")
         kind = q.get("kind") or s["kind"]
         if kind not in Q_KINDS:
             err(w, f"kind {kind!r} must be one of {sorted(Q_KINDS)}")

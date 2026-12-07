@@ -1,7 +1,7 @@
 """History tab (logged answers per user + subject) and the repeat map."""
 import pytest
 
-from helpers import BANKS, bank, finish_round, open_quiz, round_size, rounds_logged, start_round
+from helpers import CARD, QUIZ_CARD, BANKS, bank, finish_round, open_quiz, round_size, rounds_logged, start_round
 
 SLUGS = [s["slug"] for s in BANKS]
 
@@ -38,7 +38,7 @@ def test_unfinished_round_is_kept(user, base_url, slug):
     open_quiz(user, base_url, slug)
     user.keyboard.press("1")
     user.reload()
-    user.wait_for_selector("#card .opt")
+    user.wait_for_selector(CARD)
     user.click("#tab-history")
     user.wait_for_selector("#hrounds .trow")
     assert "(unfinished)" in user.locator("#hrounds").inner_text()
@@ -66,7 +66,7 @@ def test_drill_weakest_topics(user, base_url, slug):
         user.keyboard.press("ArrowRight")
     user.click("#tab-history")
     user.click("#drillweak")
-    user.wait_for_selector("#view-quiz:not([hidden]) #card .opt")
+    user.wait_for_selector(QUIZ_CARD)
     assert user.locator("#poolinfo").inner_text().startswith("Drilling your weakest topics")
 
 
@@ -87,7 +87,7 @@ def test_repeat_map(user, base_url, slug):
     bank_key = next((s for s in data["sets"] if s.get("filters")), data["sets"][0])["key"]
     t = next(t for t in mapped if any(q["topic"] == t["key"] and q["set"] == bank_key for q in data["questions"]))
     user.click(f'.drill[data-topic="{t["key"]}"]')
-    user.wait_for_selector("#view-quiz:not([hidden]) #card .opt")
+    user.wait_for_selector(QUIZ_CARD)
     expected = sum(1 for q in data["questions"] if q["set"] == bank_key and q["topic"] == t["key"])
     assert round_size(user) == expected
     assert user.locator("#card .topic").inner_text() == t["label"]

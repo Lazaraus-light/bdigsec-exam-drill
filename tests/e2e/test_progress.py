@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from helpers import (BANKS, NAME, PIN, answer_current, bank, choose, correct_texts, finish_round, login, open_quiz,
+from helpers import (CARD, QUIZ_CARD, BANKS, NAME, PIN, answer_current, bank, choose, correct_texts, finish_round, login, open_quiz,
                      round_size, rounds_logged, start_round, wait_home)
 
 SLUG = BANKS[0]["slug"]
@@ -50,7 +50,7 @@ def test_fresh_subject_suggests_where_to_start(user, base_url):
     cards = user.locator("#hsugg .sg")
     assert cards.count() == 1 and cards.get_attribute("data-type") == "start"
     cards.locator("button").click()
-    user.wait_for_selector("#view-quiz:not([hidden]) #card .opt")
+    user.wait_for_selector(QUIZ_CARD)
     assert user.get_attribute(f'[data-set="{MAIN["key"]}"]', "aria-pressed") == "true"
     if any(t.get("tier") for t in DATA["topics"]):
         assert user.get_attribute('[data-focus="hot"]', "aria-pressed") == "true"
@@ -85,7 +85,7 @@ def test_repeated_misses_become_a_suggestion(user, base_url):
         user.click("#shuf")                      # original order: the same question comes first each round
     for _ in range(2):
         user.click("#start")
-        user.wait_for_selector("#card .opt")
+        user.wait_for_selector(CARD)
         answer_current(user, DATA, correct=False)
     go_progress(user)
     card = user.locator('#hsugg .sg[data-type="missed"]')
@@ -93,7 +93,7 @@ def test_repeated_misses_become_a_suggestion(user, base_url):
     assert "Retry the 1 question you keep missing" in card.inner_text()
     assert user.locator("#hsugg .sg").first.get_attribute("data-type") == "missed", "repeated misses come first"
     card.locator("button").click()
-    user.wait_for_selector("#view-quiz:not([hidden]) #card .opt")
+    user.wait_for_selector(QUIZ_CARD)
     assert round_size(user) == 1
     assert "keep missing" in user.locator("#poolinfo").inner_text()
 
@@ -105,7 +105,7 @@ def test_weak_topic_suggestion_drills_that_topic(user, base_url):
         pytest.skip("no repeat map to start a topic drill from")
     open_quiz(user, base_url, SLUG, "#repeats")
     user.click(f'.drill[data-topic="{topic["key"]}"]')
-    user.wait_for_selector("#view-quiz:not([hidden]) #card .opt")
+    user.wait_for_selector(QUIZ_CARD)
     for _ in range(3):
         answer_current(user, DATA, correct=False)
         user.click("#next")
@@ -115,7 +115,7 @@ def test_weak_topic_suggestion_drills_that_topic(user, base_url):
     assert "0 of 3 right" in card.inner_text()
     assert "Read:" in card.inner_text()
     card.locator("button").click()
-    user.wait_for_selector("#view-quiz:not([hidden]) #card .opt")
+    user.wait_for_selector(QUIZ_CARD)
     assert user.locator("#poolinfo").inner_text().startswith(f"Topic: {topic['label']}")
 
 
@@ -150,7 +150,7 @@ def test_download_subject_json(user, base_url, tmp_path):
     go_progress(user)
     path, doc = download(user, "#dljson", tmp_path)
     assert path.name.startswith("bdigsec-progress-") and path.suffix == ".json"
-    assert doc["format"] == FMT and doc["version"] == 1
+    assert doc["format"] == FMT and doc["version"] == 2
     assert doc["user"] == {"name": NAME}
     assert "AI assistant" in doc["howToUse"]
     raw = json.dumps(doc).lower()

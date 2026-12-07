@@ -112,9 +112,22 @@ unless the owner asks in this session.
     "answer": 1,                        // or [0, 2] for several correct options
     "kind": "official",                 // official|kahoot|older|practice|repeat|variant|new
     "why"?, "source"?, "twin"?: "note", "twins"?: ["H24-1"], "ref"?: "id it repeats",
-    "seen"?, "conf"?: "kahoot"|"official"|"slide", "year"?, "badge"? }],
+    "seen"?, "conf"?: "kahoot"|"official"|"slide", "year"?, "badge"?,
+    "format"?: "choice" | "order" | "written" }],                // default "choice"
   "retired": [ ...replaced questions, same shape, "retired": true ] }
 ```
+Question formats (the Quiz tab shows a "Question type" chip per format the subject has):
+- `choice` (default): `options` + `answer` as above.
+- `order`: drag-and-drop ordering like Inspera. `options` are the steps (2–12, shown shuffled);
+  `answer` lists step indices slot by slot, so its length is the number of slots. Steps not in
+  `answer` are distractors. Scored as correct only when every slot is right; feedback shows the
+  number of steps in place and the correct step for each wrong slot.
+- `written`: free text, **not scored and never logged**. No `options`/`answer`. Optional `points`,
+  `context` (case text; blank lines split paragraphs), `code: [{name, text}]`, and `guide`: a
+  paraphrased list of what the official grading guide looks for (needs `source`). The student's
+  draft is kept per question in localStorage; "Copy for AI feedback" copies the task, case, code,
+  guide and their answer as one prompt. Written tasks don't count towards mastery.
+
 Tiers: `hot` (very likely) = topic in all recent exams, or in ≥5 exams with ≥2 recent.
 `likely` = in ≥3 exams, or in 2 of the recent ones. A subject with no exam history can use one
 `practice` set, `years: []` and empty tiers — the engine hides what it has no data for.
@@ -129,10 +142,12 @@ slipping topics (last 5 answers ≥25 points below the topic average) → hot/li
 practised yet → low coverage (<50% seen) → exam mode. "Read" lists the `source` fields of that
 topic's questions (missed ones first), so better `source` fields give better reading advice.
 
-The JSON export (`format: "bdigsec-exam-drill/analytics"`, `version: 1`) is for re-upload *and*
+The JSON export (`format: "bdigsec-exam-drill/analytics"`, `version: 2`; version 1 files still import) is for re-upload *and*
 for an AI assistant: `howToUse` explains the fields; each subject has `summary`, `topics`,
-`suggestions`, `wrongAnswers` (question, options, picked, correct, source, why), `recentRounds`
-and the raw `rounds` used for import. It never contains the PIN hash or salt. Upload merges rounds
+`suggestions`, `wrongAnswers` (question, options, picked, correct, source, why; for an ordering
+question picked and correct are step sequences joined with →), `recentRounds`
+and the raw `rounds` used for import. In round v2 an event's `c` is the chosen option index, or for
+an ordering question the list of step indices per slot (`null` = empty slot). It never contains the PIN hash or salt. Upload merges rounds
 by id into the logged-in profile (newer `updatedAt` wins, 300 rounds per subject at most) and
 sanitises every field. If you change the round or export shape, bump `version`, keep importing
 older versions, and update `tests/e2e/test_progress.py`.
