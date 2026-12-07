@@ -4,16 +4,19 @@
   "slug": "infrastruktur-som-kode",
   "name": "Infrastruktur som kode",
   "code": "DCST3005",
-  "intro": "98 spørsmål fra prøveeksamenen og de tre siste eksamenssettene (høst 2024, utsatt eksamen juni 2025 og desember 2025). Prøveeksamenen har faglærers fasit. Eksamenssettene har ingen fasit, så svarene på flervalg og sant/usant er satt og forklart av Claude og merket «Ingen offisiell fasit». Skriveoppgavene, rekkefølgeoppgavene og kodeanalysene er gjort om til flervalg.",
+  "intro": "125 oppgaver fra prøveeksamenen, eksamenene 2024–2025 og en spådd eksamen for 2026.",
   "mapTitle": "State, versjoner, sikkerhet og CI/CD går igjen i alle settene",
   "mapNote": "Svært sannsynlig betyr at temaet kom både høsten 2024 og i 2025 (juni eller desember). Prøveeksamenen teller ikke med i årene. Flervalgsdelen fra høsten 2024 ble gitt ordrett på nytt på den utsatte eksamenen i juni 2025, så den ligger bare inne én gang.",
-  "examSize": 20,
+  "examSize": 25,
   "kindLabels": {
-   "official": "Prøveeksamen, faglærers fasit",
+   "official": "Faglærers fasit",
    "older": "Eksamen, svar satt av Claude",
-   "practice": "Skriveoppgave som flervalg"
+   "practice": "Skriveoppgave som flervalg",
+   "repeat": "Spådd: tidligere spørsmål, gjentatt",
+   "variant": "Spådd: nytt spørsmål, kjent tema",
+   "new": "Spådd: stoff som ikke er eksaminert"
   },
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "years": [
    2024,
    2025
@@ -52,6 +55,16 @@
      "year": 2025
     }
    ]
+  },
+  {
+   "key": "predicted",
+   "label": "Spådd eksamen 2026",
+   "short": "Spådd 2026",
+   "kind": "predicted",
+   "answerLabel": "Svaret",
+   "defaultMode": "exam",
+   "highlight": true,
+   "info": "En spådom, ikke den virkelige eksamenen. Fire spørsmål er gjentatt fra 2025; resten er skrevet av Claude fra 2026-modulene, med vekt på stoff som ikke er eksaminert ennå."
   }
  ],
  "topics": [
@@ -130,6 +143,13 @@
    ],
    "tier": "hot",
    "flag": false
+  },
+  {
+   "key": "governance",
+   "label": "Governance, Azure Policy og leverandørkjede",
+   "years": [],
+   "tier": "",
+   "flag": false
   }
  ],
  "questions": [
@@ -185,7 +205,12 @@
    "kind": "official",
    "why": "~> lar bare det siste oppgitte sifferet øke: >= 1.16.0, < 1.17.0.",
    "source": "Prøveeksamen, oppgave 8.3; fasit i Prøveeksamen – løsningsforslag",
-   "num": 3
+   "num": 3,
+   "twin": "Felle: samme operator som i 8.6 og prøveeksamen 8.3. Antall sifre bestemmer grensen: ~> 1.5.0 og ~> 1.16.0 stopper ved neste minor, ~> 3.50 stopper ved neste major.",
+   "twins": [
+    "H25-8.6",
+    "H25-8.7"
+   ]
   },
   {
    "id": "PE-8.4",
@@ -784,7 +809,11 @@
    "kind": "older",
    "why": "State maps the resources in your code to the real objects in the cloud, with their attributes and dependencies. (It is JSON; the option's 'or YAML' is the examiner's wording.) Spørsmålet kom ordrett igjen på den utsatte eksamenen i juni 2025.",
    "source": "Eksamen høst 2024 (IIKG3005), oppgave 1 (flervalg), spørsmål 1",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "badge": "Ingen offisiell fasit: svar satt av Claude",
+   "twin": "Samme spørsmål kom på norsk i desember 2025 (8.1), med fasit: JSON-fil som kobler virkelige ressurser med metadata og sammenhenger.",
+   "twins": [
+    "H25-8.1"
+   ]
   },
   {
    "id": "H24-2",
@@ -963,7 +992,7 @@
    "answer": 0,
    "kind": "practice",
    "why": "Lav kohesjon betyr at ulike ting er blandet sammen, så en endring i én del tvinger fram endring og testing av alt.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2; Sensorveiledning høst 2024, 1.1.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -981,7 +1010,7 @@
    "answer": 0,
    "kind": "practice",
    "why": "Tett kobling (f.eks. at én stack leser en annens state direkte eller hardkoder dens ID-er) gjør at endringer forplanter seg og må koordineres.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2; Sensorveiledning høst 2024, 1.1.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -999,7 +1028,7 @@
    "answer": 1,
    "kind": "practice",
    "why": "God modularitet kombinerer høy kohesjon i hver del med løs kobling mellom delene.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 2; Sensorveiledning høst 2024, 1.1.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1017,7 +1046,7 @@
    "answer": 2,
    "kind": "practice",
    "why": "Monorepo gir enkel oversikt og atomiske endringer, men felles bygg kan blokkere hverandre. Mange repoer gir uavhengighet, men mer koordinering.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 3",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 3; Sensorveiledning høst 2024, 1.2.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1035,7 +1064,7 @@
    "answer": 0,
    "kind": "practice",
    "why": "Pinnede modulversjoner gjør at en stack oppgraderer når den selv velger det, og byggene kan kjøres separat per komponent.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 3",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 3; Sensorveiledning høst 2024, 1.2.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1053,7 +1082,7 @@
    "answer": 1,
    "kind": "practice",
    "why": "Alt som har vært i et offentlig repo, må regnes som lekket. Samme gjelder admin_password og subscription_id i main.tf.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse)",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse); Sensorveiledning høst 2024, 1.3.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1071,7 +1100,7 @@
    "answer": 0,
    "kind": "practice",
    "why": "I tillegg mangler source_image_reference på VM-en, og 'root' er et reservert brukernavn i Azure.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse)",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse); Sensorveiledning høst 2024, 1.3.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1089,7 +1118,7 @@
    "answer": 3,
    "kind": "practice",
    "why": "Bruk azurerm_resource_group.rg.name og azurerm_virtual_network.vnet.name; da følger rekkefølgen av referansene. Navn og lokasjon bør også være variabler, ikke hardkodet.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse)",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 4 (kodeanalyse); Sensorveiledning høst 2024, 1.3.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1107,7 +1136,7 @@
    "answer": 1,
    "kind": "practice",
    "why": "Kopierte mapper glir fra hverandre over tid; felles kode med ulike verdier holder miljøene like i struktur.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD)",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD); Sensorveiledning høst 2024, 1.4.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1125,7 +1154,7 @@
    "answer": 0,
    "kind": "practice",
    "why": "Branch protection og CODEOWNERS sørger for at infrastrukturteamet ser over endringer i sine områder.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD)",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD); Sensorveiledning høst 2024, 1.4.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1143,7 +1172,7 @@
    "answer": 1,
    "kind": "practice",
    "why": "apply kjøres først etter merge, gjerne med godkjenning på et GitHub environment for prod.",
-   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD)",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 5 (CI/CD); Sensorveiledning høst 2024, 1.4.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1303,10 +1332,13 @@
     "En JSON-fil med en liste over alle attributter for ressurser definert i koden din"
    ],
    "answer": 2,
-   "kind": "older",
+   "kind": "official",
    "why": "State er bindingen mellom adressene i koden og de faktiske objektene, med metadata og avhengigheter. Det er ikke bare en liste over koden eller attributtene.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 1",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 1; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)",
+   "twin": "Samme spørsmål som høsten 2024, oppgave 1.1. Begge ganger er det koblingen til de virkelige ressursene som er poenget.",
+   "twins": [
+    "H24-1"
+   ]
   },
   {
    "id": "H25-8.2",
@@ -1321,10 +1353,9 @@
     "Begge workflowene vil lykkes og overskrive hverandre"
    ],
    "answer": 2,
-   "kind": "older",
+   "kind": "official",
    "why": "azurerm-backenden tar en lease på bloben. Den andre kjøringen får en låsefeil (eller venter med -lock-timeout). Samme poeng som 6.3 i prøveeksamenen.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 2",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 2; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)"
   },
   {
    "id": "H25-8.3",
@@ -1339,10 +1370,9 @@
     "Inndata refereres etter type; utdata på samme måte"
    ],
    "answer": 1,
-   "kind": "older",
+   "kind": "official",
    "why": "Inne i modulen leses inndata som var.<navn>, og utdata defineres med output-blokker som kalleren leser som module.<navn>.<output>. Terraform har ingen input-blokk.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 3",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 3; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)"
   },
   {
    "id": "H25-8.4",
@@ -1357,10 +1387,9 @@
     "Disse må defineres kun i rotmodulen ved hjelp av en provider-blokk. De opererer ved å utføre CRUD-operasjoner mot din lokale arbeidsstasjon."
    ],
    "answer": 1,
-   "kind": "older",
+   "kind": "official",
    "why": "required_providers sier hvilke providers og versjoner som trengs; provider-blokker konfigurerer dem (flere med alias ved behov). Provideren gjør create/read/update/delete mot plattformens API. [Inference] God praksis er å konfigurere providers i rotmodulen, men av alternativene er dette det eneste som beskriver mekanismen riktig.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 4",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 4; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)"
   },
   {
    "id": "H25-8.5",
@@ -1375,10 +1404,9 @@
     "En liste over ressursblokker definert i gjeldende stack"
    ],
    "answer": 0,
-   "kind": "older",
+   "kind": "official",
    "why": "Den lister adressene i state, f.eks. azurerm_resource_group.rg, data.azurerm_client_config.current og module.network.azurerm_subnet.this. Datakilder og ressurser inne i moduler er altså med. [Inference] Den viser det som står i state, ikke det som står i koden.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 5",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 5; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)"
   },
   {
    "id": "H25-8.6",
@@ -1393,10 +1421,14 @@
     "required_version = \"= 1.5.*\""
    ],
    "answer": 1,
-   "kind": "older",
+   "kind": "official",
    "why": "~> 1.5.0 betyr >= 1.5.0 og < 1.6.0. Det første alternativet utelukker 1.5.0 selv, og = 1.5.* er ikke gyldig syntaks.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 6",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 6; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)",
+   "twin": "Felle: samme operator som i 8.6 og prøveeksamen 8.3. Antall sifre bestemmer grensen: ~> 1.5.0 og ~> 1.16.0 stopper ved neste minor, ~> 3.50 stopper ved neste major.",
+   "twins": [
+    "H25-8.7",
+    "PE-8.3"
+   ]
   },
   {
    "id": "H25-8.7",
@@ -1412,9 +1444,14 @@
    ],
    "answer": 1,
    "kind": "older",
-   "why": "~> 3.50 lar bare minor-versjonen øke: >= 3.50 og < 4.0. ~> 3.50.0 ville stoppet før 3.51.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 7",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "why": "~> lar bare det siste oppgitte sifferet øke. ~> 3.50 betyr >= 3.50 og < 4.0, som er det oppgaven ber om. ~> 3.50.0 betyr >= 3.50.0 og < 3.51.0. Sensorveiledningen krysser av for ~> 3.50.0 (både i oppgave 1 og 9), men det stemmer ikke med Terraforms dokumentasjon, og heller ikke med faglærers egen fasit på prøveeksamen 8.3 (~> 1.16.0 stopper før 1.17.0) eller med 8.6 i samme sett (~> 1.5.0 = 1.5.x). Svaret her følger dokumentasjonen.",
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 7; sensorveiledningen har en annen fasit (~> 3.50.0); svaret følger Terraform-dokumentasjonen, Version constraints (~>)",
+   "badge": "Avviker fra sensorveiledningen – se forklaringen",
+   "twin": "Felle: samme operator som i 8.6 og prøveeksamen 8.3. Antall sifre bestemmer grensen: ~> 1.5.0 og ~> 1.16.0 stopper ved neste minor, ~> 3.50 stopper ved neste major.",
+   "twins": [
+    "H25-8.6",
+    "PE-8.3"
+   ]
   },
   {
    "id": "H25-8.8",
@@ -1429,10 +1466,9 @@
     "Ved å aktivere automatisk providerversjonering"
    ],
    "answer": 2,
-   "kind": "older",
+   "kind": "official",
    "why": "Låsefila committes, og init i pipelinen installerer nøyaktig de versjonene (og sjekksummene) som står der.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 8",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 8; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)"
   },
   {
    "id": "H25-8.9",
@@ -1447,10 +1483,9 @@
     "Provider-versjonen må stilles inn manuelt for hver kjøring"
    ],
    "answer": 0,
-   "kind": "older",
+   "kind": "official",
    "why": "Hver kjøring starter på en ny runner uten .terraform-mappen. Med delvis backend-konfigurasjon (og egen nøkkel per miljø) må verdiene gis på nytt ved init.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 9",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 9; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)"
   },
   {
    "id": "H25-8.10",
@@ -1465,10 +1500,9 @@
     "Terraform importerer alle variablene automatisk og knytter dem til definerte variabler i koden"
    ],
    "answer": 3,
-   "kind": "older",
+   "kind": "official",
    "why": "TF_VAR_navn setter variabelen navn, forutsatt at den er deklarert med en variable-blokk. Merk sensitive = true på slike variabler.",
-   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 10",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 10; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)"
   },
   {
    "id": "H25-6.1",
@@ -1481,10 +1515,9 @@
     "Usant"
    ],
    "answer": 0,
-   "kind": "older",
+   "kind": "official",
    "why": "Med OIDC henter workflowen et kortlivet token; Entra ID stoler på det gjennom en federated credential. Se også 8.4 i prøveeksamenen.",
-   "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 6 (sant/usant); fasit i Sensorveiledning høst 2025, oppgave 7 (sant/usant)"
   },
   {
    "id": "H25-6.2",
@@ -1497,10 +1530,9 @@
     "Usant"
    ],
    "answer": 1,
-   "kind": "older",
+   "kind": "official",
    "why": "Lokal state kan ikke deles, låses eller brukes av pipelinen, og forsvinner med maskinen. Bruk en remote backend med tilgangsstyring.",
-   "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 6 (sant/usant); fasit i Sensorveiledning høst 2025, oppgave 7 (sant/usant)"
   },
   {
    "id": "H25-6.3",
@@ -1513,10 +1545,9 @@
     "Usant"
    ],
    "answer": 0,
-   "kind": "older",
+   "kind": "official",
    "why": "Lik kode, ulike verdier og egen state per miljø.",
-   "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 6 (sant/usant); fasit i Sensorveiledning høst 2025, oppgave 7 (sant/usant)"
   },
   {
    "id": "H25-6.4",
@@ -1529,10 +1560,9 @@
     "Usant"
    ],
    "answer": 0,
-   "kind": "older",
+   "kind": "official",
    "why": "azurerm-backenden låser med blob lease uten ekstra oppsett.",
-   "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 6 (sant/usant); fasit i Sensorveiledning høst 2025, oppgave 7 (sant/usant)"
   },
   {
    "id": "H25-6.5",
@@ -1545,10 +1575,9 @@
     "Usant"
    ],
    "answer": 0,
-   "kind": "older",
+   "kind": "official",
    "why": "Helst også ulike storage-kontoer og identiteter, så dev-pipelinen ikke kan røre prod (segregation).",
-   "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 6 (sant/usant); fasit i Sensorveiledning høst 2025, oppgave 7 (sant/usant)"
   },
   {
    "id": "H25-6.6",
@@ -1561,10 +1590,9 @@
     "Usant"
    ],
    "answer": 0,
-   "kind": "older",
+   "kind": "official",
    "why": "Matrix kan gi én jobb per miljø med egen -backend-config og -var-file. For promotering dev → test → prod brukes likevel ofte separate jobber med godkjenning.",
-   "source": "Eksamen desember 2025, oppgave 6 (sant/usant)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 6 (sant/usant); fasit i Sensorveiledning høst 2025, oppgave 7 (sant/usant)"
   },
   {
    "id": "H25-5.1",
@@ -1580,10 +1608,9 @@
     "GitHub Actions job"
    ],
    "answer": 0,
-   "kind": "older",
+   "kind": "official",
    "why": "Pipelinen logger inn som en service principal (helst med OIDC) med en rolle som Contributor på riktig scope.",
-   "source": "Eksamen desember 2025, oppgave 5 (par)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 5 (par); fasit i Sensorveiledning høst 2025, oppgave 6 (par sammen)"
   },
   {
    "id": "H25-5.2",
@@ -1599,10 +1626,9 @@
     "GitHub Actions job"
    ],
    "answer": 1,
-   "kind": "older",
+   "kind": "official",
    "why": "En jobb som bruker environment: prod, venter på godkjenning og får prod-hemmelighetene.",
-   "source": "Eksamen desember 2025, oppgave 5 (par)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 5 (par); fasit i Sensorveiledning høst 2025, oppgave 6 (par sammen)"
   },
   {
    "id": "H25-5.3",
@@ -1618,10 +1644,9 @@
     "GitHub Actions job"
    ],
    "answer": 2,
-   "kind": "older",
+   "kind": "official",
    "why": "F.eks. hashicorp/azurerm.",
-   "source": "Eksamen desember 2025, oppgave 5 (par)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 5 (par); fasit i Sensorveiledning høst 2025, oppgave 6 (par sammen)"
   },
   {
    "id": "H25-5.4",
@@ -1637,10 +1662,9 @@
     "GitHub Actions job"
    ],
    "answer": 3,
-   "kind": "older",
+   "kind": "official",
    "why": "backend \"azurerm\" med resource group, storage-konto, container og nøkkel.",
-   "source": "Eksamen desember 2025, oppgave 5 (par)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 5 (par); fasit i Sensorveiledning høst 2025, oppgave 6 (par sammen)"
   },
   {
    "id": "H25-5.5",
@@ -1656,10 +1680,9 @@
     "GitHub Actions job"
    ],
    "answer": 4,
-   "kind": "older",
+   "kind": "official",
    "why": "Jobber kan kjøre parallelt eller etter hverandre med needs.",
-   "source": "Eksamen desember 2025, oppgave 5 (par)",
-   "badge": "Ingen offisiell fasit: svar satt av Claude"
+   "source": "Eksamen desember 2025, oppgave 5 (par); fasit i Sensorveiledning høst 2025, oppgave 6 (par sammen)"
   },
   {
    "id": "H25-3a",
@@ -1675,8 +1698,8 @@
    ],
    "answer": 1,
    "kind": "practice",
-   "why": "Koden og verktøyet må på plass først, og innloggingen må komme før init mot backenden. fmt kan kjøres før init. [Inference] Oppgaven har ingen fasit; validate krever init, og plan krever begge.",
-   "source": "Eksamen desember 2025, oppgave 3 (rekkefølge)",
+   "why": "Koden og verktøyet må på plass først, og innloggingen må komme før init mot backenden. validate krever init, og plan krever begge. Oppgaven utgikk: sensorveiledningen sier at alle fikk 7 av 7. Veiledningens eget diagram setter Setup Terraform sist, noe som ikke kan kjøre, så rekkefølgen her følger CD-fasiten i oppgave 5 (Checkout → Setup → Login). [Inference]",
+   "source": "Eksamen desember 2025, oppgave 3 (rekkefølge); Sensorveiledning høst 2025, oppgave 4 (utgikk)",
    "badge": "Rekkefølgeoppgave som flervalg"
   },
   {
@@ -1694,7 +1717,7 @@
    "answer": 3,
    "kind": "practice",
    "why": "CI skal sjekke og vise planen; apply hører til CD etter merge (og godkjenning). [Inference] Tolkningen av poengsummen er Claudes.",
-   "source": "Eksamen desember 2025, oppgave 3 (rekkefølge)",
+   "source": "Eksamen desember 2025, oppgave 3 (rekkefølge); Sensorveiledning høst 2025, oppgave 4",
    "badge": "Rekkefølgeoppgave som flervalg"
   },
   {
@@ -1711,8 +1734,8 @@
    ],
    "answer": 2,
    "kind": "practice",
-   "why": "output kommer etter apply, fordi verdiene først finnes da. fmt og validate er allerede kjørt i CI; validere/importere kan ligge mellom init og plan. [Inference] Oppgaven har ingen fasit.",
-   "source": "Eksamen desember 2025, oppgave 4 (rekkefølge)",
+   "why": "Sensorveiledningens rekkefølge: Checkout → Setup Terraform → Azure Login (OIDC) → init -backend-config → validere/importere plan → apply → output. fmt og validate hører til CI. Oppgaven utgikk likevel: alle fikk 7 av 7.",
+   "source": "Eksamen desember 2025, oppgave 4 (rekkefølge); rekkefølgen i Sensorveiledning høst 2025, oppgave 5 (utgikk)",
    "badge": "Rekkefølgeoppgave som flervalg"
   },
   {
@@ -1730,7 +1753,7 @@
    "answer": 2,
    "kind": "practice",
    "why": "Verdiene leses fra state, så de gjenspeiler det som faktisk ble rullet ut.",
-   "source": "Eksamen desember 2025, oppgave 4 (rekkefølge)",
+   "source": "Eksamen desember 2025, oppgave 4 (rekkefølge); Sensorveiledning høst 2025, oppgave 5",
    "badge": "Rekkefølgeoppgave som flervalg"
   },
   {
@@ -1748,7 +1771,7 @@
    "answer": 3,
    "kind": "practice",
    "why": "Kode kan brukes om igjen, gir samme resultat hver gang, og alle kan se hvordan systemet er bygd og hvorfor det endres (Morris, Infrastructure as Code).",
-   "source": "Eksamen desember 2025, oppgave 1",
+   "source": "Eksamen desember 2025, oppgave 1; Sensorveiledning høst 2025, 2.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1766,7 +1789,7 @@
    "answer": 1,
    "kind": "practice",
    "why": "Snowflakes er vanskelige å oppdatere og teste fordi ingen vet nøyaktig hvordan de er konfigurert.",
-   "source": "Eksamen desember 2025, oppgave 1",
+   "source": "Eksamen desember 2025, oppgave 1; Sensorveiledning høst 2025, 2.2",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1784,7 +1807,7 @@
    "answer": 1,
    "kind": "practice",
    "why": "Uten state måtte verktøyet gjette hvilke ressurser i skyen som hører til koden.",
-   "source": "Eksamen desember 2025, oppgave 1",
+   "source": "Eksamen desember 2025, oppgave 1; Sensorveiledning høst 2025, 2.3",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1802,7 +1825,7 @@
    "answer": 3,
    "kind": "practice",
    "why": "Vertikale stacks kan endres uavhengig per applikasjon; horisontale lag gir deling, men flere avhengigheter mellom team. [Inference] Begrepsbruken følger Morris' kapittel om stack-design.",
-   "source": "Eksamen desember 2025, oppgave 2",
+   "source": "Eksamen desember 2025, oppgave 2; Sensorveiledning høst 2025, 3.1",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1819,8 +1842,8 @@
    ],
    "answer": 1,
    "kind": "practice",
-   "why": "Passer for små systemer; blir problematisk når flere team og komponenter med ulik endringstakt deler den.",
-   "source": "Eksamen desember 2025, oppgave 2",
+   "why": "Sensorveiledningen kaller monolitten et antimønster: en full system stack som har vokst seg for stor, med lav kohesjon. Konsekvenser: lange og vanskelige utrullinger, større risiko ved endring og stor blast radius.",
+   "source": "Eksamen desember 2025, oppgave 2; Sensorveiledning høst 2025, 3.2",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1838,7 +1861,7 @@
    "answer": 3,
    "kind": "practice",
    "why": "Typisk for felles nettverk. Det gir gjenbruk, men tett kobling: endringer må koordineres med alle konsumentene.",
-   "source": "Eksamen desember 2025, oppgave 2",
+   "source": "Eksamen desember 2025, oppgave 2; Sensorveiledning høst 2025, 3.2",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1856,7 +1879,7 @@
    "answer": 1,
    "kind": "practice",
    "why": "Tags settes på resource group og vnet. Merk også at environment = \"test\" står i en dev-resource group: et tegn på kopiert kode.",
-   "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse)",
+   "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse); Sensorveiledning høst 2025, 8.1 nevner hardkodede tags [Inference: at azurerm_subnet ikke støtter tags, står ikke i veiledningen]",
    "badge": "Skriveoppgave som flervalg"
   },
   {
@@ -1874,8 +1897,539 @@
    "answer": 1,
    "kind": "practice",
    "why": "Da gir et nytt miljø eller et nytt subnett bare nye verdier, ikke ny kode. Legg også til versjonsbegrensning på azurerm.",
-   "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse)",
+   "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse); løsningsforslaget i Sensorveiledning høst 2025, 8.2",
    "badge": "Skriveoppgave som flervalg"
+  },
+  {
+   "id": "H24-3c",
+   "set": "bank",
+   "group": "H24",
+   "topic": "design",
+   "num": 12,
+   "kind": "practice",
+   "badge": "Skriveoppgave som flervalg",
+   "question": "Hvilken faktor nevner sensorveiledningen først når teamet skal bestemme hvordan infrastrukturprosjektene fordeles på repoer?",
+   "options": [
+    "Hvor mange filer hvert prosjekt har",
+    "Hvem som eier prosjektene: repostrukturen bør følge teamstrukturen (Conways lov)",
+    "Hvilket programmeringsspråk verktøyene er skrevet i",
+    "At alle prosjekter alltid skal ligge i ett repo for å unngå koordinering"
+   ],
+   "answer": 1,
+   "why": "Veiledningen nevner eierskap og Conways lov, om prosjektene bygges og rulles ut sammen, og hva kildekontrollsystemet tåler. Løsningen den foreslår er flere repoer med flere prosjekter, gruppert etter eierskap og integrasjonsbehov – ikke en av ytterpunktene.",
+   "source": "Eksamen høst 2024 (IIKG3005), oppgave 3; Sensorveiledning høst 2024, 1.2.1"
+  },
+  {
+   "id": "H25-7c",
+   "set": "bank",
+   "group": "H25",
+   "topic": "versions",
+   "num": 36,
+   "kind": "practice",
+   "badge": "Skriveoppgave som flervalg",
+   "question": "Hvilke to ting i terraform-blokken peker sensorveiledningen på at mangler i koden i oppgave 7?",
+   "options": [
+    "En backend-definisjon for remote state og versjonsbegrensning på provideren",
+    "En moved-blokk og en import-blokk",
+    "En data source for subscriptionen og en output for hver ressurs",
+    "En lifecycle-blokk og depends_on på alle ressursene"
+   ],
+   "answer": 0,
+   "why": "Uten backend ligger state lokalt, og uten versjonsbegrensning kan en ny azurerm-versjon endre oppførselen. Løsningsforslaget legger til required_providers med version = \"~> 3.0\" og en tom backend \"azurerm\" {} (verdiene gis ved init).",
+   "source": "Eksamen desember 2025, oppgave 7 (kodeanalyse); Sensorveiledning høst 2025, 8.1 og 8.2"
+  },
+  {
+   "id": "P26-1",
+   "set": "predicted",
+   "group": "P26",
+   "num": 1,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Hva betyr shift left slik kapittel 21 bruker begrepet, og hvorfor lønner det seg?",
+   "options": [
+    "At regler for sikkerhet og etterlevelse sjekkes tidligst mulig i flyten, mens et brudd fortsatt er billig å rette",
+    "At ansvaret for koden flyttes fra utviklerne til driftsteamet når endringen er rullet ut, slik at prod er i trygge hender",
+    "At utrullingen starter i prod og går bakover mot dev, slik at de viktigste miljøene alltid får rettelsene først",
+    "At kontrollene flyttes ut av pipelinen og over til et eget sikkerhetsteam som går gjennom hver endring før lansering"
+   ],
+   "answer": 0,
+   "source": "Modul 10, side 2 «Tør du merge?» (kap. 21)",
+   "why": "Venstre er der koden skrives, høyre er prod. Jo lenger tilbakemeldingen tar, jo flere endringer kan ha blitt bygget oppå bruddet, og jo dyrere blir rettingen. Et eget team som går gjennom alt til slutt er den tradisjonelle modellen boka stiller opp mot shift left."
+  },
+  {
+   "id": "P26-2",
+   "set": "predicted",
+   "group": "P26",
+   "num": 2,
+   "topic": "tools",
+   "kind": "variant",
+   "question": "Kapittel 17 kaller noen tester av deklarativ kode «bokføring». Hvilken test er et eksempel på det?",
+   "options": [
+    "En test som sjekker at NSG-en er koblet til hvert subnett",
+    "En test som sjekker at to subnett faktisk kan nå hverandre",
+    "En test som sjekker at subnettene som regnes ut med cidrsubnet(), ikke overlapper",
+    "En test som sjekker at vnet-et har det adresserommet som ble sendt inn"
+   ],
+   "answer": 3,
+   "source": "Modul 7, side 2 «Hva skal testes, og når?» og side 7 «Det offline-testene ikke ser» (kap. 17)",
+   "why": "En test som bare gjentar én linje i koden må endres hver gang koden endres, og kan ikke fange noe koden ikke allerede sier. De andre sjekker sammensetning eller utregnede verdier – der kan koden gi et annet resultat enn du tror."
+  },
+  {
+   "id": "P26-3",
+   "set": "predicted",
+   "group": "P26",
+   "num": 3,
+   "topic": "refactor",
+   "kind": "variant",
+   "question": "Vnet-et skal bytte adresserom fra 10.10.0.0/16 til 10.20.0.0/16. Planen med alt i én commit viste «0 to destroy», men apply feilet. Hvilken rekkefølge gjør endringen trygt?",
+   "options": [
+    "Én commit: bytt adresserommet og subnettene samtidig, og kjør apply med -auto-approve",
+    "Legg til 10.20.0.0/16 ved siden av det gamle → flytt subnettene til 10.20.x.0/24 → fjern 10.10.0.0/16; hvert steg er en egen commit gjennom alle miljøene",
+    "Fjern det gamle adresserommet → flytt subnettene → legg til det nye adresserommet, alt i én pull request",
+    "Flytt subnettene til 10.20.x.0/24 → legg til 10.20.0.0/16 → fjern 10.10.0.0/16; hvert steg er en egen commit"
+   ],
+   "answer": 1,
+   "source": "Modul 8, side 7 «Når en endring ikke kan gjøres på stedet» (kap. 20, expand and contract)",
+   "why": "Azure krever at subnettene alltid ligger innenfor vnet-ets adresserom, og plan sjekker ikke det. Expand → flytt → contract gjør at regelen aldri brytes. Å flytte subnettene før det nye rommet finnes, bryter den i første steg."
+  },
+  {
+   "id": "P26-4",
+   "set": "predicted",
+   "group": "P26",
+   "num": 4,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Du skal pinne alle actions i workflowene og gjøre det til en regel. Hvilken rekkefølge er riktig?",
+   "options": [
+    "Finn SHA-en med git ls-remote mot actionens eget repo (linja med ^{} ved annotert tag) → bytt uses: til SHA-en med versjonen som kommentar i alle workflows → kryss av kravet",
+    "Finn SHA-en med git ls-remote mot en fork av actionen → bytt uses: til SHA-en → kryss av kravet",
+    "Bytt uses: til fullt versjonsnummer (f.eks. @v3.1.2) → kryss av kravet → slett versjonskommentarene",
+    "Kryss av «Require actions to be pinned to a full-length commit SHA» → finn SHA-ene → bytt uses: i workflowene"
+   ],
+   "answer": 0,
+   "source": "Modul 10, side 4 «Koden din kjører andres kode»",
+   "why": "Slår du på kravet før alt er pinnet, stopper hele pipelinen. SHA-en skal hentes fra actionens eget repo, ikke fra en fork, og et fullt versjonsnummer er fortsatt en tag som kan flyttes. Kommentaren er for mennesker og Dependabot; GitHub kjører bare SHA-en."
+  },
+  {
+   "id": "P26-5",
+   "set": "predicted",
+   "group": "P26",
+   "num": 5,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Etter kapittel 21: hvor sitter og hva gjør en påkrevd Checkov-sjekk som gjør at pull requesten ikke kan merges?",
+   "options": [
+    "Delivery control som hindrer",
+    "Deployment control som registrerer",
+    "Monitoring control som retter",
+    "Platform control som hindrer",
+    "Deployment control som hindrer"
+   ],
+   "answer": 0,
+   "source": "Modul 10, side 3 «Fire steder en regel kan sitte» (kap. 21)",
+   "why": "Den kjører på koden i pipelinen før noe rulles ut (delivery) og stopper endringen (prevention).",
+   "twin": "Samme kart som prøveeksamen 8.9 (drift.yml). Hvor kontrollen sitter og hva den gjør er to ulike spørsmål.",
+   "twins": [
+    "PE-8.9"
+   ]
+  },
+  {
+   "id": "P26-6",
+   "set": "predicted",
+   "group": "P26",
+   "num": 6,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Etter kapittel 21: hvor sitter og hva gjør utrullingshistorikken i GitHub, som viser hvem som godkjente hver utrulling?",
+   "options": [
+    "Delivery control som hindrer",
+    "Deployment control som registrerer",
+    "Monitoring control som retter",
+    "Platform control som hindrer",
+    "Deployment control som hindrer"
+   ],
+   "answer": 1,
+   "source": "Modul 10, side 3 «Fire steder en regel kan sitte» (kap. 21)",
+   "why": "Boka sier at en deployment control kan nøye seg med å registrere. Den stopper ingenting, men gir et spor som kan revideres.",
+   "twin": "Samme kart som prøveeksamen 8.9 (drift.yml). Hvor kontrollen sitter og hva den gjør er to ulike spørsmål.",
+   "twins": [
+    "PE-8.9"
+   ]
+  },
+  {
+   "id": "P26-7",
+   "set": "predicted",
+   "group": "P26",
+   "num": 7,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Etter kapittel 21: hvor sitter og hva gjør den nattlige jobben som sletter ressursgrupper uten taggen keep?",
+   "options": [
+    "Delivery control som hindrer",
+    "Deployment control som registrerer",
+    "Monitoring control som retter",
+    "Platform control som hindrer",
+    "Deployment control som hindrer"
+   ],
+   "answer": 2,
+   "source": "Modul 10, side 3 «Fire steder en regel kan sitte» (kap. 21)",
+   "why": "Den sjekker det som allerede kjører (monitoring) og retter bruddet selv (correction). drift.yml sitter samme sted, men bare oppdager.",
+   "twin": "Samme kart som prøveeksamen 8.9 (drift.yml). Hvor kontrollen sitter og hva den gjør er to ulike spørsmål.",
+   "twins": [
+    "PE-8.9"
+   ]
+  },
+  {
+   "id": "P26-8",
+   "set": "predicted",
+   "group": "P26",
+   "num": 8,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Etter kapittel 21: hvor sitter og hva gjør en Azure Policy med effekten deny som nekter NSG-regler med SSH fra internett?",
+   "options": [
+    "Delivery control som hindrer",
+    "Deployment control som registrerer",
+    "Monitoring control som retter",
+    "Platform control som hindrer",
+    "Deployment control som hindrer"
+   ],
+   "answer": 3,
+   "source": "Modul 10, side 3 «Fire steder en regel kan sitte» (kap. 21); Modul 10, side 5 «Regler plattformen håndhever»",
+   "why": "Den sitter i selve plattformen og ser alle veier inn – portal, az, Terraform og pipeline – og stopper nye forespørsler.",
+   "twin": "Samme kart som prøveeksamen 8.9 (drift.yml). Hvor kontrollen sitter og hva den gjør er to ulike spørsmål.",
+   "twins": [
+    "PE-8.9"
+   ]
+  },
+  {
+   "id": "P26-9",
+   "set": "predicted",
+   "group": "P26",
+   "num": 9,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Etter kapittel 21: hvor sitter og hva gjør terraform apply tfplan i prod-jobben?",
+   "options": [
+    "Delivery control som hindrer",
+    "Deployment control som registrerer",
+    "Monitoring control som retter",
+    "Platform control som hindrer",
+    "Deployment control som hindrer"
+   ],
+   "answer": 4,
+   "source": "Modul 10, side 3 «Fire steder en regel kan sitte» (kap. 21)",
+   "why": "Den virker under utrullingen og hindrer at noe annet enn planen godkjenneren leste, blir rullet ut. Påkrevd godkjenning før prod er den andre deployment-kontrollen som hindrer.",
+   "twin": "Samme kart som prøveeksamen 8.9 (drift.yml). Hvor kontrollen sitter og hva den gjør er to ulike spørsmål.",
+   "twins": [
+    "PE-8.9"
+   ]
+  },
+  {
+   "id": "P26-10",
+   "set": "predicted",
+   "group": "P26",
+   "num": 10,
+   "topic": "secure",
+   "kind": "repeat",
+   "question": "Sant eller usant: Ved bruk av GitHub OIDC mot Azure trenger man ikke lenger å lagre en client secret som hemmelighet i GitHub-repoet.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 0,
+   "source": "Gjentatt ordrett fra H25-6.1; Eksamen desember 2025, oppgave 6 (sant/usant); fasit i Sensorveiledning høst 2025, oppgave 7 (sant/usant)",
+   "why": "Med OIDC henter workflowen et kortlivet token; Entra ID stoler på det gjennom en federated credential. Se også 8.4 i prøveeksamenen.",
+   "ref": "H25-6.1"
+  },
+  {
+   "id": "P26-11",
+   "set": "predicted",
+   "group": "P26",
+   "num": 11,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Sant eller usant: En action som er pinnet med fullt versjonsnummer, for eksempel tj-actions/changed-files@v45.0.7, er like godt beskyttet som en som er pinnet på en commit-SHA.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "source": "Modul 10, side 4 «Koden din kjører andres kode»",
+   "why": "Et fullt versjonsnummer er fortsatt en tag, og tags kan flyttes. I hendelsen i mars 2025 var v45.0.7 blant taggene som ble flyttet. Bare SHA-en er fast."
+  },
+  {
+   "id": "P26-12",
+   "set": "predicted",
+   "group": "P26",
+   "num": 12,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Sant eller usant: Når en Azure Policy-tildeling med effekten deny legges til, fjernes eksisterende ressurser som bryter regelen.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "source": "Modul 10, side 5 «Regler plattformen håndhever»",
+   "why": "deny sjekker nye forespørsler. Det som allerede finnes blir liggende og vises som non-compliant etter neste evaluering, så for den ressursen oppdager policyen bare."
+  },
+  {
+   "id": "P26-13",
+   "set": "predicted",
+   "group": "P26",
+   "num": 13,
+   "topic": "drift",
+   "kind": "variant",
+   "question": "Sant eller usant: terraform plan -detailed-exitcode gir exit-kode 0. Da er miljøet i Azure nøyaktig slik koden beskriver det.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "source": "Modul 8, side 3 «Når Azure ikke lenger stemmer med koden»",
+   "why": "0 betyr bare at ressursene i state har verdiene koden sier. Ressurser som ikke står i state, og egenskaper koden ikke nevner (f.eks. en SSH-regel lagt til i portalen), sjekkes ikke.",
+   "twin": "Samme grense som prøveeksamen 8.2: plan ser bare det som står i state.",
+   "twins": [
+    "PE-8.2"
+   ]
+  },
+  {
+   "id": "P26-14",
+   "set": "predicted",
+   "group": "P26",
+   "num": 14,
+   "topic": "refactor",
+   "kind": "variant",
+   "question": "Sant eller usant: En moved-blokk kan brukes til å flytte et vnet fra nettverksstacken til en ny stack.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "source": "Modul 8, side 6 «Endre koden uten å rive infrastrukturen»",
+   "why": "moved virker bare innenfor én state-fil. Mellom stacks bruker du removed med destroy = false i den gamle og import i den nye.",
+   "twin": "Prøveeksamen 6.1 spør hva moved gjør (sant: bare adressen i state). Her er det grensen for moved som spørres om.",
+   "twins": [
+    "PE-6.1",
+    "PE-4.a"
+   ]
+  },
+  {
+   "id": "P26-15",
+   "set": "predicted",
+   "group": "P26",
+   "num": 15,
+   "topic": "state",
+   "kind": "variant",
+   "question": "Sant eller usant: Fordi backend-en låser state, er det trygt at to teammedlemmer ruller ut samme stack fra hver sin maskin.",
+   "options": [
+    "Sant",
+    "Usant"
+   ],
+   "answer": 1,
+   "source": "Modul 8, side 2 «Endring som rutine» (kap. 19)",
+   "why": "Låsen hindrer bare to samtidige kjøringer. Den hindrer ikke at dere ruller ut hver deres versjon av koden etter hverandre, så den siste overskriver den første. Koden må inn i repoet før den rulles ut.",
+   "twin": "Låsing sant i H25-6.4 og prøveeksamen 6.3 – men låsing løser bare samtidighet.",
+   "twins": [
+    "H25-6.4",
+    "PE-6.3"
+   ]
+  },
+  {
+   "id": "P26-16",
+   "set": "predicted",
+   "group": "P26",
+   "num": 16,
+   "topic": "state",
+   "kind": "repeat",
+   "question": "En it-admin kjører to GitHub Actions-workflows som begge forsøker å kjøre Terraform på samme backend. Hva skjer dersom begge workflowene prøver å kjøre terraform apply samtidig?",
+   "options": [
+    "Terraform oppretter en kopi av state og merger automatisk",
+    "GitHub Actions håndterer låsing automatisk uten feilmeldinger",
+    "Azure Storage Account låser statefilen, og én av workflowene får en \"state lock\" feil",
+    "Begge workflowene vil lykkes og overskrive hverandre"
+   ],
+   "answer": 2,
+   "source": "Gjentatt ordrett fra H25-8.2; Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 2; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)",
+   "why": "azurerm-backenden tar en lease på bloben. Den andre kjøringen får en låsefeil (eller venter med -lock-timeout). Samme poeng som 6.3 i prøveeksamenen.",
+   "ref": "H25-8.2"
+  },
+  {
+   "id": "P26-17",
+   "set": "predicted",
+   "group": "P26",
+   "num": 17,
+   "topic": "versions",
+   "kind": "repeat",
+   "question": "En ønsker å sikre at prosjektet kun kjøres med Terraform-versjoner i intervallet 1.5.0 til og med 1.5.x. Hvilken versjonsblokk i required_version vil korrekt håndheve dette?",
+   "options": [
+    "required_version = \"> 1.5.0, < 1.6.0\"",
+    "required_version = \"~> 1.5.0\"",
+    "required_version = \">= 1.5\"",
+    "required_version = \"= 1.5.*\""
+   ],
+   "answer": 1,
+   "source": "Gjentatt ordrett fra H25-8.6; Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 6; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)",
+   "why": "~> 1.5.0 betyr >= 1.5.0 og < 1.6.0. Det første alternativet utelukker 1.5.0 selv, og = 1.5.* er ikke gyldig syntaks.",
+   "ref": "H25-8.6"
+  },
+  {
+   "id": "P26-18",
+   "set": "predicted",
+   "group": "P26",
+   "num": 18,
+   "topic": "versions",
+   "kind": "repeat",
+   "question": "Som it-admin ønsker en å unngå at GitHub Actions uforvarende bruker en nyere versjon av AzureRM-provider enn den som er testet lokalt. Hvordan sikres konsistent providerversjon mellom lokale utviklingsmiljøer og GitHub Actions?",
+   "options": [
+    "Ved å angi versjonsnummeret i workflow-filen",
+    "Ved å lagre provideren manuelt i /modules/shared/provider/",
+    "Ved å bruke .terraform.lock.hcl som låser providerversjoner",
+    "Ved å aktivere automatisk providerversjonering"
+   ],
+   "answer": 2,
+   "source": "Gjentatt ordrett fra H25-8.8; Eksamen desember 2025, oppgave 8 (flervalg), spørsmål 8; fasit i Sensorveiledning høst 2025, oppgave 1 og 9 (flervalg)",
+   "why": "Låsefila committes, og init i pipelinen installerer nøyaktig de versjonene (og sjekksummene) som står der.",
+   "ref": "H25-8.8"
+  },
+  {
+   "id": "P26-19",
+   "set": "predicted",
+   "group": "P26",
+   "num": 19,
+   "topic": "governance",
+   "kind": "new",
+   "question": "En pull request legger til en NSG-regel som åpner port 22 fra *. Checkov er slått av. En Azure Policy med deny er tildelt over subscriptionen. Hva skjer?",
+   "options": [
+    "Planen i PR-en blir rød med RequestDisallowedByPolicy, fordi plan sjekker forespørselen mot policyen, så PR-en kan ikke merges",
+    "terraform validate feiler i porten, fordi validate sjekker konfigurasjonen mot Azure Policy før planen lages",
+    "Både plan og apply går gjennom, men Azure sletter regelen ved neste policyevaluering, innen et døgn",
+    "Planen er grønn, men apply etter merge feiler med RequestDisallowedByPolicy"
+   ],
+   "answer": 3,
+   "source": "Modul 10, side 5 «Regler plattformen håndhever»",
+   "why": "plan spør ikke Azure Policy, så policyen slår først til når apply sender forespørselen. Regelen stoppes, men sent: etter godkjenning og merge. Checkov ville sagt fra i PR-en – derfor er samme regel på to steder ikke dobbeltarbeid."
+  },
+  {
+   "id": "P26-20",
+   "set": "predicted",
+   "group": "P26",
+   "num": 20,
+   "topic": "governance",
+   "kind": "new",
+   "question": "Pipelinen bruker 40 minutter til prod. Teamet foreslår en egen akutt-workflow som ruller rett til prod uten test og godkjenning. Hva er kapittel 21 sitt råd?",
+   "options": [
+    "Lag akutt-workflowen, men la bare admin-er starte den, slik at unntaket er forbeholdt dem som har mest erfaring",
+    "Lag akutt-workflowen, men logg hver kjøring og gå gjennom loggen i etterkant, slik at bruken kan revideres",
+    "Gjør den vanlige prosessen rask og trygg nok til at den også kan brukes i en nødsituasjon",
+    "La teamet gjøre endringen i portalen i nødstilfeller, og importer den til koden med en import-blokk etterpå"
+   ],
+   "answer": 2,
+   "source": "Modul 10, side 2 «Tør du merge?» (kap. 21)",
+   "why": "En egen nødprosess betyr nesten alltid slakkere kontroller, og det er der feil og regelbrudd kommer inn. Et synlig, bevisst unntak er bedre enn et stille, men hver gang det brukes, er det et tegn på at den vanlige prosessen bør rettes."
+  },
+  {
+   "id": "P26-21",
+   "set": "predicted",
+   "group": "P26",
+   "num": 21,
+   "topic": "versions",
+   "kind": "variant",
+   "question": "Modulen network er på network-v1.1.0. Du endrer navnet på NSG-en fra nsg- til nsgrp-. Variabler og outputer er de samme. Hva blir neste versjon?",
+   "options": [
+    "network-v1.1.1, fordi variabler og outputer er de samme, så endringen regnes som en retting",
+    "network-v2.0.0, fordi NSG-en må rives og lages på nytt hos alle som bruker modulen",
+    "network-v1.2.0, fordi et nytt navneprefiks er ny funksjonalitet som ikke knekker grensesnittet",
+    "network-v1.1.0, med taggen flyttet til den nye commiten, siden ingen har tatt den nye koden i bruk ennå"
+   ],
+   "answer": 1,
+   "source": "Modul 9, side 4 «Gi modulen en versjon»",
+   "why": "Grensesnittet er likt, men endringen knekker noe for alle brukere: Terraform må erstatte NSG-en. En tag som er brukt, flyttes aldri.",
+   "twin": "Prøveeksamen 8.7 spør om en fjernet variabel (også v2.0.0). Her er grensesnittet uendret, men oppførselen knekker.",
+   "twins": [
+    "PE-8.7"
+   ]
+  },
+  {
+   "id": "P26-22",
+   "set": "predicted",
+   "group": "P26",
+   "num": 22,
+   "topic": "flow",
+   "kind": "variant",
+   "question": "Prod er nede etter en utrulling. Hva gjør du først, og hva gjør du etterpå?",
+   "options": [
+    "Rull ut SHA-en fra før feilen til prod med CD prod, og kjør git revert av den gale commiten etterpå",
+    "Kjør git reset og git push --force på main, slik at CD-workflowen ruller ut forrige versjon automatisk",
+    "Kjør git revert, og vent til revert-commiten har gått gjennom dev og test før prod rulles tilbake",
+    "Rett feilen direkte i portalen først, og importer endringen til state med en import-blokk etterpå"
+   ],
+   "answer": 0,
+   "source": "Modul 8, side 5 «Tilbake til forrige versjon»",
+   "why": "Å rulle ut en kjent god SHA er raskest. Revert trengs etterpå for main, ellers tar neste utrulling feilen med seg igjen. main er beskyttet mot force-push, og en reset endrer uansett ikke Azure.",
+   "twin": "Prøveeksamen 8.8: revert gir ikke dataene tilbake. Her handler det om rekkefølgen.",
+   "twins": [
+    "PE-8.8"
+   ]
+  },
+  {
+   "id": "P26-23",
+   "set": "predicted",
+   "group": "P26",
+   "num": 23,
+   "topic": "versions",
+   "kind": "variant",
+   "question": "En medstudent har laget modules/vnet. Den tar imot name, location, rg_name, address_space, dns_servers og tags og sender alle rett videre til azurerm_virtual_network. Hvilket mønster er det?",
+   "options": [
+    "Bundle Module",
+    "Facade Module",
+    "Modular Monolith",
+    "Obfuscation Module"
+   ],
+   "answer": 3,
+   "source": "Modul 9, side 2 «Når lønner en modul seg?» (kap. 10)",
+   "why": "Modulen tar imot like mange verdier som ressursen, bestemmer ingenting for den som kaller og heter det samme som ressursen. En facade forenkler én ressurs; en bundle samler flere ressurser som hører sammen."
+  },
+  {
+   "id": "P26-24",
+   "set": "predicted",
+   "group": "P26",
+   "num": 24,
+   "topic": "governance",
+   "kind": "new",
+   "question": "En KI-agent i editoren din kjører terraform apply fra terminalen din. Hvem står i Azure Activity log som den som gjorde endringen?",
+   "options": [
+    "Agenten, med sitt eget navn og en merknad om at den er en KI",
+    "Du, fordi agenten brukte din innlogging",
+    "Service principalen til pipelinen, fordi agenten kjører via den",
+    "Ingen, fordi endringer fra en terminal ikke havner i Activity log"
+   ],
+   "answer": 1,
+   "source": "Modul 10, side 6 «Agenten i pipelinen»",
+   "why": "Azure kan ikke skille agenten fra deg, og det finnes ingen PR eller workflow-kjøring å følge sporet tilbake til. Det er en grunn til at agenter bør gå gjennom PR og pipeline."
+  },
+  {
+   "id": "P26-25",
+   "set": "predicted",
+   "group": "P26",
+   "num": 25,
+   "topic": "tools",
+   "kind": "variant",
+   "question": "En medstudent legger CKV_AZURE_10 (åpen SSH) i skip-check i .checkov.yaml «fordi den maset». Hva er problemet?",
+   "options": [
+    "Ingenting: skip-check i .checkov.yaml gjelder bare filene som er endret i den aktuelle PR-en",
+    "Checkov slutter å kjøre for hele repoet, så også sjekkene for lagring og nøkler forsvinner",
+    "Sjekken er slått av for all kode, også kode som skrives senere",
+    "Sjekken flyttes til TFLint, som kjører den som en stilregel i stedet for en sikkerhetsregel"
+   ],
+   "answer": 2,
+   "source": "Modul 7, side 5 «Checkov: regler for hva koden får lage»",
+   "why": "Et unntak skal gjelde én ressurs og ha en begrunnelse som verktøyet kan lese. Vanlige kommentarer leser ikke Checkov. Samme tanke som # tflint-ignore mot enabled = false i TFLint.",
+   "twin": "Prøveeksamen 5.4: Checkov er verktøyet som finner åpen SSH.",
+   "twins": [
+    "PE-5.4"
+   ]
   }
  ],
  "retired": []
