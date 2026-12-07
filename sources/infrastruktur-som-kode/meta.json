@@ -3,7 +3,7 @@
     "slug": "infrastruktur-som-kode",
     "name": "Infrastruktur som kode",
     "code": "DCST3005",
-    "intro": "{count} spørsmål fra prøveeksamenen, de tre siste eksamenssettene (høst 2024, utsatt eksamen juni 2025 og desember 2025) og en spådd eksamen for 2026. Prøveeksamenen har faglærers fasit, og flervalg, sant/usant og par-oppgavene fra desember 2025 er nå kontrollert mot sensorveiledningen. Ett av dem (8.7) avviker fra veiledningen, og forklaringen sier hvorfor. Høsten 2024 og juni 2025 har ingen fasit på flervalgsdelen, så de svarene er satt og forklart av Claude. Skriveoppgavene, rekkefølgeoppgavene og kodeanalysene er gjort om til flervalg.",
+    "intro": "{count} oppgaver fra prøveeksamenen, eksamenene 2024–2025 og en spådd eksamen for 2026.",
     "mapTitle": "State, versjoner, sikkerhet og CI/CD går igjen i alle settene",
     "mapNote": "Svært sannsynlig betyr at temaet kom både høsten 2024 og i 2025 (juni eller desember). Prøveeksamenen teller ikke med i årene. Flervalgsdelen fra høsten 2024 ble gitt ordrett på nytt på den utsatte eksamenen i juni 2025, så den ligger bare inne én gang.",
     "examSize": 25,
@@ -55,7 +55,7 @@
       "answerLabel": "Svaret",
       "defaultMode": "exam",
       "highlight": true,
-      "info": "En spådom, ikke den virkelige eksamenen. Settet følger formen fra desember 2025 og prøveeksamenen (begreper, rekkefølge, par sammen, sant/usant og flervalg). Fire spørsmål er gjentatt ordrett fra 2025 med fasit fra sensorveiledningen. Resten er skrevet av Claude fra modulsidene for 2026, med vekt på stoff som ikke er eksaminert ennå: governance og kontrollkartet i kapittel 21, Azure Policy, SHA-pinning av actions, KI-agenter, testing, expand and contract og modulmønstre. Hvert svar er sjekket mot siden som står under spørsmålet."
+      "info": "En spådom, ikke den virkelige eksamenen. Fire spørsmål er gjentatt fra 2025; resten er skrevet av Claude fra 2026-modulene, med vekt på stoff som ikke er eksaminert ennå."
     }
   ],
   "topics": [
