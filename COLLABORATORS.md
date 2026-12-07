@@ -9,10 +9,9 @@ run by NTNU or by the course staff.
 |---|---|---|
 | [@Lazaraus-light](https://github.com/Lazaraus-light) | Owner, maintainer | Everything; reviews and merges all pull requests |
 
-Contributors who have had a pull request merged are added below.
-
-### Contributors
-- *None yet. Yours could be the first.*
+The table lists people with a role. Everyone who has had a pull request merged shows up on
+GitHub's [contributors page](https://github.com/Lazaraus-light/bdigsec-exam-drill/graphs/contributors),
+which updates itself, so there is no list to maintain here.
 
 ## Roles
 - **Owner:** decides what gets published, merges to `main` (which deploys the site), and talks to
@@ -66,7 +65,7 @@ python3 tools/test_site.py --shots /tmp/shots     # look at the screenshots, des
 
 ## What to contribute
 - **Report a wrong answer or a typo:** use the content form. Include the question ID (shown in
-  the History tab's summary) and your source (slide, book page or answer key).
+  the Progress tab's summary) and your source (slide, book page or answer key).
 - **Add or extend a subject:** read [CLAUDE.md](CLAUDE.md) and the exam-drill-builder skill
   (`.claude/skills/exam-drill-builder/SKILL.md`). One subject per pull request. The end-to-end
   tests pick up a new subject automatically.

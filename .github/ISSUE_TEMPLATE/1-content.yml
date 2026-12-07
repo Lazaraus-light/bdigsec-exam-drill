@@ -18,7 +18,7 @@ body:
     id: question
     attributes:
       label: Question
-      description: The question ID (shown in the History tab's summary), or the year and number shown on the card, plus the first words of the question.
+      description: The question ID (shown in the Progress tab's summary), or the year and number shown on the card, plus the first words of the question.
       placeholder: "H24-3 · Which metric should be reported to management…"
     validations:
       required: true
