@@ -36,6 +36,7 @@ def test_round_is_logged_and_summarised(user, base_url, slug):
 @pytest.mark.parametrize("slug", SLUGS)
 def test_unfinished_round_is_kept(user, base_url, slug):
     open_quiz(user, base_url, slug)
+    start_round(user)                      # multiple choice only: "1" must answer the first card
     user.keyboard.press("1")
     user.reload()
     user.wait_for_selector(CARD)
